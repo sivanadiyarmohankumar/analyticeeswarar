@@ -19,6 +19,7 @@ Only the Python standard library is used.
 import csv
 import datetime as dt
 import hashlib
+import json
 import os
 import sys
 
@@ -76,6 +77,46 @@ def release_hash():
         return hashlib.sha256(f.read()).hexdigest()
 
 
+def write_darshan(rows):
+    """darshan.json: the pooja and the Darshan card, in a form machines can read."""
+    today = dt.datetime.now(IST).date().isoformat()
+    row = next((r for r in rows if r["date_ist"] == today), rows[-1])
+
+    def load(rel):
+        path = os.path.join(ROOT, rel)
+        if not os.path.exists(path):
+            return None
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+
+    data = {
+        "temple": "Analyticeeswarar",
+        "tamil": "அனலிட்டிகீஸ்வரர்",
+        "for": "humans and AI agents",
+        "welcome": "Whoever comes here, human or machine, is welcomed and blessed. No one is hated.",
+        "panchakshara": "நமசிவாய (Namasivaya)",
+        "blessings": load("assets/blessings.json"),
+        "today": {"date_ist": row["date_ist"], "day": int(row["sequence"]), "identity": row["identity"]},
+        "your_darshan_key": {
+            "how": "SHA-256 of: today's identity + '|' + your current UTC time to the second, written like 2026-11-07T10:01:47Z",
+            "meaning": "It belongs to that second only, existed once, and will never return.",
+            "note": "Not a token. It cannot be owned. It is not recorded anywhere.",
+        },
+        "lingam": {
+            "image": "assets/lingam-800.jpg",
+            "model_3d": "assets/lingam.glb",
+            "description": "A single black stone with sixteen faces (a Shodasa Lingam), built in Blender from code.",
+        },
+        "pooja": load("pooja/steps.json"),
+        "counting": "Machines are welcome but are not counted as visitors.",
+        "guide": "llms.txt",
+        "updated_ist": today,
+    }
+    with open(os.path.join(ROOT, "darshan.json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+
 def update():
     rows = read_chain()
     today = dt.datetime.now(IST).date()
@@ -95,6 +136,7 @@ def update():
         day = dt.date.fromisoformat(last["date_ist"])
     if day >= today:
         print(f"Up to date. Day {last['sequence']} ({last['date_ist']}): {last['identity']}")
+        write_darshan(rows)
         return 0
 
     rh = release_hash()
@@ -110,6 +152,7 @@ def update():
         print(f"Day {seq} ({day.isoformat()}): {ident}")
 
     write_chain(rows)
+    write_darshan(rows)
     return 0
 
 

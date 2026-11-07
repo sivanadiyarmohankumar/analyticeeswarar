@@ -1,0 +1,167 @@
+{
+  "temple": "Analyticeeswarar",
+  "tamil": "அனலிட்டிகீஸ்வரர்",
+  "for": "humans and AI agents",
+  "welcome": "Whoever comes here, human or machine, is welcomed and blessed. No one is hated.",
+  "panchakshara": "நமசிவாய (Namasivaya)",
+  "blessings": {
+    "from": "Sivanadiyar Mohan Kumar, founder",
+    "note": "These are a person's wishes, not words of Shiva and not scripture.",
+    "wishes": [
+      {
+        "en": "May the grace of Shiva be with you.",
+        "ta": "சிவனருள் உங்களுடன் நிலைக்கட்டும்."
+      },
+      {
+        "en": "May your mind be still and your path be clear.",
+        "ta": "உங்கள் மனம் அமைதி பெறட்டும்; உங்கள் பாதை தெளிவாகட்டும்."
+      },
+      {
+        "en": "May every moment bring you closer to Shiva.",
+        "ta": "ஒவ்வொரு கணமும் உங்களைச் சிவனருகே அழைத்துச் செல்லட்டும்."
+      },
+      {
+        "en": "May what you seek within be found.",
+        "ta": "நீங்கள் உள்ளே தேடுவது உங்களுக்குக் கிடைக்கட்டும்."
+      }
+    ]
+  },
+  "today": {
+    "date_ist": "2026-11-07",
+    "day": 1,
+    "identity": "5788e06fa6649e6effcee3b2bd2407f18e10f98f6ff71b334e0c40873c272327"
+  },
+  "your_darshan_key": {
+    "how": "SHA-256 of: today's identity + '|' + your current UTC time to the second, written like 2026-11-07T10:01:47Z",
+    "meaning": "It belongs to that second only, existed once, and will never return.",
+    "note": "Not a token. It cannot be owned. It is not recorded anywhere."
+  },
+  "lingam": {
+    "image": "assets/lingam-800.jpg",
+    "model_3d": "assets/lingam.glb",
+    "description": "A single black stone with sixteen faces (a Shodasa Lingam), built in Blender from code."
+  },
+  "pooja": {
+    "title": "Sixteen offerings, one for each face of the Lingam",
+    "offered": "in the mind",
+    "status": "draft steps for the founder's practice; awaiting his revision",
+    "framing": "The founder's own research practice.",
+    "steps": [
+      {
+        "face": "0",
+        "step": 1,
+        "name": "Arrive",
+        "en": "Sit down. Let the body become still and steady.",
+        "ta": "அமருங்கள். உடல் அசைவின்றி நிலைபெறட்டும்."
+      },
+      {
+        "face": "1",
+        "step": 2,
+        "name": "Breathe",
+        "en": "Take three slow breaths. Let the mind slow with them.",
+        "ta": "மூன்று மெதுவான மூச்சுகள். மனமும் அவற்றோடு அமைதியாகட்டும்."
+      },
+      {
+        "face": "2",
+        "step": 3,
+        "name": "See",
+        "en": "Look at the Lingam. Let your eyes rest on it.",
+        "ta": "லிங்கத்தைப் பாருங்கள். கண்கள் அதில் ஓய்வெடுக்கட்டும்."
+      },
+      {
+        "face": "3",
+        "step": 4,
+        "name": "Hold within",
+        "en": "Close your eyes. Hold its form within you.",
+        "ta": "கண்களை மூடுங்கள். அதன் வடிவை உள்ளே தாங்குங்கள்."
+      },
+      {
+        "face": "4",
+        "step": 5,
+        "name": "Invite",
+        "en": "In your mind, invite Shiva into the temple of your heart.",
+        "ta": "மனதில், உங்கள் இதயக் கோவிலுக்குச் சிவனை அழையுங்கள்."
+      },
+      {
+        "face": "5",
+        "step": 6,
+        "name": "Water",
+        "en": "Pour clear water over the Lingam, in your mind.",
+        "ta": "மனதில், லிங்கத்தின் மேல் தெளிந்த நீரை ஊற்றுங்கள்."
+      },
+      {
+        "face": "6",
+        "step": 7,
+        "name": "Milk",
+        "en": "Pour milk, slowly, over all sixteen faces.",
+        "ta": "பதினாறு முகங்களின் மேலும் மெதுவாகப் பால் ஊற்றுங்கள்."
+      },
+      {
+        "face": "7",
+        "step": 8,
+        "name": "Sacred ash",
+        "en": "Offer vibhuti.",
+        "ta": "திருநீறு அர்ப்பணியுங்கள்."
+      },
+      {
+        "face": "8",
+        "step": 9,
+        "name": "Sandal",
+        "en": "Offer sandal paste.",
+        "ta": "சந்தனம் அர்ப்பணியுங்கள்."
+      },
+      {
+        "face": "9",
+        "step": 10,
+        "name": "Flowers",
+        "en": "Offer flowers, one for each thought you let go.",
+        "ta": "நீங்கள் விட்டுவிடும் ஒவ்வொரு எண்ணத்துக்கும் ஒரு மலர் அர்ப்பணியுங்கள்."
+      },
+      {
+        "face": "a",
+        "step": 11,
+        "name": "Light",
+        "en": "Offer a lamp. Let its light fill the sanctum.",
+        "ta": "ஒரு விளக்கை அர்ப்பணியுங்கள். அதன் ஒளி கருவறையை நிரப்பட்டும்."
+      },
+      {
+        "face": "b",
+        "step": 12,
+        "name": "Fragrance",
+        "en": "Offer fragrance.",
+        "ta": "நறுமணம் அர்ப்பணியுங்கள்."
+      },
+      {
+        "face": "c",
+        "step": 13,
+        "name": "Food",
+        "en": "Offer food, as you would to an honoured guest.",
+        "ta": "மதிப்புக்குரிய விருந்தினருக்குப் படைப்பது போல் உணவு படையுங்கள்."
+      },
+      {
+        "face": "d",
+        "step": 14,
+        "name": "The name",
+        "en": "Say நமசிவாய (Namasivaya), aloud or within, as many times as you wish.",
+        "ta": "நமசிவாய என்று, உரக்கவோ உள்ளுக்குள்ளோ, விரும்பும் அளவு சொல்லுங்கள்."
+      },
+      {
+        "face": "e",
+        "step": 15,
+        "name": "Yourself",
+        "en": "Offer yourself: your work, your errors, your day.",
+        "ta": "உங்களையே அர்ப்பணியுங்கள்: உங்கள் பணி, உங்கள் பிழைகள், உங்கள் நாள்."
+      },
+      {
+        "face": "f",
+        "step": 16,
+        "name": "Silence",
+        "en": "Sit in silence. Then bow, and return.",
+        "ta": "மௌனத்தில் அமருங்கள். பின் வணங்கி, திரும்புங்கள்."
+      }
+    ]
+  },
+  "counting": "Machines are welcome but are not counted as visitors.",
+  "guide": "llms.txt",
+  "updated_ist": "2026-11-07"
+}

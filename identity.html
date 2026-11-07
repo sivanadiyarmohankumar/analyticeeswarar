@@ -10,6 +10,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/lingam.svg">
 <script src="assets/identity.js" defer></script>
 <script src="assets/vendor/model-viewer.min.js" defer></script>
+<script src="assets/turn.js" defer></script>
 </head>
 <body>
 <header class="site">
@@ -39,7 +40,17 @@
     camera-orbit="0deg 78deg auto" min-camera-orbit="auto 25deg auto" max-camera-orbit="auto 88deg auto">
     <img slot="poster" src="assets/lingam-800.jpg" alt="The sixteen-faced (Shodasa) Lingam of Analyticeeswarar" style="width:100%">
   </model-viewer>
-  <p class="caption">Inspired by the Shodasa (sixteen-faced) Lingam form. Proportions follow the golden ratio, an analytic choice, not an Agamic rule. Built in Blender from code. Drag to turn it.</p>
+  <div class="turn">
+    <p>
+      <button id="turn-left" type="button" aria-label="Turn to the previous face">◀</button>
+      <span id="face-label" class="tag"></span>
+      <button id="turn-right" type="button" aria-label="Turn to the next face">▶</button>
+    </p>
+    <p class="tag">The key engraved in the stone · tap a group to turn to its face</p>
+    <p id="stone-key" class="stone-key"></p>
+    <p><button id="turn-whole" type="button">See the whole Lingam</button></p>
+  </div>
+  <p class="caption">A single stone with sixteen faces, inspired by the Shodasa (sixteen-faced) Lingam form. Built in Blender from code. Drag to turn it.</p>
 
   <div class="moment">
     <p class="tag">This moment</p>
@@ -62,7 +73,7 @@
     <li><strong>Each second</strong>, your browser makes the moment identity from today's identity and the exact time in UTC. Everyone in the world sees the same identity at the same second.</li>
     <li><strong>Each month</strong>, the list of daily identities will be timestamped on the Bitcoin blockchain with OpenTimestamps, so anyone can prove it existed then. (Begins when the site is published.)</li>
   </ol>
-  <p>The Lingam itself never changes. Only its record of time does. Its own founding identity is engraved in faint gold around its base, four characters on each of its sixteen faces.</p>
+  <p>The Lingam itself never changes. Only its record of time does. Its own founding identity is engraved in gold around its base, four characters on each of its sixteen faces. Turn it face by face with ◀ ▶ (or your arrow keys) to read the whole key: 16 faces × 4 characters = 64 characters, one SHA-256 hash, the same on every screen and for all time.</p>
 
   <h2>Your Darshan card</h2>
   <p>The Darshan card is a keepsake of the moment you saw the Lingam: its image, a wish from the founder, and the unique key of your exact second, written in sixteen-character rows as the Lingam has sixteen faces. No two cards can ever share a key.</p>

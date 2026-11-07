@@ -4,24 +4,7 @@
 (function () {
   "use strict";
 
-  var STEPS = [
-    ["Arrive", "Sit down. Let the body become still and steady.", "அமருங்கள். உடல் அசைவின்றி நிலைபெறட்டும்."],
-    ["Breathe", "Take three slow breaths. Let the mind slow with them.", "மூன்று மெதுவான மூச்சுகள். மனமும் அவற்றோடு அமைதியாகட்டும்."],
-    ["See", "Look at the Lingam. Let your eyes rest on it.", "லிங்கத்தைப் பாருங்கள். கண்கள் அதில் ஓய்வெடுக்கட்டும்."],
-    ["Hold within", "Close your eyes. Hold its form within you.", "கண்களை மூடுங்கள். அதன் வடிவை உள்ளே தாங்குங்கள்."],
-    ["Invite", "In your mind, invite Shiva into the temple of your heart.", "மனதில், உங்கள் இதயக் கோவிலுக்குச் சிவனை அழையுங்கள்."],
-    ["Water", "Pour clear water over the Lingam, in your mind.", "மனதில், லிங்கத்தின் மேல் தெளிந்த நீரை ஊற்றுங்கள்."],
-    ["Milk", "Pour milk, slowly, over all sixteen faces.", "பதினாறு முகங்களின் மேலும் மெதுவாகப் பால் ஊற்றுங்கள்."],
-    ["Sacred ash", "Offer vibhuti.", "திருநீறு அர்ப்பணியுங்கள்."],
-    ["Sandal", "Offer sandal paste.", "சந்தனம் அர்ப்பணியுங்கள்."],
-    ["Flowers", "Offer flowers, one for each thought you let go.", "நீங்கள் விட்டுவிடும் ஒவ்வொரு எண்ணத்துக்கும் ஒரு மலர் அர்ப்பணியுங்கள்."],
-    ["Light", "Offer a lamp. Let its light fill the sanctum.", "ஒரு விளக்கை அர்ப்பணியுங்கள். அதன் ஒளி கருவறையை நிரப்பட்டும்."],
-    ["Fragrance", "Offer fragrance.", "நறுமணம் அர்ப்பணியுங்கள்."],
-    ["Food", "Offer food, as you would to an honoured guest.", "மதிப்புக்குரிய விருந்தினருக்குப் படைப்பது போல் உணவு படையுங்கள்."],
-    ["The name", "Say நமசிவாய (Namasivaya), aloud or within, as many times as you wish.", "நமசிவாய என்று, உரக்கவோ உள்ளுக்குள்ளோ, விரும்பும் அளவு சொல்லுங்கள்."],
-    ["Yourself", "Offer yourself: your work, your errors, your day.", "உங்களையே அர்ப்பணியுங்கள்: உங்கள் பணி, உங்கள் பிழைகள், உங்கள் நாள்."],
-    ["Silence", "Sit in silence. Then bow, and return.", "மௌனத்தில் அமருங்கள். பின் வணங்கி, திரும்புங்கள்."]
-  ];
+  var STEPS = [];  // loaded from pooja/steps.json
   var CHANT_STEP = 13;
   var HEX = "0123456789abcdef";
 
@@ -88,6 +71,10 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     drawFaces();
+    fetch("pooja/steps.json", { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { STEPS = d.steps.map(function (s) { return [s.name, s.en, s.ta]; }); })
+      .catch(function () { $("step-en").textContent = "The steps could not be loaded. Start the site with start-localhost.bat."; });
     $("next").addEventListener("click", next);
     $("back").addEventListener("click", function () { if (i > 0) { i -= 1; show(); } });
     $("chant-add").addEventListener("click", function () { chants += 1; $("chant-n").textContent = chants; });

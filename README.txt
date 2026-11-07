@@ -18,7 +18,7 @@ A temple that exists in the founder's mind, presented in digital form. It
 stands beside the stone temples, never in place of them. It has no
 consecrated image and no priest. The founder performs its daily pooja
 himself, on the same Pooja page any visitor can use. The pooja is part of
-his research (not Agamic).
+his research.
 Visitors decide for themselves whether to worship here. It also offers
 reflection on Tamil Shaiva Siddhantam, read through the logic of data systems. Made by Sivanadiyar Mohan Kumar,
 Chinna Salem, Tamil Nadu.
@@ -29,7 +29,6 @@ browser, or read the files as text. Nothing else is needed.
 
 STATUS
 Version 0.1, local development only (November 2026).
-Public release and domain: planned for 2028.
 
 FOLDER CONTENTS
   index.html          Vasal (entrance)
@@ -55,6 +54,11 @@ FOLDER CONTENTS
   robots.txt          Crawlers, including AI agents, are welcome and blessed
   blessing.txt        A blessing for machines, and how an AI agent can
                       take its own Darshan key by calculation
+  darshan.json        The pooja and Darshan for machines: today's identity,
+                      blessings, sixteen steps, Lingam (refreshed daily
+                      by update_identity.py)
+  pooja/steps.json    The sixteen pooja steps (one source for humans and machines)
+  assets/blessings.json  The four wishes (one source)
   404.html            Page-not-found, with a welcome
   start-localhost.bat Double-click to run the site at http://localhost:8000
 
@@ -81,7 +85,8 @@ PRINCIPLES
   4. Visitor count timestamped publicly.  5. Respect.
   6. Tradition and interpretation labelled apart.
   7. No personal data stored.
-  8. Open to everyone, human and AI.
+  8. Kindness to all: whoever comes, human or machine, is welcomed
+     and blessed. No one is hated.
 
 LICENCE
   To be decided before public release (CC BY-SA 4.0 or CC BY-NC-SA 4.0).

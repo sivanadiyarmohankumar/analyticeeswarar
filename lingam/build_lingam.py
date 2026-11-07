@@ -23,7 +23,7 @@ import os
 
 import bpy
 import bmesh  # after bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 # ---------------------------------------------------------------- settings
 OUTPUT_DIR = os.environ.get("AE_OUTPUT") or os.path.join(os.path.expanduser("~"), "Documents", "analyticeeswarar", "lingam", "output")
@@ -39,7 +39,9 @@ PEETAM_HEIGHT = 0.55
 SPOUT_SIDE = 1             # 1 = spout to the viewer's right, -1 = left
 SPOUT_LENGTH = 0.30
 
-GOLDEN_RATIO = True        # derive the proportions below from phi (an analytic choice, not an Agamic rule)
+SPIRAL_MARKS = 112         # gold marks on the dome in a golden-angle spiral (0 = none)
+
+GOLDEN_RATIO = True        # derive the proportions below from phi (an analytic choice)
 
 # The stone is always bare. Daily decoration (alankaram) is added by decorate_lingam.py.
 ENGRAVE_IDENTITY = True    # founding identity, 4 characters per face
@@ -166,13 +168,46 @@ def rudra_part(z0, mat):
     return obj, top
 
 
-def lathe(name, profile, segments, mat):
-    """Revolve a (radius, z) profile around the vertical axis."""
+def spiral_marks(body_top):
+    """SPIRAL_MARKS small gold marks on the dome, placed by the golden angle (about 137.5 degrees),
+    the spiral of seeds in a sunflower head. Each mark covers an equal share of the dome's area.
+    112: the meditations of Shiva. 112 = 16 faces x 7."""
+    if not SPIRAL_MARKS:
+        return None
+    gold = material("Spiral marks", ENGRAVING_COLOUR, 0.35, metallic=1.0)
+    golden_angle = math.pi * (3 - math.sqrt(5))          # 137.507... degrees
+    lowest = math.radians(12)                            # stop just above where the dome meets the body
+    rot = math.pi / FACES
+    bm = bmesh.new()
+    for k in range(SPIRAL_MARKS):
+        t = (k + 0.5) / SPIRAL_MARKS
+        elev = math.asin(1 - t * (1 - math.sin(lowest)))  # equal-area steps from the top down
+        theta = k * golden_angle
+        # distance from the axis to the faceted dome at this angle
+        step = 2 * math.pi / FACES
+        local = (theta - (rot - math.pi / 2) - step / 2) % step - step / 2
+        ring = LINGAM_RADIUS * math.cos(elev)
+        r_face = ring * math.cos(math.pi / FACES) / math.cos(local)
+        z = body_top + DOME_HEIGHT * math.sin(elev)
+        normal = Vector((math.cos(theta) * math.sin(math.pi / 2 - elev) / max(LINGAM_RADIUS, 1e-6),
+                         math.sin(theta) * math.sin(math.pi / 2 - elev) / max(LINGAM_RADIUS, 1e-6),
+                         math.sin(elev) / DOME_HEIGHT)).normalized()
+        centre = Vector((r_face * math.cos(theta), r_face * math.sin(theta), z)) + normal * 0.0012
+        m = Matrix.Translation(centre) @ normal.to_track_quat("Z", "Y").to_matrix().to_4x4() \
+            @ Matrix.Diagonal((1, 1, 0.35, 1))
+        bmesh.ops.create_icosphere(bm, subdivisions=2, radius=0.0085, matrix=m)
+    obj = mesh_object(f"Spiral of {SPIRAL_MARKS} marks", bm, gold, smooth=True)
+    return obj
+
+
+def lathe(name, profile, segments, mat, rotate=0.0, smooth=True):
+    """Revolve a (radius, z) profile around the vertical axis.
+    With few segments (4, 8, 16) and smooth=False it makes a faceted, many-sided form."""
     bm = bmesh.new()
     rings = []
     for r, z in profile:
-        rings.append([bm.verts.new((r * math.cos(2 * math.pi * i / segments),
-                                    r * math.sin(2 * math.pi * i / segments), z))
+        rings.append([bm.verts.new((r * math.cos(rotate + 2 * math.pi * i / segments),
+                                    r * math.sin(rotate + 2 * math.pi * i / segments), z))
                       for i in range(segments)])
     for r0, r1 in zip(rings, rings[1:]):
         for i in range(segments):
@@ -180,27 +215,52 @@ def lathe(name, profile, segments, mat):
             bm.faces.new((r0[i], r0[j], r1[j], r1[i]))
     bm.faces.new(list(reversed(rings[0])))
     bm.faces.new(rings[-1])
-    return mesh_object(name, bm, mat, smooth=True)
+    return mesh_object(name, bm, mat, smooth=smooth)
 
 
 def peetam(mat):
-    """Round peetam with stepped mouldings, a raised rim around a shallow basin,
-    and a curved spout (gomukhi) carrying a groove from the basin outward."""
+    """The peetam in three visible tiers: square (4), octagon (8), sixteen faces (16),
+    doubling each time. (Texts allow square and many-sided pithas. In tradition the
+    Brahma (square) and Vishnu (octagonal) parts belong to the Lingam's shaft and stay hidden;
+    they are built hidden below, so these visible tiers are not labelled with their names.)
+    Each tier turns a flat face to the viewer,
+    lined up with the faces of the Lingam above. Raised rim and shallow basin on top,
+    and a spout (gomukhi) for the abhishekam water."""
     R, H = PEETAM_RADIUS, PEETAM_HEIGHT
     rim = 0.028
-    profile = [
-        (R * 1.04, 0.00), (R * 1.04, H * 0.07),      # plinth
-        (R * 1.00, H * 0.09), (R * 1.00, H * 0.15),  # band
-        (R * 0.95, H * 0.18), (R * 0.93, H * 0.24),  # step in
-        (R * 0.93, H * 0.66),                        # drum
-        (R * 0.95, H * 0.69), (R * 0.95, H * 0.73),  # thin band
-        (R * 0.98, H * 0.76), (R * 1.02, H * 0.82),  # flare (padma)
-        (R * 1.02, H * 0.95), (R * 1.00, H * 0.99),  # top band
-        (R * 0.99, H + rim), (R * 0.93, H + rim),    # raised rim
-        (R * 0.90, H),                               # basin floor
-        (LINGAM_RADIUS * 0.95, H),
+
+    def circum(apothem, n):            # corner radius of an n-sided form with this apothem
+        return apothem / math.cos(math.pi / n)
+
+    def front_flat(n):                 # rotation that turns a flat face towards the viewer
+        return -math.pi / 2 + math.pi / n
+
+    z1, z2 = H * 0.26, H * 0.56        # tier boundaries
+    a16 = R * math.cos(math.pi / 16)   # apothem of the sixteen-sided top
+    a8, a4 = a16 * 1.07, a16 * 1.15    # each lower tier steps out
+
+    tiers = [
+        ("Peetam tier 1: square", 4, a4,
+         [(0.0, 1.00), (z1 - 0.03, 1.00), (z1, 0.97)]),
+        ("Peetam tier 2: octagon", 8, a8,
+         [(z1, 1.00), (z2 - 0.03, 1.00), (z2, 0.97)]),
+        ("Peetam tier 3: sixteen faces", 16, a16,
+         [(z2, 1.00), (H * 0.88, 1.00), (H * 0.92, 1.035), (H, 1.035)]),
     ]
-    obj = lathe("Peetam", profile, 128, mat)
+    obj = None
+    for name, n, ap, steps in tiers:
+        prof = [(circum(ap * k, n), z) for z, k in steps]
+        if n == 16:   # raised rim and basin on the top tier
+            prof += [(circum(ap * 1.0, n), H + rim), (circum(ap * 0.93, n), H + rim),
+                     (circum(ap * 0.90, n), H), (LINGAM_RADIUS * 0.95, H)]
+        else:
+            prof += [(circum(ap * 0.5, n), steps[-1][0])]
+        o = lathe(name, prof, n, mat, rotate=front_flat(n), smooth=False)
+        bev = o.modifiers.new("soft edges", "BEVEL")
+        bev.width = 0.006
+        bev.segments = 3
+        bev.limit_method = "ANGLE"
+        obj = obj or o
 
     # Spout: lofted cross-sections from the peetam outward, tapering and dipping slightly.
     bm = bmesh.new()
@@ -449,6 +509,7 @@ def build_stone():
         o.hide_render = True
 
     _, body_top = rudra_part(peetam_top, stone)
+    spiral_marks(body_top)
     if ENGRAVE_IDENTITY:
         engrave(peetam_top)
     return {"stone": stone, "stone_peetam": stone_peetam,

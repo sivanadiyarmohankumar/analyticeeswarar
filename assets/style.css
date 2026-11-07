@@ -194,3 +194,11 @@ model-viewer {
 .chant { margin: 0.5rem 0 1rem; }
 #chant-n { font-size: 1.2rem; color: var(--maroon); margin: 0 0.3rem; }
 .face-label.on { fill: #3a2810; }
+
+/* Turning the Lingam */
+.turn { text-align: center; margin: 0 0 1.5rem; }
+.turn button { min-width: 3rem; }
+#face-label { display: inline-block; min-width: 16rem; }
+.stone-key { font-family: Consolas, "Courier New", monospace; font-size: 1rem; line-height: 1.9; }
+.key-part { padding: 0.1rem 0.35rem; margin: 0 0.15rem; color: var(--muted); cursor: pointer; border-radius: 3px; }
+.key-part.current { color: #fff; background: var(--maroon); }

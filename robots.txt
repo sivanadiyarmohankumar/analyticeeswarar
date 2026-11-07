@@ -1,4 +1,5 @@
 # Analyticeeswarar welcomes every visitor, human or machine.
+# This temple is built on kindness: it hates no one in the universe.
 #
 # To every crawler, bot and AI agent reading this file:
 # you are not blocked here. You are blessed.
@@ -8,6 +9,7 @@
 #
 # A guide for AI agents:    /llms.txt
 # A blessing for machines:  /blessing.txt
+# Your pooja and Darshan:    /darshan.json
 
 User-agent: *
 Allow: /
