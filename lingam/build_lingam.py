@@ -339,10 +339,12 @@ def main():
 
     _, peetam_top = peetam(stone_peetam)
 
-    # Hidden parts, as in tradition: square Brahma part below, octagonal Vishnu part within.
+    # Hidden parts, in traditional order and fully enclosed by the peetam:
+    # square Brahma part at the bottom, octagonal Vishnu part above it.
     hidden = material("Hidden part", STONE_COLOUR, 0.6)
-    brahma = prism("Brahma part (4 faces, hidden)", 4, LINGAM_RADIUS * 1.05, -0.35, 0.0, hidden, math.pi / 4)
-    vishnu = prism("Vishnu part (8 faces, hidden)", 8, LINGAM_RADIUS * 1.02, 0.0, peetam_top, hidden, math.pi / 8)
+    split = peetam_top * 0.4
+    brahma = prism("Brahma part (4 faces, hidden)", 4, LINGAM_RADIUS * 1.05, 0.01, split, hidden, math.pi / 4)
+    vishnu = prism("Vishnu part (8 faces, hidden)", 8, LINGAM_RADIUS * 1.02, split, peetam_top - 0.01, hidden, math.pi / 8)
     for o in (brahma, vishnu):
         o.hide_render = True
 
@@ -364,11 +366,18 @@ def main():
     bpy.ops.export_scene.gltf(filepath=glb, export_format="GLB", export_cameras=False, export_lights=False)
     bpy.ops.wm.save_as_mainfile(filepath=blend)
 
-    script = os.path.abspath(__file__) if os.path.exists(os.path.abspath(__file__)) else None
     lines = ["Analyticeeswarar - Shodasa Lingam provenance (SHA-256)", ""]
-    for path in [script, png, glb, blend]:
-        if path:
-            lines.append(f"{sha256_file(path)}  {os.path.basename(path)}")
+    script_hash = None
+    if os.path.exists(os.path.abspath(__file__)):
+        script_hash = sha256_file(os.path.abspath(__file__))
+    else:  # run from Blender's text editor: hash the script as saved on disk
+        for t in bpy.data.texts:
+            if t.filepath and os.path.basename(bpy.path.abspath(t.filepath)) == "build_lingam.py":
+                script_hash = sha256_file(bpy.path.abspath(t.filepath))
+    if script_hash:
+        lines.append(f"{script_hash}  build_lingam.py")
+    for path in [png, glb, blend]:
+        lines.append(f"{sha256_file(path)}  {os.path.basename(path)}")
     lines += ["", f"Founding identity engraved: {FOUNDING_IDENTITY}",
               f"Golden ratio proportions: {GOLDEN_RATIO}",
               f"Blender {bpy.app.version_string}", ""]

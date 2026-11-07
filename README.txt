@@ -14,9 +14,13 @@ Shaiva Siddhantam, not because the audience is limited to Tamil readers.
 AI agents: read llms.txt first.
 
 WHAT THIS IS
-A small, non-commercial website for reflection on Shiva and Tamil Shaiva
-Siddhantam, read through the logic of data systems. It is not a temple, a
-priest, or a substitute for worship. Made by Sivanadiyar Mohan Kumar,
+A temple that exists in the founder's mind, presented in digital form. It
+stands beside the stone temples, never in place of them. It has no
+consecrated image and no priest. For now the founder performs its daily
+pooja himself; later an AI agent he appoints will continue it on his
+behalf. The pooja is part of his research (not Agamic).
+Visitors decide for themselves whether to worship here. It also offers
+reflection on Tamil Shaiva Siddhantam, read through the logic of data systems. Made by Sivanadiyar Mohan Kumar,
 Chinna Salem, Tamil Nadu.
 
 If you are reading this file far in the future and the website is gone:
@@ -36,7 +40,12 @@ FOLDER CONTENTS
   about.html          About the author and the name
   identity.html       Moment identity (changes every second)
   identity/           identities.csv: the daily hash chain
-  assets/             Stylesheet and the Lingam drawing (SVG)
+  pooja/              pooja_log.csv: record of each daily pooja
+  assets/             Stylesheet, Lingam drawing (SVG, tab icon),
+                      Lingam render (JPG) and 3D model (GLB)
+  assets/vendor/      model-viewer 4.4.0 (Apache-2.0), kept locally
+  lingam/             build_lingam.py: builds the Lingam in Blender
+                      output/: render, 3D file, provenance.txt
   knowledge/          Knowledge records (from v1.0)
   ledger/             Monthly visitor counts (CSV) and timestamp proofs
   tools/              make_manifest.py: SHA-256 manifest and release hash
@@ -52,6 +61,11 @@ HOW TO RUN ON THIS LAPTOP
 HOW TO ADD TODAY'S IDENTITY
   python tools/update_identity.py            (start-localhost.bat does this)
   python tools/update_identity.py --verify   (checks the whole chain)
+
+HOW TO RECORD THE DAILY POOJA
+  python tools/log_pooja.py                  (after the pooja)
+  python tools/log_pooja.py "short note"     (with a note)
+  python tools/log_pooja.py --verify         (checks the whole record)
 
 HOW TO MAKE A RELEASE RECORD
   python tools/make_manifest.py

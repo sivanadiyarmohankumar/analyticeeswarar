@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" type="image/svg+xml" href="assets/lingam.svg">
 <script src="assets/identity.js" defer></script>
+<script src="assets/vendor/model-viewer.min.js" defer></script>
 </head>
 <body>
 <header class="site">
@@ -29,7 +30,14 @@
 
   <p class="lead">A precious stone is rare in space. This identity is rare in time: it changes every second, each value exists once, and it never returns.</p>
 
-  <img class="lingam" src="assets/lingam.svg" alt="A simple line drawing of a Shiva Lingam">
+  <model-viewer src="assets/lingam.glb" poster="assets/lingam-800.jpg"
+    alt="The sixteen-faced (Shodasa) Lingam of Analyticeeswarar, in 3D"
+    camera-controls auto-rotate rotation-per-second="6deg" interaction-prompt="none"
+    disable-pan environment-image="neutral" exposure="0.9" shadow-intensity="0.6"
+    camera-orbit="0deg 78deg auto" min-camera-orbit="auto 25deg auto" max-camera-orbit="auto 88deg auto">
+    <img slot="poster" src="assets/lingam-800.jpg" alt="The sixteen-faced (Shodasa) Lingam of Analyticeeswarar" style="width:100%">
+  </model-viewer>
+  <p class="caption">Inspired by the Shodasa (sixteen-faced) Lingam form. Proportions follow the golden ratio, an analytic choice, not an Agamic rule. Built in Blender from code. Drag to turn it.</p>
 
   <div class="moment">
     <p class="tag">This moment</p>
@@ -49,7 +57,7 @@
     <li><strong>Each second</strong>, your browser makes the moment identity from today's identity and the exact time in UTC. Everyone in the world sees the same identity at the same second.</li>
     <li><strong>Each month</strong>, the list of daily identities will be timestamped on the Bitcoin blockchain with OpenTimestamps, so anyone can prove it existed then. (Begins when the site is published.)</li>
   </ol>
-  <p>The Lingam itself never changes. Only its record of time does.</p>
+  <p>The Lingam itself never changes. Only its record of time does. Its own founding identity is engraved in faint gold around its base, four characters on each of its sixteen faces.</p>
 
   <h2>What a saved moment means</h2>
   <p>A saved moment is a record that you were here at that second. It is not a token, it cannot be owned, and it carries no religious merit. Anyone can check it: the hash of the daily identity, a "|" sign and the moment's time gives the moment identity.</p>
@@ -67,7 +75,7 @@
 </main>
 
 <footer class="site">
-  A place for reflection. It does not replace any temple, priest or worship. · v0.5 preview (local)
+  A temple in the founder's mind, in digital form. It stands beside the stone temples, never in place of them. · v0.5 preview (local)
 </footer>
 </body>
 </html>
