@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyticeeswarar — Moment identity</title>
+<meta name="description" content="The moment identity of Analyticeeswarar: a hash that changes every second, never repeats, and can be verified.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" type="image/svg+xml" href="assets/lingam.svg">
+<script src="assets/identity.js" defer></script>
+</head>
+<body>
+<header class="site">
+  <a class="name" href="index.html">Analyticeeswarar <span lang="ta">அனலிட்டிகீஸ்வரர்</span></a>
+  <p class="tagline">A virtual temple that exists in Sivanadiyar Mohan Kumar's mind, for humans and AI agents</p>
+  <nav>
+    <a href="index.html">Vasal</a>
+    <a href="sannidhi.html">Sannidhi</a>
+    <a href="mandapam.html">Mandapam</a>
+    <a href="thalam.html">Thalam</a>
+    <a href="kalvettu.html">Kalvettu</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+
+<main>
+  <p class="tag">Moment identity</p>
+  <h1>Rare in time</h1>
+
+  <p class="lead">A precious stone is rare in space. This identity is rare in time: it changes every second, each value exists once, and it never returns.</p>
+
+  <img class="lingam" src="assets/lingam.svg" alt="A simple line drawing of a Shiva Lingam">
+
+  <div class="moment">
+    <p class="tag">This moment</p>
+    <p id="moment-id" class="hash big">computing…</p>
+    <p id="moment-time" class="tag"></p>
+    <p id="moment-note" class="tag"></p>
+    <p>
+      <button id="gen-txt" type="button">Save this moment (TXT)</button>
+      <button id="gen-json" type="button">Save this moment (JSON)</button>
+    </p>
+  </div>
+
+  <h2>How it is made</h2>
+  <ol>
+    <li><strong>The founding identity</strong> is the SHA-256 hash of the name, the founding statement and the founding month, October 2026: <em>"Before Analyticeeswarar existed on the internet, it existed in the mind."</em> The first daily identity was made on 7 November 2026.</li>
+    <li><strong>Each day</strong> (at midnight, India time) a new identity is made from the previous day's identity, the date, and a fingerprint of every file in the site. Changing any past day would break every day after it.</li>
+    <li><strong>Each second</strong>, your browser makes the moment identity from today's identity and the exact time in UTC. Everyone in the world sees the same identity at the same second.</li>
+    <li><strong>Each month</strong>, the list of daily identities will be timestamped on the Bitcoin blockchain with OpenTimestamps, so anyone can prove it existed then. (Begins when the site is published.)</li>
+  </ol>
+  <p>The Lingam itself never changes. Only its record of time does.</p>
+
+  <h2>What a saved moment means</h2>
+  <p>A saved moment is a record that you were here at that second. It is not a token, it cannot be owned, and it carries no religious merit. Anyone can check it: the hash of the daily identity, a "|" sign and the moment's time gives the moment identity.</p>
+
+  <h2>Today</h2>
+  <p id="day-label" class="tag"></p>
+  <p id="day-id" class="hash"></p>
+
+  <h2>Record of days</h2>
+  <table>
+    <thead><tr><th>Day</th><th>Date (IST)</th><th>Identity</th><th>Note</th></tr></thead>
+    <tbody id="archive"><tr><td colspan="4">Loading…</td></tr></tbody>
+  </table>
+  <p>Source: <a href="identity/identities.csv">identity/identities.csv</a></p>
+</main>
+
+<footer class="site">
+  A place for reflection. It does not replace any temple, priest or worship. · v0.5 preview (local)
+</footer>
+</body>
+</html>

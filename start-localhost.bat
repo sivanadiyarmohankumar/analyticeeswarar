@@ -8,6 +8,9 @@ where python >nul 2>nul && set PY=python
 if not defined PY where py >nul 2>nul && set PY=py
 if not defined PY goto nopython
 
+echo Recording today's identity...
+%PY% tools\update_identity.py
+
 echo.
 echo   Analyticeeswarar is running at http://localhost:8000
 echo   Keep this window open. Close it to stop the site.

@@ -34,10 +34,13 @@ FOLDER CONTENTS
   thalam.html         Visit a real temple
   kalvettu.html       Principles, counting method, ledger, changelog
   about.html          About the author and the name
+  identity.html       Moment identity (changes every second)
+  identity/           identities.csv: the daily hash chain
   assets/             Stylesheet and the Lingam drawing (SVG)
   knowledge/          Knowledge records (from v1.0)
   ledger/             Monthly visitor counts (CSV) and timestamp proofs
   tools/              make_manifest.py: SHA-256 manifest and release hash
+                      update_identity.py: daily identity chain
   llms.txt            Guide for AI agents
   robots.txt          Crawlers, including AI agents, are welcome
   start-localhost.bat Double-click to run the site at http://localhost:8000
@@ -46,17 +49,21 @@ HOW TO RUN ON THIS LAPTOP
   Double-click start-localhost.bat. Your browser opens the site.
   Or, in a terminal in this folder:  python -m http.server 8000
 
+HOW TO ADD TODAY'S IDENTITY
+  python tools/update_identity.py            (start-localhost.bat does this)
+  python tools/update_identity.py --verify   (checks the whole chain)
+
 HOW TO MAKE A RELEASE RECORD
   python tools/make_manifest.py
   This writes MANIFEST.sha256 and prints the release hash.
 
 PRINCIPLES
-  1. No money.  2. Built to be preserved.  3. Start small.
-  4. Never replaces temples, priests or worship.
-  5. Visitor count timestamped publicly.  6. Respect.
-  7. Tradition and interpretation labelled apart.
-  8. No personal data stored.
-  9. Open to everyone, human and AI.
+  1. Built to be preserved.  2. Start small.
+  3. Never replaces temples, priests or worship.
+  4. Visitor count timestamped publicly.  5. Respect.
+  6. Tradition and interpretation labelled apart.
+  7. No personal data stored.
+  8. Open to everyone, human and AI.
 
 LICENCE
   To be decided before public release (CC BY-SA 4.0 or CC BY-NC-SA 4.0).
