@@ -7,12 +7,14 @@ HOW TO RUN
   Or from a terminal:  blender -b -P build_lingam.py
 
 WHAT IT MAKES (in OUTPUT_DIR)
-  lingam.png         still render
+  lingam.png         still render of the bare stone Lingam
   lingam.glb         3D file for the website
   lingam.blend       Blender file
   provenance.txt     SHA-256 of this script and every output
 
 All shapes and colours come from the settings below. Change a number, run again.
+This script makes the stone only. Decoration (alankaram) is a separate layer:
+see decorate_lingam.py.
 """
 
 import hashlib
@@ -30,7 +32,7 @@ FACES = 16                 # Shodasa: sixteen faces
 LINGAM_RADIUS = 0.30       # metres, centre to a corner
 LINGAM_HEIGHT = 0.60       # visible body above the peetam, below the dome
 DOME_HEIGHT = 0.28         # height of the rounded top
-DOME_RINGS = 8             # smoothness of the dome (facets stay)
+DOME_RINGS = 12            # smoothness of the dome (facets stay)
 
 PEETAM_RADIUS = 0.80       # round peetam (avudaiyar)
 PEETAM_HEIGHT = 0.55
@@ -39,7 +41,7 @@ SPOUT_LENGTH = 0.30
 
 GOLDEN_RATIO = True        # derive the proportions below from phi (an analytic choice, not an Agamic rule)
 
-SHOW_VIBHUTI = True        # three white lines and one kumkum dot
+# The stone is always bare. Daily decoration (alankaram) is added by decorate_lingam.py.
 ENGRAVE_IDENTITY = True    # founding identity, 4 characters per face
 FOUNDING_IDENTITY = "4b0257e0181fb8fdfb8a8b210f8325f8d6f92993cb6943ee2c2bb927014f8eba"
 
@@ -48,6 +50,9 @@ STONE_ROUGHNESS = 0.10
 PEETAM_ROUGHNESS = 0.30
 ENGRAVING_COLOUR = (0.55, 0.42, 0.16)  # faint gold
 LAMP_COLOUR = (1.0, 0.55, 0.25)        # oil lamp
+
+SANCTUM = True             # stone floor, dark wall with a lamp above, brass lamp in front
+SURFACE_DETAIL = True      # fine grain in the stone (render only; the .glb stays plain)
 
 RENDER_ENGINE = "CYCLES"   # "CYCLES" (best) or "BLENDER_EEVEE_NEXT"/"BLENDER_EEVEE" (fast)
 SAMPLES = int(os.environ.get("AE_SAMPLES", 128))
@@ -155,8 +160,8 @@ def rudra_part(z0, mat):
     bm.faces.new(list(reversed(rings[0])))
     obj = mesh_object("Rudra part (16 faces)", bm, mat)
     bev = obj.modifiers.new("soft edges", "BEVEL")
-    bev.width = 0.004
-    bev.segments = 2
+    bev.width = 0.006
+    bev.segments = 3
     bev.limit_method = "ANGLE"
     return obj, top
 
@@ -179,66 +184,54 @@ def lathe(name, profile, segments, mat):
 
 
 def peetam(mat):
+    """Round peetam with stepped mouldings, a raised rim around a shallow basin,
+    and a curved spout (gomukhi) carrying a groove from the basin outward."""
     R, H = PEETAM_RADIUS, PEETAM_HEIGHT
+    rim = 0.028
     profile = [
-        (R * 1.02, 0.00), (R * 1.02, H * 0.10),      # base band
-        (R * 0.98, H * 0.13), (R * 0.95, H * 0.20),  # step in
-        (R * 0.95, H * 0.72),                        # drum
-        (R * 0.98, H * 0.78), (R * 1.00, H * 0.84),  # moulding
-        (R * 1.00, H * 0.95), (R * 0.98, H * 1.00),  # top rim
+        (R * 1.04, 0.00), (R * 1.04, H * 0.07),      # plinth
+        (R * 1.00, H * 0.09), (R * 1.00, H * 0.15),  # band
+        (R * 0.95, H * 0.18), (R * 0.93, H * 0.24),  # step in
+        (R * 0.93, H * 0.66),                        # drum
+        (R * 0.95, H * 0.69), (R * 0.95, H * 0.73),  # thin band
+        (R * 0.98, H * 0.76), (R * 1.02, H * 0.82),  # flare (padma)
+        (R * 1.02, H * 0.95), (R * 1.00, H * 0.99),  # top band
+        (R * 0.99, H + rim), (R * 0.93, H + rim),    # raised rim
+        (R * 0.90, H),                               # basin floor
+        (LINGAM_RADIUS * 0.95, H),
     ]
-    obj = lathe("Peetam", profile, 96, mat)
+    obj = lathe("Peetam", profile, 128, mat)
 
-    # Spout (gomukhi), at the top tier, tapering outward.
+    # Spout: lofted cross-sections from the peetam outward, tapering and dipping slightly.
     bm = bmesh.new()
-    x0, x1 = R * 0.80, R + SPOUT_LENGTH
-    w0, w1 = 0.24, 0.14
-    zb, zt = H * 0.84, H * 1.00
-    pts = [(x0, -w0, zb), (x1, -w1, zb + 0.02), (x1, w1, zb + 0.02), (x0, w0, zb),
-           (x0, -w0, zt), (x1, -w1, zt - 0.02), (x1, w1, zt - 0.02), (x0, w0, zt)]
-    v = [bm.verts.new((SPOUT_SIDE * x, y, z)) for x, y, z in pts]
-    for f in [(0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)]:
-        bm.faces.new([v[i] for i in f])
+    sections = []
+    steps = 12
+    x_start, x_end = R * 0.86, R + SPOUT_LENGTH
+    for k in range(steps + 1):
+        t = k / steps
+        x = x_start + (x_end - x_start) * t
+        half = 0.20 * (1 - t) + 0.085 * t           # half width
+        top = H + rim * (1 - t) - 0.05 * t * t      # gentle downward curve
+        depth = 0.16 * (1 - t) + 0.07 * t           # thickness
+        groove = half * 0.45
+        gdepth = 0.035 * (1 - 0.4 * t)
+        pts = [(-half, top - depth), (half, top - depth), (half, top), (groove, top),
+               (groove * 0.7, top - gdepth), (-groove * 0.7, top - gdepth), (-groove, top), (-half, top)]
+        sections.append([bm.verts.new((SPOUT_SIDE * x, y, z)) for y, z in pts])
+    n = len(sections[0])
+    for a, b in zip(sections, sections[1:]):
+        for i in range(n):
+            j = (i + 1) % n
+            bm.faces.new((a[i], a[j], b[j], b[i]))
+    bm.faces.new(list(reversed(sections[0])))
+    bm.faces.new(sections[-1])
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    spout = mesh_object("Spout (gomukhi)", bm, mat)
+    spout = mesh_object("Spout (gomukhi)", bm, mat, smooth=True)
     bev = spout.modifiers.new("soft edges", "BEVEL")
-    bev.width = 0.012
+    bev.width = 0.006
     bev.segments = 3
+    bev.limit_method = "ANGLE"
     return obj, H
-
-
-def front_band(name, z, height, radius, half_angle, mat):
-    """A thin strip following the 16 faces across the front."""
-    bm = bmesh.new()
-    steps = 24
-    lower, upper = [], []
-    apothem_scale = 1.0
-    for s in range(steps + 1):
-        a = -math.pi / 2 - half_angle + 2 * half_angle * s / steps
-        # distance from centre to the 16-sided surface at this angle
-        step = 2 * math.pi / FACES
-        local = (a + math.pi / 2 + step / 2) % step - step / 2
-        rr = radius * math.cos(math.pi / FACES) / math.cos(local) * apothem_scale + 0.002
-        lower.append(bm.verts.new((rr * math.cos(a), rr * math.sin(a), z)))
-        upper.append(bm.verts.new((rr * math.cos(a), rr * math.sin(a), z + height)))
-    for s in range(steps):
-        bm.faces.new((lower[s], lower[s + 1], upper[s + 1], upper[s]))
-    return mesh_object(name, bm, mat, smooth=True)
-
-
-def vibhuti(z_body_top, z_base):
-    white = material("Vibhuti", (0.85, 0.84, 0.80), 0.9)
-    red = material("Kumkum", (0.55, 0.04, 0.03), 0.6)
-    mid = z_base + (z_body_top - z_base) * 0.60
-    for k, dz in enumerate((-0.05, 0.0, 0.05)):
-        front_band(f"Vibhuti line {k + 1}", mid + dz, 0.022, LINGAM_RADIUS, math.radians(48), white)
-    apothem = LINGAM_RADIUS * math.cos(math.pi / FACES)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.03, depth=0.004,
-                                        location=(0, -apothem - 0.007, mid + 0.011),
-                                        rotation=(math.pi / 2, 0, 0))
-    dot = bpy.context.active_object
-    dot.name = "Kumkum"
-    dot.data.materials.append(red)
 
 
 def engrave(z_base):
@@ -268,16 +261,102 @@ def engrave(z_base):
     bpy.ops.object.convert(target="MESH")
 
 
+def add_grain(mat, base, scale=380.0, rough=(0.08, 0.20), bump=0.015):
+    """Fine stone grain: varied colour, varied gloss, tiny bump. Render only."""
+    nt = mat.node_tree
+    p = nt.nodes.get("Principled BSDF")
+    coord = nt.nodes.new("ShaderNodeTexCoord")
+    noise = nt.nodes.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = scale
+    set_input(noise, ["Detail"], 8.0)
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].position = 0.35
+    ramp.color_ramp.elements[0].color = (base[0] * 0.6, base[1] * 0.6, base[2] * 0.6, 1)
+    ramp.color_ramp.elements[1].position = 0.75
+    ramp.color_ramp.elements[1].color = (base[0] * 2.6, base[1] * 2.5, base[2] * 2.4, 1)
+    nt.links.new(coord.outputs["Object"], noise.inputs["Vector"])
+    nt.links.new(noise.outputs["Fac"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], p.inputs["Base Color"])
+
+    noise2 = nt.nodes.new("ShaderNodeTexNoise")
+    noise2.inputs["Scale"].default_value = scale / 12
+    nt.links.new(coord.outputs["Object"], noise2.inputs["Vector"])
+    mr = nt.nodes.new("ShaderNodeMapRange")
+    mr.inputs["To Min"].default_value = rough[0]
+    mr.inputs["To Max"].default_value = rough[1]
+    nt.links.new(noise2.outputs["Fac"], mr.inputs["Value"])
+    nt.links.new(mr.outputs["Result"], p.inputs["Roughness"])
+
+    bmp = nt.nodes.new("ShaderNodeBump")
+    bmp.inputs["Strength"].default_value = bump
+    nt.links.new(noise.outputs["Fac"], bmp.inputs["Height"])
+    nt.links.new(bmp.outputs["Normal"], p.inputs["Normal"])
+
+
+def emission(name, colour, strength):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    p = m.node_tree.nodes.get("Principled BSDF")
+    set_input(p, ["Base Color"], (*colour, 1))
+    set_input(p, ["Emission Color", "Emission"], (*colour, 1))
+    set_input(p, ["Emission Strength"], strength)
+    return m
+
+
+def flame(name, loc, height):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=16, radius=height / 2, location=loc)
+    f = bpy.context.active_object
+    f.name = name
+    f.scale = (0.45, 0.45, 1.0)
+    f.data.materials.append(emission(name + " glow", LAMP_COLOUR, 60))
+    for poly in f.data.polygons:
+        poly.use_smooth = True
+    data = bpy.data.lights.new(name + " light", "POINT")
+    data.energy = 6
+    data.color = LAMP_COLOUR
+    data.shadow_soft_size = 0.02
+    light = link(bpy.data.objects.new(name + " light", data))
+    light.location = (loc[0], loc[1], loc[2] + height * 0.2)
+    return f
+
+
+def sanctum(top):
+    """Floor, back wall with a small lamp above the Lingam, brass lamp in front."""
+    floor_mat = material("Floor stone", (0.020, 0.019, 0.018), 0.35)
+    wall_mat = material("Wall stone", (0.030, 0.026, 0.022), 0.85)
+    brass = material("Brass", (0.75, 0.52, 0.22), 0.3, metallic=1.0)
+    if SURFACE_DETAIL:
+        add_grain(floor_mat, (0.020, 0.019, 0.018), scale=60, rough=(0.25, 0.55), bump=0.05)
+        add_grain(wall_mat, (0.030, 0.026, 0.022), scale=25, rough=(0.7, 0.95), bump=0.2)
+
+    bpy.ops.mesh.primitive_plane_add(size=12, location=(0, 0, 0))
+    bpy.context.active_object.name = "Floor"
+    bpy.context.active_object.data.materials.append(floor_mat)
+    bpy.ops.mesh.primitive_plane_add(size=12, location=(0, 1.9, 3), rotation=(math.pi / 2, 0, 0))
+    bpy.context.active_object.name = "Back wall"
+    bpy.context.active_object.data.materials.append(wall_mat)
+
+    # Small lamp on the wall above the Lingam
+    flame("Wall lamp flame", (0, 1.82, top + 1.05), 0.07)
+
+    # Brass lamp (deepam) on the floor, front left
+    profile = [(0.0, 0.0), (0.07, 0.0), (0.08, 0.012), (0.03, 0.03), (0.025, 0.11),
+               (0.09, 0.13), (0.10, 0.15), (0.0, 0.15)]
+    lamp = lathe("Brass lamp", profile, 48, brass)
+    lamp.location = (-1.25, -0.9, 0)
+    flame("Brass lamp flame", (-1.25 + 0.075, -0.9, 0.19), 0.06)
+
+
 def lights_and_camera(top):
     scene = bpy.context.scene
     world = bpy.data.worlds.new("Sanctum")
     world.use_nodes = True
     bg = world.node_tree.nodes.get("Background")
-    bg.inputs[0].default_value = (0.004, 0.003, 0.003, 1)
+    bg.inputs[0].default_value = (0.003, 0.0025, 0.002, 1)
     bg.inputs[1].default_value = 1.0
     scene.world = world
 
-    def light(name, kind, loc, energy, colour, size=0.3):
+    def light(name, kind, loc, energy, colour, size=0.3, aim=None):
         data = bpy.data.lights.new(name, kind)
         data.energy = energy
         data.color = colour
@@ -285,20 +364,24 @@ def lights_and_camera(top):
             data.size = size
         obj = link(bpy.data.objects.new(name, data))
         obj.location = loc
-        direction = Vector((0, 0, top * 0.75)) - Vector(loc)
-        obj.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
+        target = Vector(aim) if aim else Vector((0, 0, top * 0.75))
+        obj.rotation_euler = (target - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
         return obj
 
-    light("Lamp above", "AREA", (0.0, -1.1, top + 0.9), 45, LAMP_COLOUR, 0.6)
-    light("Oil lamp right", "POINT", (1.0, -0.7, top + 0.1), 18, LAMP_COLOUR)
-    light("Soft fill left", "AREA", (-1.6, -1.2, top), 20, (0.8, 0.85, 1.0), 1.5)
-    light("Rim behind", "AREA", (0.0, 1.2, top + 0.8), 40, (1.0, 0.7, 0.45), 0.8)
+    light("Key lamp", "AREA", (0.35, -1.3, top + 1.0), 40, LAMP_COLOUR, 0.5)
+    light("Side glow right", "AREA", (1.3, -0.5, top * 0.8), 14, LAMP_COLOUR, 0.4)
+    light("Soft fill left", "AREA", (-1.8, -1.4, top), 8, (0.8, 0.85, 1.0), 2.0)
+    light("Rim behind", "AREA", (0.0, 1.2, top + 0.9), 30, (1.0, 0.7, 0.45), 0.8)
 
     cam_data = bpy.data.cameras.new("Camera")
-    cam_data.lens = 55
+    cam_data.lens = 70
     cam = link(bpy.data.objects.new("Camera", cam_data))
-    cam.location = (0.0, -3.6, top + 0.45)
-    cam.rotation_euler = (Vector((0, 0, top * 0.62)) - cam.location).to_track_quat("-Z", "Y").to_euler()
+    cam.location = (0.0, -4.7, top * 0.95 + 0.35)
+    aim = Vector((0, 0, top * 0.62))
+    cam.rotation_euler = (aim - cam.location).to_track_quat("-Z", "Y").to_euler()
+    cam_data.dof.use_dof = True
+    cam_data.dof.focus_distance = (aim - cam.location).length - LINGAM_RADIUS
+    cam_data.dof.aperture_fstop = 4.0
     scene.camera = cam
 
 
@@ -318,6 +401,12 @@ def render_settings():
     scene.render.image_settings.file_format = "PNG"
     try:
         scene.view_settings.view_transform = "AgX"
+        for look in ("AgX - Medium High Contrast", "Medium High Contrast"):
+            try:
+                scene.view_settings.look = look
+                break
+            except TypeError:
+                pass
     except TypeError:
         scene.view_settings.view_transform = "Filmic"
 
@@ -330,10 +419,21 @@ def sha256_file(path):
     return h.hexdigest()
 
 
-def main():
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
-    clear_scene()
+def sha256_script(name):
+    """SHA-256 of a script file, whether run from disk or from Blender's text editor."""
+    here = globals().get("__file__", "")
+    if here and os.path.basename(here) == name and os.path.exists(here):
+        return sha256_file(here)
+    for t in bpy.data.texts:
+        if t.filepath and os.path.basename(bpy.path.abspath(t.filepath)) == name:
+            return sha256_file(bpy.path.abspath(t.filepath))
+    path = os.path.join(os.path.dirname(os.path.abspath(here or ".")), name)
+    return sha256_file(path) if os.path.exists(path) else None
 
+
+def build_stone():
+    """Build the bare stone Lingam and peetam. Returns key measurements."""
+    clear_scene()
     stone = material("Black stone (polished)", STONE_COLOUR, STONE_ROUGHNESS, coat=0.6)
     stone_peetam = material("Black stone (peetam)", STONE_COLOUR, PEETAM_ROUGHNESS, coat=0.3)
 
@@ -349,36 +449,57 @@ def main():
         o.hide_render = True
 
     _, body_top = rudra_part(peetam_top, stone)
-    if SHOW_VIBHUTI:
-        vibhuti(body_top, peetam_top)
     if ENGRAVE_IDENTITY:
         engrave(peetam_top)
+    return {"stone": stone, "stone_peetam": stone_peetam,
+            "peetam_top": peetam_top, "body_top": body_top}
 
-    lights_and_camera(body_top)
+
+def export_glb(path):
+    """The 3D file for the website: Lingam and peetam only, plain materials."""
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in bpy.context.scene.objects:
+        if o.type == "MESH":
+            o.select_set(True)
+    bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True,
+                              export_cameras=False, export_lights=False)
+
+
+def prepare_render(info):
+    """Stone grain, sanctum, lights, camera and render settings (render only)."""
+    if SURFACE_DETAIL:
+        add_grain(info["stone"], STONE_COLOUR, scale=420,
+                  rough=(STONE_ROUGHNESS * 0.6, STONE_ROUGHNESS * 1.8), bump=0.01)
+        add_grain(info["stone_peetam"], STONE_COLOUR, scale=300,
+                  rough=(PEETAM_ROUGHNESS * 0.7, PEETAM_ROUGHNESS * 1.3), bump=0.006)
+    if SANCTUM:
+        sanctum(info["body_top"] + DOME_HEIGHT)
+    lights_and_camera(info["body_top"])
     render_settings()
 
+
+def main():
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
     png = os.path.join(OUTPUT_DIR, "lingam.png")
     glb = os.path.join(OUTPUT_DIR, "lingam.glb")
     blend = os.path.join(OUTPUT_DIR, "lingam.blend")
 
+    info = build_stone()
+    export_glb(glb)
+    prepare_render(info)
+
     bpy.context.scene.render.filepath = png
     bpy.ops.render.render(write_still=True)
-    bpy.ops.export_scene.gltf(filepath=glb, export_format="GLB", export_cameras=False, export_lights=False)
     bpy.ops.wm.save_as_mainfile(filepath=blend)
 
     lines = ["Analyticeeswarar - Shodasa Lingam provenance (SHA-256)", ""]
-    script_hash = None
-    if os.path.exists(os.path.abspath(__file__)):
-        script_hash = sha256_file(os.path.abspath(__file__))
-    else:  # run from Blender's text editor: hash the script as saved on disk
-        for t in bpy.data.texts:
-            if t.filepath and os.path.basename(bpy.path.abspath(t.filepath)) == "build_lingam.py":
-                script_hash = sha256_file(bpy.path.abspath(t.filepath))
-    if script_hash:
-        lines.append(f"{script_hash}  build_lingam.py")
+    h = sha256_script("build_lingam.py")
+    if h:
+        lines.append(f"{h}  build_lingam.py")
     for path in [png, glb, blend]:
         lines.append(f"{sha256_file(path)}  {os.path.basename(path)}")
-    lines += ["", f"Founding identity engraved: {FOUNDING_IDENTITY}",
+    lines += ["", "The bare stone Lingam, without decoration.",
+              f"Founding identity engraved: {FOUNDING_IDENTITY}",
               f"Golden ratio proportions: {GOLDEN_RATIO}",
               f"Blender {bpy.app.version_string}", ""]
     with open(os.path.join(OUTPUT_DIR, "provenance.txt"), "w", encoding="utf-8") as f:
@@ -387,4 +508,5 @@ def main():
     print(f"Done. Files in {OUTPUT_DIR}")
 
 
-main()
+if __name__ == "__main__":
+    main()

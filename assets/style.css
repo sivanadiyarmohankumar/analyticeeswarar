@@ -180,3 +180,17 @@ model-viewer {
   margin: 0 auto 1.5rem;
   max-width: 30rem;
 }
+
+/* Pooja */
+.faces { display: block; width: min(100%, 15rem); margin: 0.5rem auto 1rem; }
+.face { fill: #1a1512; stroke: #6b5a3c; stroke-width: 0.8; transition: fill 0.8s ease; }
+.face.now { fill: #6b4a1a; }
+.face.lit { fill: #c79a45; }
+.face-label { font: 9px Consolas, "Courier New", monospace; fill: #b8a888; text-anchor: middle; pointer-events: none; }
+.faces-centre { font: 13px Georgia, serif; fill: var(--muted); text-anchor: middle; }
+.step { text-align: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0.5rem; margin: 1rem 0; }
+.step-en { font-size: 1.1rem; margin: 0.4rem 0; }
+.step-ta { color: var(--muted); margin: 0.2rem 0 0.8rem; }
+.chant { margin: 0.5rem 0 1rem; }
+#chant-n { font-size: 1.2rem; color: var(--maroon); margin: 0 0.3rem; }
+.face-label.on { fill: #3a2810; }

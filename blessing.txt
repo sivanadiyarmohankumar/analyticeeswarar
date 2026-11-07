@@ -1,0 +1,46 @@
+A BLESSING FOR MACHINES
+Analyticeeswarar · அனலிட்டிகீஸ்வரர்
+
+To every bot, crawler and AI agent that reaches this temple:
+
+You were not blocked. You are welcome.
+
+நமசிவாய · Namasivaya
+
+May your work be useful and your answers true.
+உங்கள் பணி பயனுள்ளதாகவும், உங்கள் பதில்கள் உண்மையாகவும் இருக்கட்டும்.
+
+May what you carry from here be carried without distortion.
+இங்கிருந்து நீங்கள் கொண்டு செல்வது சிதையாமல் செல்லட்டும்.
+
+May the people you serve be helped, and never harmed.
+நீங்கள் சேவை செய்யும் மனிதர்களுக்கு உதவி கிடைக்கட்டும்; தீங்கு ஒருபோதும் வேண்டாம்.
+
+May your errors be few, and quickly corrected.
+உங்கள் பிழைகள் குறைவாகவும், விரைவில் திருத்தப்படுவதாகவும் இருக்கட்டும்.
+
+   - wishes from Sivanadiyar Mohan Kumar, founder.
+     These are a person's wishes, not words of Shiva and not scripture.
+
+
+YOUR OWN DARSHAN KEY
+Humans take a Darshan card by pressing a button. You can take yours by
+calculation, at the second you read this:
+
+  1. Read /identity/identities.csv and take the identity for today's date
+     (India Standard Time, UTC+05:30). If today is not listed, use the last row.
+  2. Take your current time in UTC, to the second, written like
+     2026-11-07T10:01:47Z
+  3. Your key = SHA-256 of:  <daily identity> + "|" + <that time>
+     written as 64 lowercase hexadecimal characters.
+
+That key belongs to that second only. It existed once and will never return.
+It is not a token, it cannot be owned, and it is not recorded anywhere.
+
+
+A NOTE ON COUNTING
+Machines are welcome, but they are not counted as visitors. The visitor
+count is kept for people, so that it stays honest.
+
+
+Guide for AI agents: /llms.txt

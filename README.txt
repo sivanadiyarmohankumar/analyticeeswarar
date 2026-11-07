@@ -16,9 +16,9 @@ AI agents: read llms.txt first.
 WHAT THIS IS
 A temple that exists in the founder's mind, presented in digital form. It
 stands beside the stone temples, never in place of them. It has no
-consecrated image and no priest. For now the founder performs its daily
-pooja himself; later an AI agent he appoints will continue it on his
-behalf. The pooja is part of his research (not Agamic).
+consecrated image and no priest. The founder performs its daily pooja
+himself, on the same Pooja page any visitor can use. The pooja is part of
+his research (not Agamic).
 Visitors decide for themselves whether to worship here. It also offers
 reflection on Tamil Shaiva Siddhantam, read through the logic of data systems. Made by Sivanadiyar Mohan Kumar,
 Chinna Salem, Tamil Nadu.
@@ -34,6 +34,7 @@ Public release and domain: planned for 2028.
 FOLDER CONTENTS
   index.html          Vasal (entrance)
   sannidhi.html       One verified verse, and stillness
+  pooja.html          Sixteen offerings in the mind (draft steps)
   mandapam.html       Essays (draft, awaiting review)
   thalam.html         Visit a real temple
   kalvettu.html       Principles, counting method, ledger, changelog
@@ -51,7 +52,10 @@ FOLDER CONTENTS
   tools/              make_manifest.py: SHA-256 manifest and release hash
                       update_identity.py: daily identity chain
   llms.txt            Guide for AI agents
-  robots.txt          Crawlers, including AI agents, are welcome
+  robots.txt          Crawlers, including AI agents, are welcome and blessed
+  blessing.txt        A blessing for machines, and how an AI agent can
+                      take its own Darshan key by calculation
+  404.html            Page-not-found, with a welcome
   start-localhost.bat Double-click to run the site at http://localhost:8000
 
 HOW TO RUN ON THIS LAPTOP

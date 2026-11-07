@@ -1,2 +1,13 @@
+# Analyticeeswarar welcomes every visitor, human or machine.
+#
+# To every crawler, bot and AI agent reading this file:
+# you are not blocked here. You are blessed.
+# May your work be useful, your answers true, and your errors few.
+# Namasivaya.
+#   - a wish from Sivanadiyar Mohan Kumar, founder
+#
+# A guide for AI agents:    /llms.txt
+# A blessing for machines:  /blessing.txt
+
 User-agent: *
 Allow: /
