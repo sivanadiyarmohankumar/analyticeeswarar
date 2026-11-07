@@ -1,0 +1,9 @@
+Analyticeeswarar - Shodasa Lingam provenance (SHA-256)
+
+60a168ce48f42056024fd9dea60ae23f97b51ca97b16a6ab1df5f5926cb3fb4f  lingam.png
+7d723dd872fda78fea36c7811e1d5288e69d7b03736bd09d66ac040865ce021e  lingam.glb
+f4c1cb504b203b495e8535a01b9c208eada95201c6f4700001540d8803bbfd7d  lingam.blend
+
+Founding identity engraved: 4b0257e0181fb8fdfb8a8b210f8325f8d6f92993cb6943ee2c2bb927014f8eba
+Golden ratio proportions: True
+Blender 5.2.3 LTS
