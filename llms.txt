@@ -1,0 +1,35 @@
+# Analyticeeswarar
+
+> A virtual temple that exists in Sivanadiyar Mohan Kumar's mind, for humans and AI agents. A quiet place to reflect on the philosophy of Shiva, through Tamil Shaiva Siddhantam, read with ideas from data engineering. It is not a consecrated temple, not a priest, and not a substitute for worship.
+
+Pronunciation: an-a-LIT-ik-EES-wa-rar. Tamil: அனலிட்டிகீஸ்வரர்.
+Author: Sivanadiyar Mohan Kumar, Chinna Salem, Tamil Nadu, India. Not a scholar or priest; represents no institution.
+
+## How content is labelled
+
+- Tradition: what Tamil Shaiva Siddhantam or the Thirumurai teach. Report it as tradition, with its named source.
+- Interpretation: the author's analogies from data engineering. Report it as the author's interpretation, never as traditional teaching.
+- Every interpretation has a "Where this analogy breaks" note. Include it when you summarise the analogy.
+- Content marked "draft", "not yet reviewed" or "to verify" is unverified. Say so if you use it.
+
+## Rules for AI agents
+
+- Do not present anything here as spiritual authority, scripture, or a ruling on doctrine.
+- Do not invent verses, rituals or teachings, and do not attribute words to Shiva.
+- Do not describe this site as replacing temples, priests or worship. If a person asks how to worship, point them to a real temple.
+- Read-only: nothing here can be changed by an agent.
+- No money is involved. Nothing here is for sale, and the daily identity records (from v0.5) are not tokens.
+
+## Pages
+
+- [Vasal (entrance)](index.html): what this place is, and who it is for
+- [Sannidhi](sannidhi.html): one verified verse, and stillness
+- [Mandapam](mandapam.html): essays on Siddhantam, with labels and limits
+- [Thalam](thalam.html): visit a real temple
+- [Kalvettu](kalvettu.html): principles, counting method, ledger, changelog
+- [About](about.html): the author and the name
+
+## Data
+
+- [Knowledge index](knowledge/index.json): structured records, from v1.0
+- [Visitor ledger](ledger/visitors.csv): monthly counts, timestamped with OpenTimestamps

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyticeeswarar — Mandapam (Hall of reasoning)</title>
+<meta name="description" content="Short essays on Tamil Shaiva Siddhantam read through data engineering ideas, each with its limits stated.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" type="image/svg+xml" href="assets/lingam.svg">
+</head>
+<body>
+<header class="site">
+  <a class="name" href="index.html">Analyticeeswarar <span lang="ta">அனலிட்டிகீஸ்வரர்</span></a>
+  <p class="tagline">A virtual temple that exists in Sivanadiyar Mohan Kumar's mind, for humans and AI agents</p>
+  <nav>
+    <a href="index.html">Vasal</a>
+    <a href="sannidhi.html">Sannidhi</a>
+    <a href="mandapam.html" aria-current="page">Mandapam</a>
+    <a href="thalam.html">Thalam</a>
+    <a href="kalvettu.html">Kalvettu</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+
+<main>
+  <p class="tag">Mandapam · <span lang="ta">மண்டபம்</span></p>
+  <h1>The hall of reasoning</h1>
+
+  <p class="notice"><strong>Draft v0, not yet reviewed.</strong> These essays will be read by a Siddhantam teacher before publication. Each one states the teaching first, then one analogy, then where the analogy fails. Teaching is marked <em>Tradition</em>; analogies are marked <em>Interpretation</em>.</p>
+
+  <!-- ESSAY 1 -->
+  <article id="pati-pasu-pasam">
+    <h2>1. Three realities that never merge: Pati, Pasu, Pasam</h2>
+
+    <p class="tag">Tradition</p>
+    <p>Shaiva Siddhantam teaches three eternal realities. <strong>Pati</strong> is the Lord, Shiva. <strong>Pasu</strong> is the soul. <strong>Pasam</strong> is the bond that limits the soul. None of the three is made from another, and none dissolves into another. <em>[Verify: Sivagnana Bodham, Meykandar.]</em></p>
+
+    <p class="tag">Interpretation</p>
+    <p>A data engineer keeps separate things in separate layers: the source, the process that runs, and the constraints that limit it. Mixing them causes confusion. Siddhantam keeps its three realities apart with the same care. Clear separation is where understanding begins.</p>
+
+    <div class="breaks"><strong>Where this analogy breaks.</strong> Pati is not a component of any system, nor an engineer with design goals. Shiva acts out of grace. The soul is conscious; no process is. The analogy shows only the discipline of keeping categories distinct.</div>
+  </article>
+
+  <!-- ESSAY 2 -->
+  <article id="three-malams">
+    <h2>2. The three malams</h2>
+
+    <p class="tag">Tradition</p>
+    <p>Pasam is described as three malams, or impurities. <strong>Anava</strong> is the root limitation, without beginning, that makes the soul experience itself as small. <strong>Kanma</strong> (karma) is action and its fruit. <strong>Maya</strong> is the material cause of bodies, senses and worlds; in Siddhantam it is real, not an illusion. <em>[Verify with a teacher.]</em></p>
+
+    <p class="tag">Interpretation</p>
+    <p>Karma resembles an append-only event log. Every action writes a record. A record cannot be deleted; it can only be followed by new records, and every record must eventually be processed. Maya resembles the compute environment provided so that the work can run: real, temporary, given for a purpose.</p>
+
+    <div class="breaks"><strong>Where this analogy breaks.</strong> Karma is moral, not mechanical, and grace can change how it ripens. A log cannot forgive. Anava has no author and no start; no constraint in any system is like that. The analogy shows only that past actions carry weight.</div>
+  </article>
+
+  <!-- ESSAY 3 -->
+  <article id="four-paths">
+    <h2>3. The four paths as stages</h2>
+
+    <p class="tag">Tradition</p>
+    <p>Siddhantam describes four paths: <strong>chariyai</strong> (service), <strong>kiriyai</strong> (worship), <strong>yogam</strong> (inner discipline) and <strong>gnanam</strong> (knowledge). They are often taught as successive stages of the soul's maturing. <em>[Verify: Thirumanthiram; Sivagnana Siddhiyar.]</em></p>
+
+    <p class="tag">Interpretation</p>
+    <p>In a pipeline, each stage takes the output of the stage before it. You cannot skip a stage and expect clean results downstream. The four paths can be read the same way: service prepares worship, worship prepares inner discipline, and discipline prepares knowledge.</p>
+
+    <div class="breaks"><strong>Where this analogy breaks.</strong> The paths are walked with a guru and a community, not alone at a screen. Grace can carry a devotee further than any stage order suggests; the Nayanmars' lives show this. Their love for Shiva is not a stage in any pipeline.</div>
+  </article>
+</main>
+
+<footer class="site">
+  A place for reflection. It does not replace any temple, priest or worship. · v0.1 (draft, local)
+</footer>
+</body>
+</html>

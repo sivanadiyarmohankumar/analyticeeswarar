@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyticeeswarar — Kalvettu (The record)</title>
+<meta name="description" content="Principles, the visitor counting method, the timestamped public record, and the changelog.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" type="image/svg+xml" href="assets/lingam.svg">
+</head>
+<body>
+<header class="site">
+  <a class="name" href="index.html">Analyticeeswarar <span lang="ta">அனலிட்டிகீஸ்வரர்</span></a>
+  <p class="tagline">A virtual temple that exists in Sivanadiyar Mohan Kumar's mind, for humans and AI agents</p>
+  <nav>
+    <a href="index.html">Vasal</a>
+    <a href="sannidhi.html">Sannidhi</a>
+    <a href="mandapam.html">Mandapam</a>
+    <a href="thalam.html">Thalam</a>
+    <a href="kalvettu.html" aria-current="page">Kalvettu</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+
+<main>
+  <p class="tag">Kalvettu · <span lang="ta">கல்வெட்டு</span> · Inscription</p>
+  <h1>The record</h1>
+
+  <p class="lead">Temples kept their history in stone inscriptions. This page keeps the record of Analyticeeswarar: what it promises, how it counts, and what has changed.</p>
+
+  <h2>Principles</h2>
+  <ol>
+    <li>No money. No donations, paid features, advertisements, or sale of anything.</li>
+    <li>Built to be preserved: simple open formats, few dependencies, many copies.</li>
+    <li>Start small. Grow only when people actually come.</li>
+    <li>Technology only. It does not replace temples, priests or traditional worship, and never claims to.</li>
+    <li>The visitor count is timestamped on a public blockchain so that it cannot be quietly changed later.</li>
+    <li>Respect: no invented rituals presented as traditional, no mockery, no claims of miracles or powers.</li>
+    <li>Tradition and interpretation are always labelled apart.</li>
+    <li>No personal data about visitors is stored.</li>
+    <li>Open to everyone: people of any language, background or faith, and AI agents.</li>
+  </ol>
+
+  <h2>How visitors are counted</h2>
+  <p><strong>Method v1 (not yet active).</strong> Counting begins when the site is first published. The method will be written here in full before the first count, and will not change without a new version number.</p>
+  <ul>
+    <li>Counter: a privacy-friendly tool that uses no cookies and stores no personal identifiers.</li>
+    <li>Counted each month: total page visits, and presses of the "I was here" button.</li>
+    <li>Each month's numbers are added as one line to <code>ledger/visitors.csv</code>.</li>
+    <li>The ledger is then timestamped with OpenTimestamps (Bitcoin).</li>
+  </ul>
+  <p>A timestamp proves when the ledger existed and that earlier lines were not edited afterwards. It does not prove the numbers are true; that rests on the method above.</p>
+
+  <h2>Ledger</h2>
+  <table>
+    <tr><th>Month</th><th>Visits</th><th>I was here</th><th>Method</th><th>Timestamp</th></tr>
+    <tr><td colspan="5">No entries yet. The site is in local development.</td></tr>
+  </table>
+
+  <h2>Changelog</h2>
+  <table>
+    <tr><th>Date</th><th>Version</th><th>Change</th></tr>
+    <tr><td>2026-11-07</td><td>v0.1</td><td>First local draft: six pages, three draft essays, principles.</td></tr>
+  </table>
+</main>
+
+<footer class="site">
+  A place for reflection. It does not replace any temple, priest or worship. · v0.1 (draft, local)
+</footer>
+</body>
+</html>

@@ -1,0 +1,119 @@
+/* Analyticeeswarar v0.1 — one stylesheet, system fonts only, no external dependencies. */
+
+:root {
+  --paper: #fbf8f2;
+  --ink: #2b2420;
+  --muted: #6e625a;
+  --maroon: #6b2a1a;
+  --saffron: #c26a1b;
+  --line: #e4dccf;
+  --max: 42rem;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 112.5%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", "Nirmala UI", "Latha", "Noto Serif Tamil", serif;
+  line-height: 1.65;
+}
+
+[lang="ta"] {
+  font-family: "Nirmala UI", "Latha", "Noto Sans Tamil", "Noto Serif Tamil", sans-serif;
+}
+
+header.site {
+  border-bottom: 1px solid var(--line);
+  padding: 1rem 1.25rem;
+}
+
+header.site .name {
+  display: block;
+  color: var(--maroon);
+  text-decoration: none;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+}
+
+header.site .name span { display: block; font-size: 0.85rem; color: var(--muted); }
+
+nav { margin-top: 0.5rem; font-size: 0.9rem; }
+nav a { color: var(--ink); margin-right: 1rem; text-decoration: none; border-bottom: 1px solid transparent; }
+nav a:hover, nav a[aria-current="page"] { border-bottom-color: var(--saffron); }
+
+main {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+h1, h2, h3 { color: var(--maroon); font-weight: normal; line-height: 1.3; }
+h1 { font-size: 1.8rem; margin-top: 0; }
+h2 { font-size: 1.3rem; margin-top: 2.2rem; }
+h3 { font-size: 1.05rem; margin-top: 1.6rem; }
+
+a { color: var(--maroon); }
+
+.lead { font-size: 1.1rem; }
+
+.notice {
+  border-left: 3px solid var(--saffron);
+  padding: 0.5rem 1rem;
+  background: #f6efe3;
+  margin: 1.5rem 0;
+}
+
+.lingam { display: block; margin: 2rem auto; width: 11rem; height: auto; }
+
+.verse {
+  text-align: center;
+  margin: 2rem 0;
+  padding: 1.5rem 1rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.breaks {
+  border: 1px dashed var(--muted);
+  padding: 0.75rem 1rem;
+  margin: 1.5rem 0;
+  font-size: 0.95rem;
+}
+.breaks strong { color: var(--muted); }
+
+.tag {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; margin: 1rem 0; }
+th, td { border-bottom: 1px solid var(--line); text-align: left; padding: 0.4rem 0.5rem; vertical-align: top; }
+th { color: var(--muted); font-weight: normal; }
+
+code { font-size: 0.88em; background: #f1ebe0; padding: 0 0.25em; }
+
+footer.site {
+  border-top: 1px solid var(--line);
+  padding: 1rem 1.25rem 2rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media print {
+  nav, footer.site { display: none; }
+  body { background: white; }
+}
+
+header.site .tagline {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--muted);
+}

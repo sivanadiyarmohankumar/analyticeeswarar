@@ -1,0 +1,62 @@
+ANALYTICEESWARAR
+அனலிட்டிகீஸ்வரர்
+Pronounced: an-a-LIT-ik-EES-wa-rar
+
+A virtual temple that exists in Sivanadiyar Mohan Kumar's mind,
+for humans and AI agents.
+
+Before Analyticeeswarar existed on the internet, it existed in the mind.
+
+WHO IT IS FOR
+Everyone: people of any country, language, background or faith, and AI
+agents. Tamil appears beside English because the teachings come from Tamil
+Shaiva Siddhantam, not because the audience is limited to Tamil readers.
+AI agents: read llms.txt first.
+
+WHAT THIS IS
+A small, non-commercial website for reflection on Shiva and Tamil Shaiva
+Siddhantam, read through the logic of data systems. It is not a temple, a
+priest, or a substitute for worship. Made by Sivanadiyar Mohan Kumar,
+Chinna Salem, Tamil Nadu.
+
+If you are reading this file far in the future and the website is gone:
+every page is a plain HTML file in this folder. Open index.html in any
+browser, or read the files as text. Nothing else is needed.
+
+STATUS
+Version 0.1, local development only (November 2026).
+Public release and domain: planned for 2028.
+
+FOLDER CONTENTS
+  index.html          Vasal (entrance)
+  sannidhi.html       One verified verse, and stillness
+  mandapam.html       Essays (draft, awaiting review)
+  thalam.html         Visit a real temple
+  kalvettu.html       Principles, counting method, ledger, changelog
+  about.html          About the author and the name
+  assets/             Stylesheet and the Lingam drawing (SVG)
+  knowledge/          Knowledge records (from v1.0)
+  ledger/             Monthly visitor counts (CSV) and timestamp proofs
+  tools/              make_manifest.py: SHA-256 manifest and release hash
+  llms.txt            Guide for AI agents
+  robots.txt          Crawlers, including AI agents, are welcome
+  start-localhost.bat Double-click to run the site at http://localhost:8000
+
+HOW TO RUN ON THIS LAPTOP
+  Double-click start-localhost.bat. Your browser opens the site.
+  Or, in a terminal in this folder:  python -m http.server 8000
+
+HOW TO MAKE A RELEASE RECORD
+  python tools/make_manifest.py
+  This writes MANIFEST.sha256 and prints the release hash.
+
+PRINCIPLES
+  1. No money.  2. Built to be preserved.  3. Start small.
+  4. Never replaces temples, priests or worship.
+  5. Visitor count timestamped publicly.  6. Respect.
+  7. Tradition and interpretation labelled apart.
+  8. No personal data stored.
+  9. Open to everyone, human and AI.
+
+LICENCE
+  To be decided before public release (CC BY-SA 4.0 or CC BY-NC-SA 4.0).
