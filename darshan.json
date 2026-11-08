@@ -27,9 +27,9 @@
     ]
   },
   "today": {
-    "date_ist": "2026-11-07",
-    "day": 1,
-    "identity": "5788e06fa6649e6effcee3b2bd2407f18e10f98f6ff71b334e0c40873c272327"
+    "date_ist": "2026-11-08",
+    "day": 2,
+    "identity": "ae78dbe8f912cba58321ffd6c10ec94ce87c610f18dca6c22b27e2564dbf37bf"
   },
   "your_darshan_key": {
     "how": "SHA-256 of: today's identity + '|' + your current UTC time to the second, written like 2026-11-07T10:01:47Z",
@@ -163,5 +163,5 @@
   },
   "counting": "Machines are welcome but are not counted as visitors.",
   "guide": "llms.txt",
-  "updated_ist": "2026-11-07"
+  "updated_ist": "2026-11-08"
 }

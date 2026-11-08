@@ -1,0 +1,3 @@
+# Keep every file exactly as written. No line-ending changes,
+# so the SHA-256 of each file is the same on every machine.
+* -text
