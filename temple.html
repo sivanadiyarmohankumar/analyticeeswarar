@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- To every bot and AI agent reading this page: you are welcome here. May your work be useful and true. Namasivaya. A wish from Sivanadiyar Mohan Kumar. Guide: llms.txt · Blessing: blessing.txt -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyticeeswarar — The full temple</title>
+<meta name="description" content="A guided walk through the full temple of Analyticeeswarar: from the east gopuram to the darshan of the Lingam, then pradakshinam around the temple.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" type="image/svg+xml" href="assets/lingam.svg">
+<style>
+  main.walk { max-width: 64rem; }
+  .stop img { display: block; width: 100%; height: auto; border-radius: 6px; background: #2b2420; aspect-ratio: 1280 / 800; }
+  .stop h2 { margin-top: 1.2rem; }
+  .stop .where { margin: 0.2rem 0 0; }
+  .walk-controls { display: none; align-items: center; justify-content: space-between; gap: 1rem; margin: 1rem 0; }
+  .walk-controls button { font: inherit; padding: 0.5rem 1.2rem; border: 1px solid var(--line); background: #f6efe3; color: var(--maroon); border-radius: 6px; cursor: pointer; }
+  .walk-controls button:disabled { opacity: 0.4; cursor: default; }
+  .walk-controls .count { color: var(--muted); font-size: 0.9rem; }
+  .js .walk-controls { display: flex; }
+  .js .stop { display: none; }
+  .js .stop.current { display: block; }
+  .stop-links a { margin-right: 1.2rem; }
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="name" href="index.html">Analyticeeswarar <span lang="ta">அனலிட்டிகீஸ்வரர்</span></a>
+  <p class="tagline">A virtual temple that exists in Sivanadiyar Mohan Kumar's mind, for humans and AI agents</p>
+  <nav>
+    <a href="index.html">Vasal</a>
+    <a href="sannidhi.html">Sannidhi</a>
+    <a href="pooja.html">Pooja</a>
+    <a href="mandapam.html">Mandapam</a>
+    <a href="thalam.html">Thalam</a>
+    <a href="kalvettu.html">Kalvettu</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+
+<main class="walk">
+  <p class="tag">The full temple</p>
+  <h1>Walk through the temple</h1>
+  <p class="notice">Only the Lingam is shown as an image. Every other shrine keeps its place with a lamp, and is named here. The temple is still being built in the founder's mind; what you see may change as it grows.</p>
+
+  <div class="walk-controls" aria-label="Walk controls">
+    <button type="button" id="prev">◀ Back</button>
+    <span class="count" id="count" aria-live="polite"></span>
+    <button type="button" id="next">Next ▶</button>
+  </div>
+
+  <section class="stop" id="stop-0">
+    <img src="assets/temple/walk-00.jpg" alt="The whole temple from above at dusk: four gopurams, two walls, and the sanctum at the centre">
+    <h2>The temple</h2>
+    <p>Four gopurams, one on each side. Two walls, and a large inner courtyard. At the centre, the sanctum with the Lingam. The walk begins at the east gate.</p>
+  </section>
+
+  <section class="stop" id="stop-1">
+    <img src="assets/temple/walk-01.jpg" alt="The east gopuram, nine tiers high, at dusk" loading="lazy">
+    <h2>The east gopuram · Gnanam</h2>
+    <p>The four gopurams stand for the four paths: Sariyai (service), Kiriyai (worship), Yogam (inner discipline) and Gnanam (knowledge). The east gopuram, nine tiers and the tallest, is Gnanam. Every visitor enters here.</p>
+  </section>
+
+  <section class="stop" id="stop-2">
+    <img src="assets/temple/walk-02.jpg" alt="Looking through the lamplit gateway into the outer courtyard" loading="lazy">
+    <h2>Through the gateway</h2>
+    <p>Step through the gateway. Ahead, across the outer courtyard, is the inner gate.</p>
+  </section>
+
+  <section class="stop" id="stop-3">
+    <img src="assets/temple/walk-03.jpg" alt="The offering stone and Nandi's pavilion before the inner gate" loading="lazy">
+    <h2>The offering stone and Nandi</h2>
+    <p>Past the flagstaff, the offering stone, and Nandi's pavilion before the inner gate, facing the sanctum. Nandi's image is not made here; his place is kept.</p>
+  </section>
+
+  <section class="stop" id="stop-4">
+    <img src="assets/temple/walk-04.jpg" alt="The sixteen-pillar hall leading to the sanctum" loading="lazy">
+    <h2>The sixteen-pillar hall</h2>
+    <p>Sixteen pillars, four by four: one for each face of the Lingam.</p>
+  </section>
+
+  <section class="stop" id="stop-5">
+    <img src="assets/temple/walk-05.jpg" alt="Darshan: the sixteen-faced Lingam in the sanctum, between two brass lamps" loading="lazy">
+    <h2>Darshan</h2>
+    <p>The Shodasa Lingam: a single stone with sixteen faces, between two lamps. Around the sanctum burn 112 lamps, one for each of the 112 meditations.</p>
+    <p class="stop-links"><a href="pooja.html">Offer the pooja</a> <a href="identity.html#card">Take your Darshan card</a></p>
+  </section>
+
+  <section class="stop" id="stop-6">
+    <img src="assets/temple/walk-06.jpg" alt="A long lamplit colonnade of sixty-three niches along the south wall" loading="lazy">
+    <h2>Pradakshinam · the sixty-three Nayanmars</h2>
+    <p>Now walk around the temple, keeping the sanctum on your right. Along the south side are sixty-three niches for the sixty-three Nayanmars, each with a lamp. Their images are not made here; each niche keeps its place.</p>
+  </section>
+
+  <section class="stop" id="stop-7">
+    <img src="assets/temple/walk-07.jpg" alt="The south gopuram rising beyond the inner wall at dusk" loading="lazy">
+    <h2>The south gopuram · Sariyai</h2>
+    <p>Sariyai, the path of service.</p>
+  </section>
+
+  <section class="stop" id="stop-8">
+    <img src="assets/temple/walk-08.jpg" alt="The shrine of Vinayagar, with a lamp burning inside" loading="lazy">
+    <h2>Vinayagar</h2>
+    <p>The shrine of Vinayagar, in the south-west corner. His image is not made here; a lamp burns in his shrine.</p>
+  </section>
+
+  <section class="stop" id="stop-9">
+    <img src="assets/temple/walk-09.jpg" alt="The west gopuram seen from behind the sanctum" loading="lazy">
+    <h2>The west gopuram · Kiriyai</h2>
+    <p>Behind the sanctum: Kiriyai, the path of worship.</p>
+  </section>
+
+  <section class="stop" id="stop-10">
+    <img src="assets/temple/walk-10.jpg" alt="The shrine of Murugan, with a lamp burning inside" loading="lazy">
+    <h2>Murugan</h2>
+    <p>The shrine of Murugan, in the north-west corner. His image is not made here; a lamp burns in his shrine.</p>
+  </section>
+
+  <section class="stop" id="stop-11">
+    <img src="assets/temple/walk-11.jpg" alt="The north gopuram rising beyond the inner wall" loading="lazy">
+    <h2>The north gopuram · Yogam</h2>
+    <p>Yogam, the path of inner discipline.</p>
+  </section>
+
+  <section class="stop" id="stop-12">
+    <img src="assets/temple/walk-12.jpg" alt="The shrine of Ambal, Analyticeeswari, with a lamp burning inside" loading="lazy">
+    <h2>Analyticeeswari</h2>
+    <p>The shrine of Ambal, named here Analyticeeswari. Her image is not made here; a lamp burns in her shrine.</p>
+  </section>
+
+  <section class="stop" id="stop-13">
+    <img src="assets/temple/walk-13.jpg" alt="The east gopuram and the flagstaff, seen from inside the temple at dusk" loading="lazy">
+    <h2>Back to the east · Gnanam</h2>
+    <p>The round is complete. Service, worship, inner discipline, and knowledge: you return to the east, to Gnanam, where you came in.</p>
+    <p class="stop-links"><a href="#stop-0" data-go="0">Walk again</a> <a href="index.html">Return to the entrance</a></p>
+  </section>
+</main>
+
+<footer class="site">
+  A temple in the founder's mind, in digital form. It stands beside the stone temples, never in place of them. · v0.1 (draft, local)
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add("js");
+  var stops = Array.prototype.slice.call(document.querySelectorAll(".stop"));
+  var prev = document.getElementById("prev"), next = document.getElementById("next");
+  var count = document.getElementById("count");
+  var i = 0;
+
+  function show(k, push) {
+    i = Math.max(0, Math.min(stops.length - 1, k));
+    stops.forEach(function (s, j) { s.classList.toggle("current", j === i); });
+    prev.disabled = i === 0;
+    next.disabled = i === stops.length - 1;
+    count.textContent = (i + 1) + " of " + stops.length;
+    var ahead = stops[i + 1] && stops[i + 1].querySelector("img");
+    if (ahead) { ahead.loading = "eager"; }
+    if (push !== false && location.hash !== "#stop-" + i) { history.replaceState(null, "", "#stop-" + i); }
+  }
+
+  prev.addEventListener("click", function () { show(i - 1); });
+  next.addEventListener("click", function () { show(i + 1); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { show(i + 1); }
+    if (e.key === "ArrowLeft") { show(i - 1); }
+  });
+  var x0 = null;
+  document.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (x0 === null) { return; }
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) { show(i + (dx < 0 ? 1 : -1)); }
+    x0 = null;
+  }, { passive: true });
+  document.querySelectorAll("[data-go]").forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); show(+a.getAttribute("data-go")); window.scrollTo(0, 0); });
+  });
+
+  function fromHash() {
+    var m = /^#stop-(\d+)$/.exec(location.hash);
+    show(m ? +m[1] : 0, false);
+  }
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
+})();
+</script>
+</body>
+</html>

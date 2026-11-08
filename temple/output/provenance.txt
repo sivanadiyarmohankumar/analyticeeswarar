@@ -1,0 +1,15 @@
+Analyticeeswarar - temple v0.2 provenance (SHA-256)
+
+1054bf36e830ba67e0b688717bba268873cfdbdbc1bfec551f915d371bf81e1a  temple-aerial.png
+e1f0d97d1de1fe30d8008d16b1066e1f47a46fdac7a7135fcd7b14ad9d6d803a  temple-axis.png
+40a744e37b83ea888a1a1b8c5fa46746cee25df12899914c1cb4464cb3a4b867  temple-darshan.png
+e2a32af825868fea4751f476e1908a6cbafb221f5d2eecf2ad7914dc313b6668  temple-approach.png
+b446d11c50e35632547106b8b5a5cb287c7cd77b8a3fa0c1ce7a59d16cb39bda  temple.blend
+
+Heights (m):
+  East Rajagopuram: 49.6
+  West gopuram: 37.6
+  North gopuram: 37.6
+  South gopuram: 37.6
+  Inner east gate: 21.0
+Blender 5.2.3 LTS
