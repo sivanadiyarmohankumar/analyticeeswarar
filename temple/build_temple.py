@@ -1,4 +1,4 @@
-"""Analyticeeswarar - the full temple, built from code (Version 0.3: walls, gopurams, main axis, shrines).
+"""Analyticeeswarar - the full temple, built from code (Version 0.4: Dravidian detail, name boards, Nandi).
 
 The temple that exists in Sivanadiyar Mohan Kumar's mind, in digital form.
 Not a replica of any existing temple.
@@ -16,8 +16,10 @@ Version 0.2 adds the main axis: flagstaff, offering stone, Nandi, the sixteen-pi
 hall, the inner hall and the sanctum with its vimana and the Shodasa Lingam.
 Version 0.3 adds the shrines of Analyticeeswari (Ambal), Vinayagar and Murugan,
 63 niches for the Nayanmars, and 112 lamps around the sanctum.
-Only the Lingam is shown as an image. Every other shrine, niche and Nandi's plinth
-is a placeholder holding a lamp, and is named in the walk. No statues are made.
+Version 0.4 adds Dravidian detail (moulded bases, pillars with bracket capitals,
+cornices with kudu arches, domed shikharas with nasis), name boards, and Nandi.
+Only the Lingam and Nandi are shown as images. Every other shrine and niche
+holds a lamp and carries its name. No other statues are made.
 """
 
 import hashlib
@@ -66,6 +68,17 @@ if not os.path.exists(LINGAM_GLB):
     LINGAM_GLB = os.path.join(os.path.expanduser("~"), "Documents", "analyticeeswarar",
                               "assets", "lingam.glb")
 LAMP_COLOUR = (1.0, 0.55, 0.25)
+NANDI_COLOUR = (0.02, 0.02, 0.022)          # polished black stone, like the Lingam
+NANDI_BEFORE_SANCTUM_Y = -11.0               # the second Nandi, in the hall, facing the Lingam
+SIVA_BOARD = os.path.join(os.path.dirname(os.path.abspath(globals().get("__file__", "."))),
+                          "siva-siva.png")      # red board, white Tamil letters: சிவ சிவ
+if not os.path.exists(SIVA_BOARD):
+    SIVA_BOARD = os.path.join(os.path.expanduser("~"), "Documents", "analyticeeswarar",
+                              "temple", "siva-siva.png")
+SIVA_STOREY = 3                               # on the 4th storey of the Rajagopuram
+SIVA_WIDTH = 8.5
+NAME_COLOUR = (1.0, 0.78, 0.38)              # gilded letters on the name boards
+BOARD_COLOUR = (0.16, 0.04, 0.02)
 
 # Shrines inside the inner courtyard (centre x, centre y, half size, vimana storeys)
 AMBAL = dict(name="Analyticeeswari", x=26.0, y=9.0, half=5.0, tiers=2)     # north of the sanctum
@@ -121,8 +134,8 @@ class Builder:
         bmesh.ops.create_uvsphere(self.bm, u_segments=14, v_segments=8, radius=r,
                                   matrix=frame @ Matrix.Translation(centre))
 
-    def ellipsoid(self, centre, radii, frame=Matrix()):
-        bmesh.ops.create_uvsphere(self.bm, u_segments=20, v_segments=12, radius=1.0,
+    def ellipsoid(self, centre, radii, frame=Matrix(), segs=20):
+        bmesh.ops.create_uvsphere(self.bm, u_segments=segs, v_segments=max(6, segs // 2 + 2), radius=1.0,
                                   matrix=frame @ Matrix.Translation(centre)
                                   @ Matrix.Diagonal((*radii, 1)))
 
@@ -201,8 +214,8 @@ def gopuram(stone, gold, dark, spec, frame):
     for face, out in ((-D / 2, -0.35), (D / 2, 0.35)):
         pilasters(stone, -W / 2 + 0.6, W / 2 - 0.6, face, out, 1.0, HB - 1.2, frame,
                   skip=(-door_w / 2 - 0.5, door_w / 2 + 0.5))
-    stone.box(-W / 2 - 0.9, W / 2 + 0.9, -D / 2 - 0.9, D / 2 + 0.9, HB - 1.2, HB - 0.5, frame)
-    stone.box(-W / 2 - 0.4, W / 2 + 0.4, -D / 2 - 0.4, D / 2 + 0.4, HB - 0.5, HB, frame)
+    moulded_base(stone, -W / 2, W / 2, -D / 2, D / 2, 1.0, 1.6, door=door_w / 2, frame=frame)
+    cornice(stone, -W / 2, W / 2, -D / 2, D / 2, HB - 1.2, h=1.2, over=0.9, frame=frame)
     parapet(stone, W, D, HB, frame)
 
     # storeys: each narrower, with pilasters, a window in the central bay,
@@ -238,6 +251,8 @@ def gopuram(stone, gold, dark, spec, frame):
     stone.cone((0, 0, z + 0.8), r, r, w, frame, vault, segs=24)
     for cx in (-w / 2, w / 2):                              # rounded gable ends
         stone.sphere((cx * 0.97, 0, z + 0.8 + r * 0.25), r * 0.42, frame)
+    for sy in (-1, 1):                                      # great nasi arches on the crown
+        stone.ellipsoid((0, sy * r * 0.95, z + 0.8 + r * 0.35), (r * 0.42, r * 0.16, r * 0.62), frame, segs=14)
     n = T + KALASAMS_EXTRA
     top = z + 0.8 + r * 1.25
     for i in range(n):
@@ -284,17 +299,94 @@ def ground(paving_mat, ground_mat):
 
 
 def pillar(b, x, y, z0, h, w=0.8):
-    """A square temple pillar: base block, shaft, bracket capital."""
-    b.box(x - w * 0.7, x + w * 0.7, y - w * 0.7, y + w * 0.7, z0, z0 + 0.6)
-    b.box(x - w / 2, x + w / 2, y - w / 2, y + w / 2, z0 + 0.6, z0 + h - 0.6)
-    b.box(x - w * 0.62, x + w * 0.62, y - w * 0.62, y + w * 0.62, z0 + h * 0.45, z0 + h * 0.55)
-    b.box(x - w * 1.1, x + w * 1.1, y - w * 0.45, y + w * 0.45, z0 + h - 0.6, z0 + h)
+    """A Dravidian pillar: square blocks (saduram) alternating with octagonal
+    bands (kattu), a pot-shaped capital (kumbha), a slab (palagai) and
+    bracket arms (pothigai)."""
+    hw = w / 2
+    oct8 = Matrix.Rotation(math.pi / 8, 4, "Z")
+    b.box(x - w * 0.7, x + w * 0.7, y - w * 0.7, y + w * 0.7, z0, z0 + h * 0.07)
+    b.box(x - hw, x + hw, y - hw, y + hw, z0 + h * 0.07, z0 + h * 0.30)
+    b.cone((x, y, z0 + h * 0.36), hw * 1.06, hw * 1.06, h * 0.12, rot=oct8, segs=8)
+    b.box(x - hw, x + hw, y - hw, y + hw, z0 + h * 0.42, z0 + h * 0.58)
+    b.cone((x, y, z0 + h * 0.64), hw * 1.0, hw * 0.9, h * 0.12, rot=oct8, segs=8)
+    b.cone((x, y, z0 + h * 0.735), hw * 0.72, hw * 0.72, h * 0.07, rot=oct8, segs=8)
+    b.ellipsoid((x, y, z0 + h * 0.79), (hw * 1.0, hw * 1.0, h * 0.05), segs=16)
+    b.box(x - w * 0.62, x + w * 0.62, y - w * 0.62, y + w * 0.62, z0 + h * 0.83, z0 + h * 0.86)
+    for arm in ((w * 1.15, w * 0.32), (w * 0.32, w * 1.15)):         # brackets in two directions
+        b.box(x - arm[0] * 0.75, x + arm[0] * 0.75, y - arm[1] * 0.75, y + arm[1] * 0.75,
+              z0 + h * 0.86, z0 + h * 0.93)
+        b.box(x - arm[0], x + arm[0], y - arm[1], y + arm[1], z0 + h * 0.93, z0 + h)
+
+
+def kudus(b, x0, x1, y0, y1, z, r, frame=Matrix(), step=2.2):
+    """Kudus: the small horseshoe arches that run along a Dravidian cornice."""
+    face_y = Matrix.Rotation(math.pi / 2, 4, "X")
+    face_x = Matrix.Rotation(math.pi / 2, 4, "Y")
+    for length, fixed, along_x in ((x1 - x0, (y0, y1), True), (y1 - y0, (x0, x1), False)):
+        n = max(1, int(length / step))
+        for i in range(n):
+            u = (x0 if along_x else y0) + length * (i + 0.5) / n
+            for v in fixed:
+                c = (u, v, z) if along_x else (v, u, z)
+                b.cone(c, r, r * 0.8, 0.08, frame, face_y if along_x else face_x, segs=12)
+
+
+def cornice(b, x0, x1, y0, y1, z, h=0.6, over=0.7, frame=Matrix()):
+    """Kapota: a cornice that curves out and down, with a row of kudus."""
+    for k, (f, z_a, z_b) in enumerate(((0.35, 0.0, 0.3), (0.7, 0.3, 0.62), (1.0, 0.62, 1.0))):
+        o = over * f
+        b.box(x0 - o, x1 + o, y0 - o, y1 + o, z + h * z_a, z + h * z_b, frame)
+    kudus(b, x0 - over * 0.7, x1 + over * 0.7, y0 - over * 0.7, y1 + over * 0.7,
+          z + h * 0.45, h * 0.28, frame)
+
+
+def moulded_base(b, x0, x1, y0, y1, z, H=1.2, door=None, frame=Matrix()):
+    """Adhishthanam: the moulded base of a shrine wall. Bands from the bottom:
+    upanam, jagati, kumudam (rounded), kantham (recess), pattikai.
+    `door` = half width of a gap on the y0 face."""
+    bands = ((0.30, 0.00, 0.14), (0.18, 0.14, 0.34), (0.22, 0.34, 0.46), (0.30, 0.46, 0.58),
+             (0.22, 0.58, 0.70), (0.06, 0.70, 0.82), (0.24, 0.82, 1.0))
+    for out, a, c in bands:
+        za, zc = z + H * a, z + H * c
+        b.box(x0 - out, x1 + out, y1 - 0.3, y1 + out, za, zc, frame)            # back
+        b.box(x0 - out, x0 + 0.3, y0 - out, y1 + out, za, zc, frame)            # sides
+        b.box(x1 - 0.3, x1 + out, y0 - out, y1 + out, za, zc, frame)
+        if door:
+            mid = (x0 + x1) / 2
+            b.box(x0 - out, mid - door, y0 - out, y0 + 0.3, za, zc, frame)
+            b.box(mid + door, x1 + out, y0 - out, y0 + 0.3, za, zc, frame)
+        else:
+            b.box(x0 - out, x1 + out, y0 - out, y0 + 0.3, za, zc, frame)
+
+
+def shikhara(stone, gold, cx, cy, z, r, nasis=True):
+    """Griva (neck) and an octagonal domed shikhara with arched nasis
+    on four sides, crowned by one kalasam."""
+    oct8 = Matrix.Rotation(math.pi / 8, 4, "Z")
+    stone.cone((cx, cy, z + r * 0.25), r * 0.66, r * 0.66, r * 0.5, rot=oct8, segs=8)
+    zd = z + r * 0.5
+    stone.ellipsoid((0, 0, 0), (r, r, r * 0.85),
+                    Matrix.Translation((cx, cy, zd + r * 0.25)) @ oct8, segs=8)
+    if nasis:
+        for ang in range(4):
+            a = ang * math.pi / 2
+            stone.ellipsoid((cx + math.sin(a) * r * 0.86, cy - math.cos(a) * r * 0.86, zd + r * 0.25),
+                            (r * 0.30 if ang % 2 == 0 else r * 0.12,
+                             r * 0.12 if ang % 2 == 0 else r * 0.30, r * 0.42), segs=12)
+    top = zd + r * 0.25 + r * 0.85
+    gold.cone((cx, cy, top + 0.15), r * 0.14, r * 0.14, 0.3)
+    gold.sphere((cx, cy, top + 0.3 + r * 0.17), r * 0.2)
+    gold.cone((cx, cy, top + 0.3 + r * 0.37 + r * 0.25), r * 0.14, 0.02, r * 0.5)
 
 
 def roof(b, x0, x1, y0, y1, z, thick=0.6, over=0.8):
-    b.box(x0 - over, x1 + over, y0 - over, y1 + over, z, z + thick)
-    b.box(x0 - over * 0.3, x1 + over * 0.3, y0 - over * 0.3, y1 + over * 0.3,
-          z + thick, z + thick + 0.5)
+    """Flat roof of a hall or porch: slab, kapota with kudus, and a parapet."""
+    b.box(x0 - over * 0.3, x1 + over * 0.3, y0 - over * 0.3, y1 + over * 0.3, z, z + thick * 0.5)
+    cornice(b, x0, x1, y0, y1, z + thick * 0.5, h=max(0.45, thick), over=over)
+    top = z + thick * 0.5 + max(0.45, thick)
+    w, d = x1 - x0, y1 - y0
+    if min(w, d) > 3.0:
+        parapet(b, w, d, top, Matrix.Translation(((x0 + x1) / 2, (y0 + y1) / 2, 0)))
 
 
 def flagstaff(stone, gold):
@@ -318,8 +410,7 @@ def balipeetam(stone):
 
 
 def nandi(stone):
-    """Nandi's pavilion with an empty plinth. Only the Lingam is shown as an image;
-    every other figure is a placeholder, named in the walk."""
+    """Nandi's pavilion and plinth; the statue itself is placed by nandi_statue()."""
     y, z0 = NANDI_Y, 1.3
     stone.box(-3.2, 3.2, y - 3.2, y + 3.2, 0, 0.5)                   # pavilion floor
     stone.box(-1.0, 1.0, y - 1.9, y + 1.9, 0.5, z0)                  # plinth
@@ -366,11 +457,27 @@ def axis_halls(stone, gold, dark, lamp_mat):
     stone.box(-door, door, s0, s0 + t, zb + 4.6, zb + H)               # lintel
     for face_x in (-sw, sw):                                           # pilasters on side walls
         out = 0.25 if face_x > 0 else -0.25
-        for k in range(5):
+        for k in (0, 1, 3, 4):                                         # the middle holds a niche
             y = s0 + 1 + (s1 - s0 - 2) * k / 4
             xa, xb = sorted((face_x, face_x + out))
             stone.box(xa, xb, y - 0.3, y + 0.3, zb, zb + H - 0.6)
-    stone.box(-sw - 0.7, sw + 0.7, s0 - 0.7, s1 + 0.7, zb + H - 0.6, zb + H)   # cornice
+    moulded_base(stone, -sw, sw, s0, s1, zb, 1.3, door=door)
+    for (nx, ny, rot) in ((-sw, (s0 + s1) / 2, "x"), (sw, (s0 + s1) / 2, "x"), (0, s1, "y")):
+        # empty niches (koshtam) on the south, north and west walls
+        if rot == "x":
+            out = 0.35 if nx > 0 else -0.35
+            xa, xb = sorted((nx, nx + out))
+            pa, pb = sorted((nx, nx + (0.05 if nx > 0 else -0.05)))
+            dark.box(pa, pb, ny - 0.6, ny + 0.6, zb + 1.6, zb + 4.0)
+            stone.box(xa, xb, ny - 1.0, ny - 0.65, zb + 1.4, zb + 4.4)
+            stone.box(xa, xb, ny + 0.65, ny + 1.0, zb + 1.4, zb + 4.4)
+            stone.box(min(xa, xb) - 0.1, max(xa, xb) + 0.1, ny - 1.15, ny + 1.15, zb + 4.4, zb + 4.8)
+        else:
+            dark.box(-0.6, 0.6, s1 + 0.33, s1 + 0.37, zb + 1.6, zb + 4.0)
+            stone.box(-1.0, -0.65, s1, s1 + 0.35, zb + 1.4, zb + 4.4)
+            stone.box(0.65, 1.0, s1, s1 + 0.35, zb + 1.4, zb + 4.4)
+            stone.box(-1.15, 1.15, s1, s1 + 0.45, zb + 4.4, zb + 4.8)
+    cornice(stone, -sw, sw, s0, s1, zb + H - 0.9, h=0.9, over=0.8)
     cy = (s0 + s1) / 2
     fr = Matrix.Translation((0, cy, 0))
     parapet(stone, 2 * sw, s1 - s0, zb + H, fr)
@@ -382,11 +489,7 @@ def axis_halls(stone, gold, dark, lamp_mat):
                   z + h * 0.7, z + h * 0.85)
         parapet(stone, w, w, z + h * 0.85, fr)
         z += h
-    stone.cone((0, cy, z + 0.6), 1.7, 1.7, 1.2, segs=16)               # neck
-    stone.ellipsoid((0, cy, z + 2.4), (2.6, 2.6, 2.1))                 # dome (stupi)
-    gold.cone((0, cy, z + 4.7), 0.45, 0.45, 0.6)
-    gold.sphere((0, cy, z + 5.4), 0.7)
-    gold.cone((0, cy, z + 6.5), 0.45, 0.03, 1.2)
+    shikhara(stone, gold, 0, cy, z, 2.6)
 
     # lamps beside the Lingam: brass stands with flames and warm light
     lingam_y = (s0 + t + s1 - t) / 2
@@ -432,7 +535,8 @@ def small_shrine(stone, gold, spec):
     stone.box(cx - h + t, cx - door, cy - h, cy - h + t, zb, zb + H)
     stone.box(cx + door, cx + h - t, cy - h, cy - h + t, zb, zb + H)
     stone.box(cx - door, cx + door, cy - h, cy - h + t, zb + H * 0.62, zb + H)
-    stone.box(cx - h - 0.5, cx + h + 0.5, cy - h - 0.5, cy + h + 0.5, zb + H - 0.4, zb + H)
+    moulded_base(stone, cx - h, cx + h, cy - h, cy + h, zb, 0.9, door=door)
+    cornice(stone, cx - h, cx + h, cy - h, cy + h, zb + H - 0.6, h=0.6, over=0.5)
     fr = Matrix.Translation((cx, cy, 0))
     parapet(stone, 2 * h, 2 * h, zb + H, fr)
     for px in (-h * 0.75, h * 0.75):                         # porch
@@ -447,11 +551,7 @@ def small_shrine(stone, gold, spec):
         parapet(stone, w, w, z + 1.7, fr)
         z += 1.9
         w *= 0.75
-    stone.cone((cx, cy, z + 0.4), w * 0.3, w * 0.3, 0.8, segs=16)
-    stone.ellipsoid((cx, cy, z + 1.5), (w * 0.45, w * 0.45, w * 0.38))
-    gold.cone((cx, cy, z + 1.5 + w * 0.38 + 0.2), 0.3, 0.3, 0.4)
-    gold.sphere((cx, cy, z + 1.5 + w * 0.38 + 0.75), 0.45)
-    gold.cone((cx, cy, z + 1.5 + w * 0.38 + 1.5), 0.3, 0.02, 0.8)
+    shikhara(stone, gold, cx, cy, z, max(1.2, w * 0.5))
     return Vector((cx, cy + t * 0.5, zb))
 
 
@@ -508,6 +608,144 @@ def lamp_ring(stone, gold, flame):
             d -= L
 
 
+def nandi_statue(name, loc, scale, mat, angle=0.0):
+    """A seated Nandi in polished black stone, facing local +y (toward the Lingam).
+    Smooth blended forms; a sculptor's version can replace it later."""
+    mb = bpy.data.metaballs.new(name)
+    mb.resolution = 0.035
+    mb.render_resolution = 0.025
+    mb.threshold = 0.6
+    forms = [  # centre (x, y, z), half sizes (x, y, z)
+        ((0, -0.1, 0.6), (0.7, 1.25, 0.6)),        # body
+        ((0, 0.6, 0.7), (0.62, 0.6, 0.62)),        # chest
+        ((0, 0.38, 1.15), (0.42, 0.42, 0.42)),     # hump
+        ((0.42, -0.75, 0.55), (0.42, 0.65, 0.5)),  # haunches
+        ((-0.42, -0.75, 0.55), (0.42, 0.65, 0.5)),
+        ((0, 0.0, 0.2), (0.78, 1.4, 0.26)),        # folded legs, merged as a base
+        ((0.3, 1.0, 0.18), (0.22, 0.55, 0.2)),     # forelegs tucked forward
+        ((-0.3, 1.0, 0.18), (0.22, 0.55, 0.2)),
+        ((0, 0.95, 1.12), (0.36, 0.42, 0.46)),     # neck
+        ((0, 1.05, 0.62), (0.25, 0.35, 0.35)),     # dewlap
+        ((0, 1.22, 1.46), (0.27, 0.36, 0.38)),     # head
+        ((0, 1.5, 1.24), (0.21, 0.22, 0.26)),      # muzzle
+        ((0.3, 1.12, 1.58), (0.24, 0.1, 0.14)),    # ears
+        ((-0.3, 1.12, 1.58), (0.24, 0.1, 0.14)),
+    ]
+    for c, size in forms:
+        el = mb.elements.new(type="ELLIPSOID")
+        el.co = c
+        el.radius = 1.0
+        el.size_x, el.size_y, el.size_z = size
+        el.stiffness = 2.0
+    mb.materials.append(mat)
+    world = (Matrix.Translation(loc) @ Matrix.Rotation(angle, 4, "Z")
+             @ Matrix.Diagonal((scale, scale, scale, 1)))
+    obj = bpy.data.objects.new(name, mb)
+    bpy.context.scene.collection.objects.link(obj)
+    obj.matrix_world = world
+    horns = Builder(name + " horns", mat)
+    for sx in (-1, 1):
+        rot = (Matrix.Rotation(sx * -0.6, 4, "Y") @ Matrix.Rotation(-0.2, 4, "X")
+               @ Matrix.Translation((0, 0, 0.1)))
+        horns.cone((sx * 0.15, 1.14, 1.7), 0.06, 0.015, 0.24, world, rot, segs=12)
+    horns.finish(smooth=True)
+
+
+def name_board(text, matrix, size, board_mat, text_mat):
+    """A name board facing local -y: a dark board with gilded letters."""
+    w = len(text) * size * 0.62 + size * 1.4
+    h = size * 1.8
+    b = Builder("Board " + text, board_mat)
+    b.box(-w / 2, w / 2, 0.0, 0.08, -h / 2, h / 2, matrix)
+    b.finish()
+    curve = bpy.data.curves.new("Name " + text, "FONT")
+    curve.body = text
+    curve.size = size
+    curve.align_x = "CENTER"
+    curve.align_y = "CENTER"
+    curve.extrude = 0.012
+    curve.materials.append(text_mat)
+    obj = bpy.data.objects.new("Name " + text, curve)
+    bpy.context.scene.collection.objects.link(obj)
+    obj.matrix_world = matrix @ Matrix.Translation((0, -0.02, 0)) @ Matrix.Rotation(math.pi / 2, 4, "X")
+
+
+def name_boards():
+    board = material("Name board", BOARD_COLOUR, rough=0.6)
+    letters = bpy.data.materials.new("Gilded letters")
+    letters.use_nodes = True
+    pr = letters.node_tree.nodes.get("Principled BSDF")
+    pr.inputs["Base Color"].default_value = (*NAME_COLOUR, 1)
+    pr.inputs["Metallic"].default_value = 1.0
+    pr.inputs["Roughness"].default_value = 0.3
+    pr.inputs["Emission Color"].default_value = (*NAME_COLOUR, 1)
+    pr.inputs["Emission Strength"].default_value = 1.5
+
+    def on_gopuram(spec, frame, outer_text, inner_text):
+        D, HB, HT = spec["depth"], spec["base"], spec["tier"]
+        door_h = HB * 0.62
+        if outer_text:
+            m = frame @ Matrix.Translation((0, -D / 2 - 0.5, door_h + (HB - 1.2 - door_h) / 2))
+            name_board(outer_text, m, 0.8, board, letters)
+        if inner_text:
+            m = (frame @ Matrix.Translation((0, D * 0.43 + 0.55, HB + HT * 0.62 * 0.45))
+                 @ Matrix.Rotation(math.pi, 4, "Z"))
+            name_board(inner_text, m, 0.75, board, letters)
+
+    mid_y = (OUTER_Y0 + OUTER_Y1) / 2
+    on_gopuram(RAJAGOPURAM, frame_at(0, OUTER_Y0, 0), "ANALYTICEESWARAR", "GNANAM")
+    on_gopuram(GOPURAM, frame_at(-OUTER_X, mid_y, -math.pi / 2), None, "SARIYAI")
+    on_gopuram(GOPURAM, frame_at(0, OUTER_Y1, math.pi), None, "KIRIYAI")
+    on_gopuram(GOPURAM, frame_at(OUTER_X, mid_y, math.pi / 2), None, "YOGAM")
+    for spec in (AMBAL, VINAYAGAR, MURUGAN):
+        cx, cy, h = spec["x"], spec["y"], spec["half"]
+        H, zb = h * 1.25, 0.8
+        m = Matrix.Translation((cx, cy - h - 4.4 - 0.4 - 0.1, zb + H * 0.75 + 0.35))
+        name_board(spec["name"], m, 0.34, board, letters)
+    x_face = -INNER_X + WALL_THICKNESS / 2 + 5.6 + 0.6
+    for y in (-6.0, 34.0):
+        m = Matrix.Translation((x_face, y, 5.15)) @ Matrix.Rotation(math.pi / 2, 4, "Z")
+        name_board("63 Nayanmars", m, 0.45, board, letters)
+
+
+def siva_board():
+    """The lit board on the outer face of the Rajagopuram: சிவ சிவ in white on red.
+    The picture is siva-siva.png (made once with a Tamil font, so the letters join correctly)."""
+    if not os.path.exists(SIVA_BOARD):
+        print("Board picture not found:", SIVA_BOARD)
+        return
+    spec, T = RAJAGOPURAM, RAJAGOPURAM["tiers"]
+    k = (SIVA_STOREY / T) ** 0.9
+    d = spec["depth"] * 0.86 * (1 - 0.42 * k)
+    z = spec["base"] + SIVA_STOREY * spec["tier"] + spec["tier"] * 0.45
+    img = bpy.data.images.load(SIVA_BOARD)
+    w = SIVA_WIDTH
+    h = w * img.size[1] / img.size[0]
+    y = OUTER_Y0 - (d / 2 + 0.7 + 0.15)
+    me = bpy.data.meshes.new("Siva Siva board")
+    me.from_pydata([(-w / 2, y, z - h / 2), (w / 2, y, z - h / 2), (w / 2, y, z + h / 2), (-w / 2, y, z + h / 2)],
+                   [], [(0, 1, 2, 3)])
+    uv = me.uv_layers.new()
+    for loop, co in zip(me.loops, ((0, 0), (1, 0), (1, 1), (0, 1))):
+        uv.data[loop.index].uv = co
+    mat = bpy.data.materials.new("Siva Siva board")
+    mat.use_nodes = True
+    nt = mat.node_tree
+    pr = nt.nodes.get("Principled BSDF")
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = img
+    nt.links.new(tex.outputs["Color"], pr.inputs["Base Color"])
+    nt.links.new(tex.outputs["Color"], pr.inputs["Emission Color"])
+    pr.inputs["Emission Strength"].default_value = 1.2
+    pr.inputs["Roughness"].default_value = 0.5
+    me.materials.append(mat)
+    obj = bpy.data.objects.new("Siva Siva board", me)
+    bpy.context.scene.collection.objects.link(obj)
+    back = Builder("Siva Siva board frame", material("Board frame", (0.08, 0.02, 0.01), rough=0.6))
+    back.box(-w / 2 - 0.12, w / 2 + 0.12, y + 0.01, y + 0.2, z - h / 2 - 0.12, z + h / 2 + 0.12)
+    back.finish()
+
+
 def build():
     stone_mat = material("Granite", STONE_COLOUR)
     gold_mat = material("Kalasam gold", GOLD_COLOUR, rough=0.3, metal=1.0)
@@ -557,6 +795,16 @@ def build():
     gold.finish(smooth=True)
     dark.finish()
     place_lingam(lingam_y)
+    black = material("Nandi stone", NANDI_COLOUR, rough=0.25)
+    nandi_statue("Nandi", (0, NANDI_Y - 0.25, 1.3), 1.15, black)
+    p = Builder("Nandi pedestal before the sanctum", stone.mat)
+    y = NANDI_BEFORE_SANCTUM_Y
+    p.box(-1.1, 1.1, y - 1.9, y + 1.9, PLATFORM, PLATFORM + 0.25)
+    p.box(-0.95, 0.95, y - 1.75, y + 1.75, PLATFORM + 0.25, PLATFORM + 0.6)
+    p.finish()
+    nandi_statue("Nandi before the sanctum", (0, y - 0.25, PLATFORM + 0.6), 0.95, black)
+    name_boards()
+    siva_board()
     return heights
 
 
@@ -614,7 +862,7 @@ def render_settings():
     scene = bpy.context.scene
     scene.render.engine = RENDER_ENGINE
     scene.render.resolution_x, scene.render.resolution_y = RESOLUTION
-    scene.render.resolution_percentage = 100
+    scene.render.resolution_percentage = int(os.environ.get("AE_PERCENT", 100))
     scene.view_settings.view_transform = "AgX"
     if RENDER_ENGINE == "CYCLES":
         scene.cycles.samples = SAMPLES
@@ -642,16 +890,18 @@ def main():
         ("Gateway", (0, OUTER_Y0 - 6, 1.7), (0, INNER_Y0, 4), 28),
         ("Flagstaff and Nandi", (5, OUTER_Y0 + 14, 1.7), (0, INNER_Y0, 7), 24),
         ("Sixteen-pillar hall", (2, INNER_Y0 + 8, 1.7), (0, -15, 3), 24),
+        ("Nandi before the sanctum", (0.6, NANDI_BEFORE_SANCTUM_Y - 5.0, PLATFORM + 2.3),
+         (0, SANCTUM_Y[0] + 6.0, PLATFORM + 1.6), 40),
         ("Darshan", (0.0, INNER_HALL_Y[0] + 3.0, PLATFORM + 1.65),
          (0, SANCTUM_Y[0] + 6.0, PLATFORM + 1.3), 70),
         ("Nayanmars", (-30, -30, 1.7), (-52, 5, 3), 24),
         ("South gopuram", (-30, 10, 1.7), (-OUTER_X, 0, 18), 28),
-        ("Vinayagar", (VINAYAGAR["x"], VINAYAGAR["y"] - 14, 1.7), (VINAYAGAR["x"], VINAYAGAR["y"], 2.5), 28),
+        ("Vinayagar", (VINAYAGAR["x"] + 1.5, VINAYAGAR["y"] - 21, 1.7), (VINAYAGAR["x"], VINAYAGAR["y"], 4.0), 28),
         ("West gopuram", (0, 40, 1.7), (0, OUTER_Y1, 16), 26),
-        ("Murugan", (MURUGAN["x"], MURUGAN["y"] - 14, 1.7), (MURUGAN["x"], MURUGAN["y"], 2.5), 28),
+        ("Murugan", (MURUGAN["x"] - 1.5, MURUGAN["y"] - 21, 1.7), (MURUGAN["x"], MURUGAN["y"], 4.0), 28),
         ("North gopuram", (30, 30, 1.7), (OUTER_X, 0, 16), 26),
-        ("Analyticeeswari", (AMBAL["x"] + 0.3, AMBAL["y"] - AMBAL["half"] - 9, 1.7),
-         (AMBAL["x"], AMBAL["y"], 2.5), 35),
+        ("Analyticeeswari", (AMBAL["x"] + 1.0, AMBAL["y"] - 23, 1.7),
+         (AMBAL["x"], AMBAL["y"], 4.5), 30),
         ("Back to the east", (18, OUTER_Y0 + 32, 1.7), (0, OUTER_Y0, 22), 22),
     ]
     views = {f"walk-{i:02d}.png": camera(name, loc, target, lens)
@@ -669,7 +919,7 @@ def main():
     bpy.ops.wm.save_as_mainfile(filepath=blend)
     outputs.append(blend)
 
-    lines = ["Analyticeeswarar - temple v0.3 provenance (SHA-256)", ""]
+    lines = ["Analyticeeswarar - temple v0.4 provenance (SHA-256)", ""]
     lines += [f"{sha256_file(p)}  {os.path.basename(p)}" for p in outputs]
     lines += ["", "Heights (m):"] + [f"  {k}: {v:.1f}" for k, v in heights.items()]
     lines += [f"Blender {bpy.app.version_string}", ""]
