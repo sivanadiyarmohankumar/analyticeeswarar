@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Analyticeeswarar — Abhishekam test</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" type="image/svg+xml" href="assets/lingam.svg">
+<style>
+  .abhishekam { position: relative; max-width: 800px; margin: 1rem auto; }
+  .abhishekam canvas { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 6px;
+    background: #1a1410; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+    -webkit-touch-callout: none; cursor: pointer; }
+  .offerings { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; margin: 0.8rem 0; }
+  .offerings button { font: inherit; padding: 0.55rem 1.3rem; border: 1px solid var(--line); background: #f6efe3;
+    color: var(--maroon); border-radius: 6px; cursor: pointer; }
+  .offerings button[aria-pressed="true"] { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+  .hint { text-align: center; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="name" href="index.html">Analyticeeswarar <span lang="ta">அனலிட்டிகீஸ்வரர்</span></a>
+  <p class="tagline">A virtual temple that exists in Sivanadiyar Mohan Kumar's mind, for humans and AI agents</p>
+</header>
+
+<main>
+  <p class="tag">Test page · not part of the site yet</p>
+  <h1>Abhishekam: water and milk</h1>
+
+  <div class="offerings" role="group" aria-label="Choose what to pour">
+    <button type="button" id="water" aria-pressed="true">Water</button>
+    <button type="button" id="milk" aria-pressed="false">Milk</button>
+    <button type="button" id="pour">Hold to pour</button>
+  </div>
+
+  <div class="abhishekam">
+    <canvas id="stone" width="800" height="800" tabindex="0"
+            aria-label="The Lingam. Press and hold to pour the chosen offering over it."></canvas>
+  </div>
+  <p class="hint" id="hint">Press and hold on the Lingam to pour. Release to stop.</p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var canvas = document.getElementById("stone");
+  var ctx = canvas.getContext("2d");
+  var S = Math.round(Math.min(1600, 800 * Math.min(2, window.devicePixelRatio || 1)));
+  canvas.width = canvas.height = S;
+  var coat = document.createElement("canvas");            // milk left on the stone
+  coat.width = coat.height = S;
+  var cctx = coat.getContext("2d");
+  var wet = document.createElement("canvas");             // water running down the stone
+  wet.width = wet.height = S;
+  var wctx = wet.getContext("2d");
+
+  // Where things are in the picture, as fractions of its size
+  var G = { cx: 0.500, top: 0.157, domeBase: 0.272, hw: 0.123, base: 0.569, baseRy: 0.022,
+            poolY: 0.568, poolRx: 0.300, poolRy: 0.052,
+            spoutA: [0.800, 0.574], spoutB: [0.944, 0.588], floor: 0.86 };
+  var domeH = G.domeBase - G.top;
+  var COLOUR = { water: [200, 230, 255], milk: [255, 253, 246] };
+
+  var img = new Image();
+  var kind = "water", pouring = false, running = false, last = 0;
+  var drops = [], falling = [], pool = { milk: 0, flow: 0 }, wetLeft = 0;
+
+  function px(v) { return v * S; }
+
+  function lingamPath(c) {
+    c.beginPath();
+    c.moveTo(px(G.cx - G.hw), px(G.base));
+    c.lineTo(px(G.cx - G.hw), px(G.domeBase));
+    c.ellipse(px(G.cx), px(G.domeBase), px(G.hw), px(domeH), 0, Math.PI, 2 * Math.PI);
+    c.lineTo(px(G.cx + G.hw), px(G.base));
+    c.ellipse(px(G.cx), px(G.base), px(G.hw), px(G.baseRy), 0, 0, Math.PI);
+    c.closePath();
+  }
+
+  function spawn(n) {
+    for (var i = 0; i < n; i++) {
+      drops.push({ kind: kind, u: Math.random() * 2 - 1, a: 0.03, stage: 0, vy: 0,
+                   sp: 0.75 + Math.random() * 0.6, x: px(G.cx), y: px(G.top), ox: px(G.cx), oy: px(G.top) });
+    }
+  }
+
+  function step(k) {
+    var arrived = 0;
+    for (var i = drops.length - 1; i >= 0; i--) {
+      var d = drops[i];
+      d.ox = d.x; d.oy = d.y;
+      if (d.stage === 0) {                                   // over the dome
+        d.a += (0.030 + 0.055 * d.a) * k * d.sp;
+        if (d.a >= Math.PI / 2) { d.a = Math.PI / 2; d.stage = 1; d.vy = 0.0035 * d.sp; }
+        d.x = px(G.cx + d.u * G.hw * 0.97 * Math.sin(d.a));
+        d.y = px(G.domeBase - domeH * Math.cos(d.a));
+      } else {                                               // down the faces
+        d.vy += 0.00030 * k;
+        d.y += px(d.vy) * k;
+        var end = px(G.base + G.baseRy * Math.sqrt(Math.max(0, 1 - d.u * d.u)));
+        if (d.y >= end) {
+          arrived++;
+          if (d.kind === "milk") { pool.milk = Math.min(1, pool.milk + 0.0035); }
+          else { pool.milk = Math.max(0, pool.milk - 0.0022); }
+          drops.splice(i, 1);
+        }
+      }
+    }
+    pool.flow += ((arrived > 0 ? 1 : 0) - pool.flow) * 0.04 * k;
+    if (pool.flow > 0.08 && Math.random() < 0.5 * pool.flow * k) {
+      falling.push({ x: px(G.spoutB[0]) + (Math.random() - 0.5) * px(0.004), y: px(G.spoutB[1]), vy: px(0.002), m: pool.milk });
+    }
+    for (var j = falling.length - 1; j >= 0; j--) {
+      var f = falling[j];
+      f.vy += px(0.00045) * k; f.y += f.vy * k;
+      if (f.y > px(G.floor)) { falling.splice(j, 1); }
+    }
+  }
+
+  function mixColour(m, alpha) {
+    var w = COLOUR.water, k = COLOUR.milk;
+    return "rgba(" + Math.round(w[0] + (k[0] - w[0]) * m) + "," + Math.round(w[1] + (k[1] - w[1]) * m) + "," +
+           Math.round(w[2] + (k[2] - w[2]) * m) + "," + alpha + ")";
+  }
+
+  function draw(t) {
+    var unit = S / 800;
+    ctx.globalCompositeOperation = "source-over";
+    ctx.drawImage(img, 0, 0, S, S);
+
+    // the basin: milk gathers, water clears it
+    if (pool.milk > 0.01 || pool.flow > 0.02) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(px(G.cx), px(G.poolY), px(G.poolRx), px(G.poolRy), 0, 0, 2 * Math.PI);
+      ctx.clip();
+      ctx.fillStyle = "rgba(255,253,246," + (0.88 * pool.milk).toFixed(3) + ")";
+      ctx.fillRect(0, 0, S, S);
+      ctx.strokeStyle = mixColour(pool.milk, (0.25 * pool.flow).toFixed(3));
+      ctx.lineWidth = 1.5 * unit;
+      for (var r = 0; r < 3; r++) {                           // ripples spreading from the stone
+        var ph = ((t / 900) + r / 3) % 1;
+        ctx.beginPath();
+        ctx.ellipse(px(G.cx), px(G.poolY), px(G.hw + (G.poolRx - G.hw) * ph), px(G.baseRy + (G.poolRy - G.baseRy) * ph), 0, 0, 2 * Math.PI);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // the stone stands in front of the back of the basin
+    ctx.save();
+    lingamPath(ctx);
+    ctx.clip();
+    ctx.drawImage(img, 0, 0, S, S);
+    ctx.drawImage(coat, 0, 0);
+    ctx.lineCap = "round";
+    wctx.globalCompositeOperation = "destination-out";       // water trails thin out behind each drop
+    wctx.fillStyle = "rgba(0,0,0,0.085)";
+    wctx.fillRect(0, 0, S, S);
+    wctx.globalCompositeOperation = "source-over";
+    wctx.lineCap = "round";
+    for (var i = 0; i < drops.length; i++) {
+      var d = drops[i];
+      if (d.kind === "milk") {
+        ctx.strokeStyle = "rgba(255,253,246,0.85)"; ctx.lineWidth = 4 * unit;
+        ctx.beginPath(); ctx.moveTo(d.ox, d.oy); ctx.lineTo(d.x, d.y); ctx.stroke();
+      } else {
+        wctx.strokeStyle = "rgba(185,215,240,0.55)"; wctx.lineWidth = 2.2 * unit;
+        wctx.beginPath(); wctx.moveTo(d.ox, d.oy); wctx.lineTo(d.x, d.y); wctx.stroke();
+      }
+    }
+    ctx.globalCompositeOperation = "lighter";
+    ctx.globalAlpha = 0.8;
+    ctx.drawImage(wet, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.restore();
+    ctx.globalCompositeOperation = "source-over";
+
+    // what is left on the stone: milk clings and fades, water washes it away
+    cctx.lineCap = "round";
+    for (var c = 0; c < drops.length; c++) {
+      var q = drops[c];
+      if (q.kind === "milk") {
+        cctx.globalCompositeOperation = "source-over";
+        cctx.strokeStyle = "rgba(255,253,246,0.30)"; cctx.lineWidth = 15 * unit;
+      } else {
+        cctx.globalCompositeOperation = "destination-out";
+        cctx.strokeStyle = "rgba(0,0,0,0.22)"; cctx.lineWidth = 13 * unit;
+      }
+      cctx.beginPath(); cctx.moveTo(q.ox, q.oy); cctx.lineTo(q.x, q.y); cctx.stroke();
+    }
+    cctx.globalCompositeOperation = "destination-out";
+    cctx.fillStyle = "rgba(0,0,0,0.006)";
+    cctx.fillRect(0, 0, S, S);
+
+    // the stream from above
+    if (pouring) {
+      var milk = kind === "milk";
+      var w = (milk ? 9 : 7) * unit, top = 0, bottom = px(G.top) + 2 * unit;
+      ctx.beginPath();
+      for (var s = 0; s <= 12; s++) {
+        var y = top + (bottom - top) * s / 12;
+        var wob = Math.sin(t / 70 + s * 0.9) * 1.2 * unit;
+        ctx.lineTo(px(G.cx) - w * (0.55 + 0.45 * s / 12) + wob, y);
+      }
+      for (var s2 = 12; s2 >= 0; s2--) {
+        var y2 = top + (bottom - top) * s2 / 12;
+        var wob2 = Math.sin(t / 70 + s2 * 0.9) * 1.2 * unit;
+        ctx.lineTo(px(G.cx) + w * (0.55 + 0.45 * s2 / 12) + wob2, y2);
+      }
+      ctx.closePath();
+      ctx.fillStyle = milk ? "rgba(255,253,246,0.95)" : "rgba(205,232,255,0.50)";
+      ctx.fill();
+      if (!milk) {                                            // a bright thread inside the water
+        ctx.strokeStyle = "rgba(255,255,255,0.55)"; ctx.lineWidth = 1.5 * unit;
+        ctx.beginPath(); ctx.moveTo(px(G.cx) - 1.5 * unit, top); ctx.lineTo(px(G.cx) - 1.5 * unit, bottom); ctx.stroke();
+      }
+      ctx.fillStyle = milk ? "rgba(255,253,246,0.9)" : "rgba(215,238,255,0.55)";
+      for (var b = 0; b < 5; b++) {                           // splash where it meets the stone
+        var ang = Math.PI * (1.05 + 0.9 * Math.random()), rad = (6 + 14 * Math.random()) * unit;
+        ctx.beginPath();
+        ctx.arc(px(G.cx) + Math.cos(ang) * rad, px(G.top) + Math.sin(ang) * rad * 0.6 + 3 * unit, (1 + Math.random() * 1.6) * unit, 0, 2 * Math.PI);
+        ctx.fill();
+      }
+    }
+
+    // out through the spout
+    if (pool.flow > 0.03) {
+      ctx.strokeStyle = mixColour(pool.milk, Math.min(0.9, (0.35 + 0.55 * pool.milk) * pool.flow * 1.4).toFixed(3));
+      ctx.lineWidth = 5 * unit; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(px(G.spoutA[0]), px(G.spoutA[1])); ctx.lineTo(px(G.spoutB[0]), px(G.spoutB[1])); ctx.stroke();
+    }
+    for (var j = 0; j < falling.length; j++) {
+      var f = falling[j];
+      ctx.strokeStyle = mixColour(f.m, (0.45 + 0.45 * f.m).toFixed(3));
+      ctx.lineWidth = 3 * unit; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(f.x, f.y - Math.min(18 * unit, f.vy * 2.2)); ctx.lineTo(f.x, f.y); ctx.stroke();
+    }
+  }
+
+  function frame(t) {
+    var k = Math.min(3, (t - last) / 16.7) || 1;
+    last = t;
+    if (pouring) { spawn(Math.round((kind === "water" ? 8 : 5) * k)); }
+    step(k);
+    if (!pouring && drops.length === 0) { pool.milk = Math.max(0, pool.milk - 0.0006 * k); }
+    draw(t);
+    wetLeft = pouring || drops.length ? 40 : wetLeft - 1;      // let the last trails fade out
+    if (pouring || drops.length || falling.length || pool.flow > 0.01 || pool.milk > 0.001 || wetLeft > 0) {
+      requestAnimationFrame(frame);
+    } else {
+      running = false;
+      draw(t);
+    }
+  }
+
+  function start() { pouring = true; if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
+  function stop() { pouring = false; }
+
+  function choose(k) {
+    kind = k;
+    document.getElementById("water").setAttribute("aria-pressed", String(k === "water"));
+    document.getElementById("milk").setAttribute("aria-pressed", String(k === "milk"));
+  }
+  document.getElementById("water").addEventListener("click", function () { choose("water"); });
+  document.getElementById("milk").addEventListener("click", function () { choose("milk"); });
+
+  [canvas, document.getElementById("pour")].forEach(function (el) {
+    el.addEventListener("pointerdown", function (e) { e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (x) {} start(); });
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (n) { el.addEventListener(n, stop); });
+    el.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    el.addEventListener("keydown", function (e) { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); start(); } });
+    el.addEventListener("keyup", function (e) { if (e.key === " " || e.key === "Enter") { stop(); } });
+    el.addEventListener("blur", stop);
+  });
+
+  img.onload = function () { ctx.drawImage(img, 0, 0, S, S); };
+  img.src = "assets/lingam-bare-800.jpg";
+})();
+</script>
+</body>
+</html>

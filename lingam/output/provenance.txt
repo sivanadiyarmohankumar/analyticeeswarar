@@ -1,11 +1,13 @@
 Analyticeeswarar - Shodasa Lingam provenance (SHA-256)
 
-e99baefd00db0d4bd10145b2c5232784d7f95f6d5e1f8965ca688056781b5bac  build_lingam.py
-d903038c59e7334f1528e4bdb6a7876915a391674868d7c1e3059d656a2d4e5b  lingam.png
-fd4dc3ac1c7091b7cdc9a9dd4ca0cae00140ee6c09aceda582d373e1b0e77032  lingam.glb
-d15925a61a9fcc87547cf9e5e6a328e7f901f61dd43bfd05f2a42b17d12949bb  lingam.blend
+dfd110878ed5f2143c51987b5136ee4efc7914b978dd4feae8de2da20c5e0f28  build_lingam.py
+7c212b8c0736915f65c7ae47940b206bb7533c3fd57e6802fe83ef4ad7220ea9  lingam.png
+3bb88cd651db580294cb7a5931e1e6dcf2442b84f4656c4b6e677bca4a143116  lingam-alankaram.png
+ef74862183a1d716be79d4169753d76ee8c40b8b652196b825c02f0765954971  lingam.glb
+600ec20f3c60edef95a29d750de5c88b3195196158ccb24b130df51bb605d460  lingam.blend
 
-The bare stone Lingam, without decoration.
+lingam.png: the bare stone, without alankaram.
+lingam-alankaram.png: the same stone with vibhuti, sandal and kumkum.
 Founding identity engraved: 4b0257e0181fb8fdfb8a8b210f8325f8d6f92993cb6943ee2c2bb927014f8eba
 Golden ratio proportions: True
 Blender 5.2.3 LTS

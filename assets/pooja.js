@@ -9,7 +9,77 @@
   var HEX = "0123456789abcdef";
 
   var i = -1, chants = 0;
+  var OFFERINGS = [];   // what may be poured in the abhishekam, from pooja/steps.json
+  var POUR_STEPS = { 5: true, 6: true };   // steps 6 and 7 pour; step 6 goes through offerings 1-15, step 7 pours the last
+  var seq = 0;                              // which offering is chosen in step 6
+  var wasPouring = false;
   function $(id) { return document.getElementById(id); }
+
+  function lastIndex() { return OFFERINGS.length - 1; }
+
+  // Step 6 offers 1 to 15 one at a time, in order; step 7 offers the last (the holy water of the full pot).
+  function showOffering() {
+    var n = i === 6 ? lastIndex() : seq;
+    var o = OFFERINGS[n];
+    if (!o) return;
+    window.Abhishekam.setOffering(o.id);
+    $("pour-name").textContent = (n + 1) + " of " + OFFERINGS.length + " · " + o.en + " · " + o.ta;
+    $("pour-prev").hidden = i === 6;
+    $("pour-next").hidden = i === 6;
+    $("pour-prev").disabled = seq === 0;
+    $("pour-next").disabled = seq >= lastIndex() - 1;
+  }
+
+  function buildTray() {
+    var tray = $("tray");
+    var name = document.createElement("p");
+    name.id = "pour-name";
+    name.className = "pour-name";
+    name.setAttribute("aria-live", "polite");
+    tray.appendChild(name);
+    var row = document.createElement("div");
+    row.className = "pour-row";
+    var prev = document.createElement("button");
+    prev.type = "button"; prev.id = "pour-prev"; prev.textContent = "‹ Previous";
+    prev.addEventListener("click", function () { if (seq > 0) { seq -= 1; showOffering(); } });
+    var next = document.createElement("button");
+    next.type = "button"; next.id = "pour-next"; next.textContent = "Next offering ›";
+    next.addEventListener("click", function () { if (seq < lastIndex() - 1) { seq += 1; showOffering(); } });
+    var hold = document.createElement("button");
+    hold.type = "button";
+    hold.id = "pour";
+    hold.textContent = "Hold to pour";
+    hold.addEventListener("pointerdown", function (e) {
+      e.preventDefault();
+      try { hold.setPointerCapture(e.pointerId); } catch (x) {}
+      window.Abhishekam.start();
+    });
+    ["pointerup", "pointercancel", "lostpointercapture", "blur"].forEach(function (n) {
+      hold.addEventListener(n, window.Abhishekam.stop);
+    });
+    hold.addEventListener("keydown", function (e) {
+      if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); window.Abhishekam.start(); }
+    });
+    hold.addEventListener("keyup", window.Abhishekam.stop);
+    hold.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    row.appendChild(prev); row.appendChild(hold); row.appendChild(next);
+    tray.appendChild(row);
+  }
+
+  // The picture of the stone follows the pooja: bare for the abhishekam,
+  // then vibhuti (step 8), then sandal and kumkum (step 9 onward).
+  // Steps 6 and 7 pour the sixteen offerings, ending with the holy water.
+  function stone(complete) {
+    if (!window.Abhishekam) return;
+    var pour = !complete && POUR_STEPS[i] !== undefined && OFFERINGS.length > 0;
+    window.Abhishekam.setStage(complete || i > 7 ? "alankaram" : i === 7 ? "vibhuti" : "bare");
+    if (wasPouring && !pour) { window.Abhishekam.wipe(); }
+    window.Abhishekam.enable(pour);
+    $("tray").hidden = !pour;
+    $("pour-hint").hidden = !pour;
+    if (pour) { if (i === 5 && !wasPouring) { seq = 0; } showOffering(); }
+    wasPouring = pour;
+  }
 
   function drawFaces() {
     var svg = $("faces"), ns = "http://www.w3.org/2000/svg", R = 100, r = 62;
@@ -45,6 +115,7 @@
     }
     $("faces-centre").textContent = Math.max(i, 0) + " / 16";
     if (i < 0) return;
+    stone(false);
     var s = STEPS[i];
     $("step-count").textContent = "Face " + HEX[i] + " · step " + (i + 1) + " of 16 · " + s[0];
     $("step-en").textContent = s[1];
@@ -63,6 +134,7 @@
       $("faces-centre").textContent = "16 / 16";
       document.querySelector(".step").hidden = true;
       $("done").hidden = false;
+      stone(true);
       return;
     }
     i += 1;
@@ -73,7 +145,11 @@
     drawFaces();
     fetch("pooja/steps.json", { cache: "no-store" })
       .then(function (r) { return r.json(); })
-      .then(function (d) { STEPS = d.steps.map(function (s) { return [s.name, s.en, s.ta]; }); })
+      .then(function (d) {
+        STEPS = d.steps.map(function (s) { return [s.name, s.en, s.ta]; });
+        OFFERINGS = d.offerings || [];
+        if (window.Abhishekam) { window.Abhishekam.init($("stone"), OFFERINGS); buildTray(); }
+      })
       .catch(function () { $("step-en").textContent = "The steps could not be loaded. Start the site with start-localhost.bat."; });
     $("next").addEventListener("click", next);
     $("back").addEventListener("click", function () { if (i > 0) { i -= 1; show(); } });

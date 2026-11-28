@@ -42,16 +42,16 @@
     {
       "face": "5",
       "step": 6,
-      "name": "Water",
-      "en": "Pour clear water over the Lingam, in your mind.",
-      "ta": "மனதில், லிங்கத்தின் மேல் தெளிந்த நீரை ஊற்றுங்கள்."
+      "name": "Abhishekam",
+      "en": "Pour the offerings over the Lingam, one by one, in your mind. Press and hold to pour, then go to the next offering.",
+      "ta": "மனதில், லிங்கத்தின் மேல் ஒவ்வொரு பொருளாக அபிஷேகம் செய்யுங்கள். அழுத்திப் பிடித்து ஊற்றுங்கள்; பின் அடுத்ததற்குச் செல்லுங்கள்."
     },
     {
       "face": "6",
       "step": 7,
-      "name": "Milk",
-      "en": "Pour milk, slowly, over all sixteen faces.",
-      "ta": "பதினாறு முகங்களின் மேலும் மெதுவாகப் பால் ஊற்றுங்கள்."
+      "name": "Holy water",
+      "en": "Pour the holy water of the full pot. Let it wash clean all that was offered.",
+      "ta": "பூர்ண கலசப் புனித நீரை ஊற்றுங்கள். படைத்த அனைத்தையும் அது தூய்மையாகக் கழுவட்டும்."
     },
     {
       "face": "7",
@@ -77,9 +77,9 @@
     {
       "face": "a",
       "step": 11,
-      "name": "Light",
-      "en": "Offer a lamp. Let its light fill the sanctum.",
-      "ta": "ஒரு விளக்கை அர்ப்பணியுங்கள். அதன் ஒளி கருவறையை நிரப்பட்டும்."
+      "name": "Food",
+      "en": "Offer food, as you would to an honoured guest.",
+      "ta": "மதிப்புக்குரிய விருந்தினருக்குப் படைப்பது போல் உணவு படையுங்கள்."
     },
     {
       "face": "b",
@@ -91,9 +91,9 @@
     {
       "face": "c",
       "step": 13,
-      "name": "Food",
-      "en": "Offer food, as you would to an honoured guest.",
-      "ta": "மதிப்புக்குரிய விருந்தினருக்குப் படைப்பது போல் உணவு படையுங்கள்."
+      "name": "Light",
+      "en": "Offer a lamp and wave it slowly before the Lingam. Let its light fill the sanctum.",
+      "ta": "ஒரு விளக்கை அர்ப்பணித்து, லிங்கத்தின் முன் மெதுவாகச் சுற்றி ஆராதனை செய்யுங்கள். அதன் ஒளி கருவறையை நிரப்பட்டும்."
     },
     {
       "face": "d",
@@ -115,6 +115,227 @@
       "name": "Silence",
       "en": "Sit in silence. Then bow, and return.",
       "ta": "மௌனத்தில் அமருங்கள். பின் வணங்கி, திரும்புங்கள்."
+    }
+  ],
+  "offerings_status": "The sixteen offerings and their order were given by a priest. Steps 6 and 7 pour them: offerings 1 to 15 in step 6, and the holy water of the full pot (16) in step 7. The look of each on the stone is a first draft. English labels and the Tamil step wording await a Tamil teacher's check.",
+  "offerings": [
+    {
+      "id": "scented-oil",
+      "en": "Scented oil",
+      "ta": "கந்த தைலம்",
+      "rgb": [
+        222,
+        190,
+        92
+      ],
+      "alpha": 0.55,
+      "cling": 0.15,
+      "speed": 0.8,
+      "width": 3
+    },
+    {
+      "id": "panchagavyam",
+      "en": "Panchagavyam",
+      "ta": "பஞ்சகவ்யம்",
+      "rgb": [
+        226,
+        228,
+        196
+      ],
+      "alpha": 0.9,
+      "cling": 0.4,
+      "speed": 0.7,
+      "width": 5
+    },
+    {
+      "id": "honey",
+      "en": "Honey",
+      "ta": "தேன்",
+      "rgb": [
+        226,
+        150,
+        30
+      ],
+      "alpha": 0.6,
+      "cling": 0.2,
+      "speed": 0.45,
+      "width": 5
+    },
+    {
+      "id": "panchamirtham",
+      "en": "Panchamirtham",
+      "ta": "பஞ்சாமிர்தம்",
+      "rgb": [
+        150,
+        86,
+        36
+      ],
+      "alpha": 0.92,
+      "cling": 0.45,
+      "speed": 0.5,
+      "width": 6
+    },
+    {
+      "id": "milk",
+      "en": "Milk",
+      "ta": "பால்",
+      "rgb": [
+        255,
+        253,
+        246
+      ],
+      "alpha": 0.85,
+      "cling": 0.3,
+      "speed": 1.0,
+      "width": 4
+    },
+    {
+      "id": "curd",
+      "en": "Curd",
+      "ta": "தயிர்",
+      "rgb": [
+        250,
+        247,
+        236
+      ],
+      "alpha": 0.95,
+      "cling": 0.45,
+      "speed": 0.6,
+      "width": 6
+    },
+    {
+      "id": "fruits",
+      "en": "Fruits",
+      "ta": "பழ வகைகள்",
+      "rgb": [
+        214,
+        122,
+        70
+      ],
+      "alpha": 0.9,
+      "cling": 0.4,
+      "speed": 0.6,
+      "width": 6
+    },
+    {
+      "id": "tender-coconut",
+      "en": "Tender coconut water",
+      "ta": "இளநீர்",
+      "rgb": [
+        226,
+        236,
+        232
+      ],
+      "clear": true,
+      "wash": 0.6
+    },
+    {
+      "id": "sugarcane",
+      "en": "Sugarcane juice",
+      "ta": "கரும்புச்சாறு",
+      "rgb": [
+        196,
+        206,
+        120
+      ],
+      "alpha": 0.7,
+      "cling": 0.2,
+      "speed": 0.9,
+      "width": 4
+    },
+    {
+      "id": "aromatic-powder",
+      "en": "Aromatic powders",
+      "ta": "திரவிய பொடி",
+      "rgb": [
+        170,
+        140,
+        92
+      ],
+      "alpha": 0.85,
+      "cling": 0.5,
+      "speed": 0.7,
+      "width": 5
+    },
+    {
+      "id": "turmeric",
+      "en": "Turmeric powder",
+      "ta": "மஞ்சள் பொடி",
+      "rgb": [
+        240,
+        192,
+        32
+      ],
+      "alpha": 0.9,
+      "cling": 0.55,
+      "speed": 0.7,
+      "width": 5
+    },
+    {
+      "id": "rice-flour",
+      "en": "Rice flour",
+      "ta": "அரிசி மாவு",
+      "rgb": [
+        248,
+        246,
+        240
+      ],
+      "alpha": 0.95,
+      "cling": 0.5,
+      "speed": 0.7,
+      "width": 5
+    },
+    {
+      "id": "sandal",
+      "en": "Sandal",
+      "ta": "சந்தனம்",
+      "rgb": [
+        224,
+        186,
+        122
+      ],
+      "alpha": 0.85,
+      "cling": 0.35,
+      "speed": 0.8,
+      "width": 4
+    },
+    {
+      "id": "rose-water",
+      "en": "Rose water",
+      "ta": "பன்னீர்",
+      "rgb": [
+        250,
+        206,
+        216
+      ],
+      "clear": true,
+      "wash": 0.5
+    },
+    {
+      "id": "vibhuti",
+      "en": "Sacred ash",
+      "ta": "விபூதி",
+      "rgb": [
+        214,
+        214,
+        210
+      ],
+      "alpha": 0.9,
+      "cling": 0.5,
+      "speed": 0.7,
+      "width": 5
+    },
+    {
+      "id": "holy-water",
+      "en": "Holy water of the full pot",
+      "ta": "பூர்ண கலச புனித நீர்",
+      "rgb": [
+        200,
+        230,
+        255
+      ],
+      "clear": true,
+      "wash": 1.6
     }
   ]
 }

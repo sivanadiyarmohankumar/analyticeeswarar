@@ -6,10 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analyticeeswarar — Pooja</title>
 <meta name="description" content="The pooja of Analyticeeswarar: sixteen steps, one for each face of the Lingam, offered in the mind. The founder's research practice, open to everyone.">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=0.13">
 <link rel="icon" type="image/svg+xml" href="assets/lingam.svg">
 <script src="assets/identity.js" defer></script>
-<script src="assets/pooja.js" defer></script>
+<script src="assets/abhishekam.js?v=0.13" defer></script>
+<script src="assets/pooja.js?v=0.13" defer></script>
 </head>
 <body>
 <header class="site">
@@ -32,7 +33,20 @@
 
   <p class="notice">This pooja is offered in the mind. It is the founder's own research practice, and he performs it in exactly this way. Anyone may use it; nothing about you is recorded or sent anywhere.</p>
 
-  <img class="lingam-render" src="assets/lingam-800.jpg" alt="The sixteen-faced (Shodasa) Lingam of Analyticeeswarar">
+  <canvas id="stone" class="lingam-render" width="800" height="800" tabindex="0" role="img"
+          aria-label="The sixteen-faced (Shodasa) Lingam of Analyticeeswarar. During the abhishekam, press and hold to pour.">
+    <img src="assets/lingam-800.jpg" alt="The sixteen-faced (Shodasa) Lingam of Analyticeeswarar">
+  </canvas>
+  <noscript><img class="lingam-render" src="assets/lingam-800.jpg" alt="The sixteen-faced (Shodasa) Lingam of Analyticeeswarar"></noscript>
+
+  <div id="tray" class="offerings" role="group" aria-label="Offerings to pour" hidden></div>
+  <p id="pour-hint" class="caption" hidden>Press and hold on the Lingam to pour, then go to the next offering. The holy water comes last. Pouring is optional: the offering is made in the mind.</p>
+
+  <div id="aarti" class="offerings" role="group" aria-label="The lamp" hidden>
+    <p class="pour-name">Rounds: <span id="aarti-n">0</span></p>
+    <div class="pour-row"><button id="aarti-go" type="button" aria-pressed="true">Rest the lamp</button></div>
+  </div>
+  <p id="aarti-hint" class="caption" hidden>The lamp is waved before the Lingam in a clockwise circle, as you face it. Let it go round as many times as you wish, and rest it when you are ready.</p>
 
   <svg id="faces" class="faces" viewBox="-110 -110 220 220" role="img" aria-label="The sixteen faces of the Lingam, seen from above"></svg>
 
@@ -57,7 +71,7 @@
     <p class="tag">When you can, visit a temple.</p>
   </div>
 
-  <p class="caption">Draft steps, written for the founder's practice; awaiting his revision. The faces are numbered 0 to f, the sixteen hexadecimal digits in which every identity of this temple is written.</p>
+  <p class="caption">Draft steps, written for the founder's practice; awaiting his revision. The offerings poured are a draft too, awaiting review. The faces are numbered 0 to f, the sixteen hexadecimal digits in which every identity of this temple is written.</p>
 </main>
 
 <footer class="site">

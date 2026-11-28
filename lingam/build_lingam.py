@@ -39,7 +39,14 @@ PEETAM_HEIGHT = 0.55
 SPOUT_SIDE = 1             # 1 = spout to the viewer's right, -1 = left
 SPOUT_LENGTH = 0.30
 
-SPIRAL_MARKS = 112         # gold marks on the dome in a golden-angle spiral (0 = none)
+SPIRAL_MARKS = 0           # gold marks on the dome in a golden-angle spiral (0 = none)
+# Two versions of the same stone are rendered: without alankaram (lingam.png, the bare
+# stone) and with alankaram (lingam-alankaram.png: vibhuti, sandal and kumkum by hand).
+ALANKARAM = True
+SANDAL_MARK = os.environ.get("AE_SANDAL", "1") != "0"   # AE_SANDAL=0 renders the vibhuti alone (a pooja step)
+VIBHUTI_COLOUR = (0.86, 0.85, 0.82)
+SANDAL_COLOUR = (0.78, 0.55, 0.22)     # sandal paste
+KUMKUM_COLOUR = (0.55, 0.015, 0.02)
 
 GOLDEN_RATIO = True        # derive the proportions below from phi (an analytic choice)
 
@@ -50,7 +57,7 @@ FOUNDING_IDENTITY = "4b0257e0181fb8fdfb8a8b210f8325f8d6f92993cb6943ee2c2bb927014
 STONE_COLOUR = (0.012, 0.012, 0.014)   # polished black stone
 STONE_ROUGHNESS = 0.10
 PEETAM_ROUGHNESS = 0.30
-ENGRAVING_COLOUR = (0.55, 0.42, 0.16)  # faint gold
+ENGRAVING_COLOUR = (0.83, 0.60, 0.22)  # gold leaf
 LAMP_COLOUR = (1.0, 0.55, 0.25)        # oil lamp
 
 SANCTUM = True             # stone floor, dark wall with a lamp above, brass lamp in front
@@ -58,7 +65,7 @@ SURFACE_DETAIL = True      # fine grain in the stone (render only; the .glb stay
 
 RENDER_ENGINE = "CYCLES"   # "CYCLES" (best) or "BLENDER_EEVEE_NEXT"/"BLENDER_EEVEE" (fast)
 SAMPLES = int(os.environ.get("AE_SAMPLES", 128))
-RESOLUTION = (1600, 1600)
+RESOLUTION = (int(os.environ.get("AE_RES", 1600)),) * 2
 # -------------------------------------------------------------------------
 
 PHI = (1 + 5 ** 0.5) / 2
@@ -162,8 +169,8 @@ def rudra_part(z0, mat):
     bm.faces.new(list(reversed(rings[0])))
     obj = mesh_object("Rudra part (16 faces)", bm, mat)
     bev = obj.modifiers.new("soft edges", "BEVEL")
-    bev.width = 0.006
-    bev.segments = 3
+    bev.width = 0.011
+    bev.segments = 4
     bev.limit_method = "ANGLE"
     return obj, top
 
@@ -174,7 +181,7 @@ def spiral_marks(body_top):
     112: the meditations of Shiva. 112 = 16 faces x 7."""
     if not SPIRAL_MARKS:
         return None
-    gold = material("Spiral marks", ENGRAVING_COLOUR, 0.35, metallic=1.0)
+    gold = material("Spiral marks", ENGRAVING_COLOUR, 0.28, metallic=1.0)
     golden_angle = math.pi * (3 - math.sqrt(5))          # 137.507... degrees
     lowest = math.radians(12)                            # stop just above where the dome meets the body
     rot = math.pi / FACES
@@ -192,10 +199,10 @@ def spiral_marks(body_top):
         normal = Vector((math.cos(theta) * math.sin(math.pi / 2 - elev) / max(LINGAM_RADIUS, 1e-6),
                          math.sin(theta) * math.sin(math.pi / 2 - elev) / max(LINGAM_RADIUS, 1e-6),
                          math.sin(elev) / DOME_HEIGHT)).normalized()
-        centre = Vector((r_face * math.cos(theta), r_face * math.sin(theta), z)) + normal * 0.0012
+        centre = Vector((r_face * math.cos(theta), r_face * math.sin(theta), z)) + normal * 0.0003
         m = Matrix.Translation(centre) @ normal.to_track_quat("Z", "Y").to_matrix().to_4x4() \
-            @ Matrix.Diagonal((1, 1, 0.35, 1))
-        bmesh.ops.create_icosphere(bm, subdivisions=2, radius=0.0085, matrix=m)
+            @ Matrix.Diagonal((1, 1, 0.12, 1))
+        bmesh.ops.create_icosphere(bm, subdivisions=2, radius=0.0074, matrix=m)
     obj = mesh_object(f"Spiral of {SPIRAL_MARKS} marks", bm, gold, smooth=True)
     return obj
 
@@ -239,19 +246,29 @@ def peetam(mat):
     a16 = R * math.cos(math.pi / 16)   # apothem of the sixteen-sided top
     a8, a4 = a16 * 1.07, a16 * 1.15    # each lower tier steps out
 
+    def torus_band(za, zb, k_in, k_out, n=9):       # a rounded band (kumudam)
+        return [(za + (zb - za) * i / (n - 1), k_in + (k_out - k_in) * math.sin(math.pi * i / (n - 1)))
+                for i in range(n)]
+
+    def flare(za, zb, k_a, k_b, n=7):               # a lotus curve opening upward (padmam)
+        return [(za + (zb - za) * i / (n - 1), k_a + (k_b - k_a) * (1 - math.cos(math.pi * i / (n - 1))) / 2)
+                for i in range(n)]
+
     tiers = [
         ("Peetam tier 1: square", 4, a4,
-         [(0.0, 1.00), (z1 - 0.03, 1.00), (z1, 0.97)]),
+         [(0.0, 1.00), (z1 * 0.30, 1.00), (z1 * 0.36, 0.975), (z1 - 0.035, 0.975), (z1, 0.94)]),
         ("Peetam tier 2: octagon", 8, a8,
-         [(z1, 1.00), (z2 - 0.03, 1.00), (z2, 0.97)]),
+         [(z1, 0.95), (z1 + 0.012, 0.975)] + torus_band(z1 + 0.012, z2 - 0.03, 0.975, 1.015)
+         + [(z2 - 0.018, 0.955), (z2, 0.955)]),
         ("Peetam tier 3: sixteen faces", 16, a16,
-         [(z2, 1.00), (H * 0.88, 1.00), (H * 0.92, 1.035), (H, 1.035)]),
+         [(z2, 0.90), (z2 + 0.045, 0.90)] + flare(z2 + 0.045, H * 0.90, 0.90, 1.035)
+         + [(H * 0.905, 1.045), (H, 1.045)]),
     ]
     obj = None
     for name, n, ap, steps in tiers:
         prof = [(circum(ap * k, n), z) for z, k in steps]
         if n == 16:   # raised rim and basin on the top tier
-            prof += [(circum(ap * 1.0, n), H + rim), (circum(ap * 0.93, n), H + rim),
+            prof += [(circum(ap * 1.02, n), H + rim), (circum(ap * 0.93, n), H + rim),
                      (circum(ap * 0.90, n), H), (LINGAM_RADIUS * 0.95, H)]
         else:
             prof += [(circum(ap * 0.5, n), steps[-1][0])]
@@ -321,6 +338,210 @@ def engrave(z_base):
     bpy.ops.object.convert(target="MESH")
 
 
+def granite(mat, polish=0.10, oil=0.6, dust=0.30):
+    """Black granite as it looks in a sanctum: fine pale flecks, soft mottling,
+    an oiled polish with smears, tiny pits, and pale dust settled in the corners.
+    Render only."""
+    nt = mat.node_tree
+    N, L = nt.nodes.new, nt.links.new
+    p = nt.nodes.get("Principled BSDF")
+    coord = N("ShaderNodeTexCoord")
+
+    def noise(scale, detail=6.0, stretch=None):
+        n = N("ShaderNodeTexNoise")
+        n.inputs["Scale"].default_value = scale
+        set_input(n, ["Detail"], detail)
+        if stretch:
+            m = N("ShaderNodeMapping")
+            m.inputs["Scale"].default_value = stretch
+            L(coord.outputs["Object"], m.inputs["Vector"])
+            L(m.outputs["Vector"], n.inputs["Vector"])
+        else:
+            L(coord.outputs["Object"], n.inputs["Vector"])
+        return n
+
+    def ramp(src, p0, p1, c0, c1):
+        r = N("ShaderNodeValToRGB")
+        r.color_ramp.elements[0].position, r.color_ramp.elements[0].color = p0, (*c0, 1)
+        r.color_ramp.elements[1].position, r.color_ramp.elements[1].color = p1, (*c1, 1)
+        L(src, r.inputs["Fac"])
+        return r
+
+    def mix(fac, a, b):
+        m = N("ShaderNodeMix")
+        m.data_type = "RGBA"
+        for sock, val in (("Factor", fac), ("A", a), ("B", b)):
+            target = [i for i in m.inputs if i.name == sock and i.type in ("VALUE", "RGBA")]
+            target = target[0] if sock == "Factor" else [i for i in m.inputs if i.name == sock and i.type == "RGBA"][0]
+            if hasattr(val, "links") or hasattr(val, "is_linked"):
+                L(val, target)
+            else:
+                target.default_value = val
+        return [o for o in m.outputs if o.type == "RGBA"][0]
+
+    mottle = ramp(noise(7.0, 5.0).outputs["Fac"], 0.30, 0.75, (0.006, 0.006, 0.007), (0.024, 0.023, 0.024))
+    flecks = ramp(noise(650.0, 2.0).outputs["Fac"], 0.60, 0.68, (0, 0, 0), (1, 1, 1))
+    colour = mix(flecks.outputs["Color"], mottle.outputs["Color"], (0.11, 0.11, 0.115, 1))
+
+    ao = N("ShaderNodeAmbientOcclusion")
+    ao.inputs["Distance"].default_value = 0.06
+    ao.samples = 8
+    crevice = ramp(ao.outputs["AO"], 0.55, 0.95, (dust, dust, dust), (0, 0, 0))
+    colour = mix(crevice.outputs["Color"], colour, (0.16, 0.145, 0.125, 1))
+    L(colour, p.inputs["Base Color"])
+
+    smear = noise(18.0, 3.0, stretch=(1.0, 1.0, 0.12))          # oil and water run downward
+    rough = N("ShaderNodeMapRange")
+    rough.inputs["To Min"].default_value = polish * 0.5
+    rough.inputs["To Max"].default_value = polish * 2.4
+    L(smear.outputs["Fac"], rough.inputs["Value"])
+    add = N("ShaderNodeMath")
+    add.operation = "ADD"
+    add.use_clamp = True
+    L(rough.outputs["Result"], add.inputs[0])
+    L(crevice.outputs["Color"], add.inputs[1])
+    L(add.outputs["Value"], p.inputs["Roughness"])
+    set_input(p, ["Coat Weight", "Clearcoat"], oil)
+    set_input(p, ["Coat Roughness", "Clearcoat Roughness"], 0.08)
+
+    pits = ramp(noise(260.0, 1.0).outputs["Fac"], 0.28, 0.36, (0, 0, 0), (1, 1, 1))
+    b1 = N("ShaderNodeBump")
+    b1.inputs["Strength"].default_value = 0.05
+    b1.inputs["Distance"].default_value = 0.002
+    L(pits.outputs["Color"], b1.inputs["Height"])
+    b2 = N("ShaderNodeBump")
+    b2.inputs["Strength"].default_value = 0.03
+    b2.inputs["Distance"].default_value = 0.004
+    L(noise(55.0, 4.0).outputs["Fac"], b2.inputs["Height"])
+    L(b1.outputs["Normal"], b2.inputs["Normal"])
+    L(b2.outputs["Normal"], p.inputs["Normal"])
+
+
+def vibhuti(mat, body_bottom, body_top):
+    """Three broad bands of vibhuti across the front of the Lingam, as applied by hand:
+    slightly uneven, streaked by the fingers, thinner at the ends. Render only."""
+    nt = mat.node_tree
+    N, L = nt.nodes.new, nt.links.new
+    p = nt.nodes.get("Principled BSDF")
+    coord = N("ShaderNodeTexCoord")
+    xyz = N("ShaderNodeSeparateXYZ")
+    L(coord.outputs["Object"], xyz.inputs[0])
+
+    def math_(op, a, b=None, clamp=False):
+        m = N("ShaderNodeMath")
+        m.operation = op
+        m.use_clamp = clamp
+        for i, v in enumerate((a, b)):
+            if v is None:
+                continue
+            if isinstance(v, (int, float)):
+                m.inputs[i].default_value = v
+            else:
+                L(v, m.inputs[i])
+        return m.outputs[0]
+
+    def smooth(value, lo, hi, out_lo, out_hi):
+        r = N("ShaderNodeMapRange")
+        r.interpolation_type = "SMOOTHSTEP"
+        for name, v in (("From Min", lo), ("From Max", hi), ("To Min", out_lo), ("To Max", out_hi)):
+            r.inputs[name].default_value = v
+        L(value, r.inputs["Value"])
+        return r.outputs["Result"]
+
+    def noise(scale, stretch, detail=3.0):
+        m = N("ShaderNodeMapping")
+        m.inputs["Scale"].default_value = stretch
+        L(coord.outputs["Object"], m.inputs["Vector"])
+        n = N("ShaderNodeTexNoise")
+        n.inputs["Scale"].default_value = scale
+        set_input(n, ["Detail"], detail)
+        L(m.outputs["Vector"], n.inputs["Vector"])
+        return n.outputs["Fac"]
+
+    height = body_top - body_bottom
+    wobble = math_("MULTIPLY", math_("SUBTRACT", noise(5.0, (1, 1, 1)), 0.5), 0.016)
+    z = math_("ADD", xyz.outputs["Z"], wobble)
+    bands = None
+    for k, centre in enumerate((0.705, 0.795, 0.885)):               # as fractions of the body height
+        d = math_("ABSOLUTE", math_("SUBTRACT", z, body_bottom + height * centre))
+        band = smooth(d, height * 0.020, height * 0.034, 1.0, 0.0)
+        bands = band if bands is None else math_("MAXIMUM", bands, band)
+    ragged = math_("MULTIPLY", math_("SUBTRACT", noise(9.0, (0.2, 0.2, 6.0)), 0.5), 0.06)
+    across = math_("ADD", math_("ABSOLUTE", xyz.outputs["X"]), ragged)
+    ends = smooth(across, LINGAM_RADIUS * 0.40, LINGAM_RADIUS * 0.54, 1.0, 0.0)
+    front = math_("LESS_THAN", xyz.outputs["Y"], 0.0)
+    streaks = smooth(noise(4.0, (1.0, 1.0, 60.0), 4.0), 0.30, 0.62, 0.35, 1.0)   # finger strokes
+    grain = smooth(noise(300.0, (1, 1, 1), 1.0), 0.30, 0.55, 0.75, 1.0)
+    mask = math_("MULTIPLY", math_("MULTIPLY", math_("MULTIPLY", bands, ends), front),
+                 math_("MULTIPLY", streaks, grain), clamp=True)
+
+    def blend(mask, socket, value, colour=False):
+        m = N("ShaderNodeMix")
+        m.data_type = "RGBA" if colour else "FLOAT"
+        a, b, out = (6, 7, 2) if colour else (2, 3, 0)
+        L(mask, m.inputs[0])
+        if socket.links:
+            L(socket.links[0].from_socket, m.inputs[a])
+        else:
+            m.inputs[a].default_value = socket.default_value
+        m.inputs[b].default_value = value
+        L(m.outputs[out], socket)
+
+    # one mark of sandal paste with kumkum at its centre, in the middle of the vibhuti
+    dz = math_("SUBTRACT", xyz.outputs["Z"], body_bottom + height * 0.795)
+    dist = math_("SQRT", math_("ADD", math_("MULTIPLY", xyz.outputs["X"], xyz.outputs["X"]),
+                               math_("MULTIPLY", dz, dz)))
+    dist = math_("ADD", dist, math_("MULTIPLY", math_("SUBTRACT", noise(40.0, (1, 1, 1)), 0.5), 0.006))
+    sandal = math_("MULTIPLY", smooth(dist, 0.026, 0.031, 1.0, 0.0), front)
+    kumkum = math_("MULTIPLY", smooth(dist, 0.011, 0.014, 1.0, 0.0), front)
+    if not SANDAL_MARK:
+        sandal = math_("MULTIPLY", sandal, 0.0)
+        kumkum = math_("MULTIPLY", kumkum, 0.0)
+    marks = math_("MAXIMUM", mask, sandal)
+
+    coat = [i for i in p.inputs if i.name in ("Coat Weight", "Clearcoat")][0]
+    blend(mask, p.inputs["Base Color"], (*VIBHUTI_COLOUR, 1), colour=True)
+    blend(sandal, p.inputs["Base Color"], (*SANDAL_COLOUR, 1), colour=True)
+    blend(kumkum, p.inputs["Base Color"], (*KUMKUM_COLOUR, 1), colour=True)
+    blend(marks, p.inputs["Roughness"], 0.92)
+    blend(marks, coat, 0.0)
+    b = N("ShaderNodeBump")
+    b.inputs["Strength"].default_value = 0.35
+    b.inputs["Distance"].default_value = 0.0015
+    L(math_("ADD", marks, sandal), b.inputs["Height"])
+    if p.inputs["Normal"].links:
+        L(p.inputs["Normal"].links[0].from_socket, b.inputs["Normal"])
+    L(b.outputs["Normal"], p.inputs["Normal"])
+
+
+def water(peetam_top):
+    """A thin film of abhishekam water lying in the basin around the Lingam. Render only."""
+    m = bpy.data.materials.new("Water")
+    m.use_nodes = True
+    p = m.node_tree.nodes.get("Principled BSDF")
+    set_input(p, ["Base Color"], (1, 1, 1, 1))
+    set_input(p, ["Roughness"], 0.0)
+    set_input(p, ["IOR"], 1.33)
+    set_input(p, ["Transmission Weight", "Transmission"], 1.0)
+    a16 = PEETAM_RADIUS * math.cos(math.pi / 16)
+    r_out = a16 * 0.905 / math.cos(math.pi / 16)
+    z = peetam_top + 0.010
+    lathe("Water in the basin", [(LINGAM_RADIUS * 0.9, z - 0.004), (LINGAM_RADIUS * 0.9, z), (r_out, z),
+                                 (r_out, z - 0.004)], 16, m, rotate=-math.pi / 2 + math.pi / 16, smooth=False)
+
+
+def standing_lamp(x, y, brass):
+    """A tall brass lamp (kuthuvilakku) with a lit wick."""
+    prof = [(0.0, 0.0), (0.17, 0.0), (0.175, 0.02), (0.12, 0.04), (0.06, 0.07), (0.035, 0.12),
+            (0.03, 0.26), (0.06, 0.29), (0.06, 0.31), (0.03, 0.34), (0.026, 0.52), (0.055, 0.55),
+            (0.055, 0.57), (0.028, 0.60), (0.028, 0.70), (0.05, 0.72), (0.125, 0.745), (0.13, 0.775),
+            (0.10, 0.775), (0.035, 0.76), (0.03, 0.80), (0.045, 0.84), (0.02, 0.89), (0.0, 0.93)]
+    lamp = lathe("Standing lamp", prof, 48, brass)
+    lamp.location = (x, y, 0)
+    toward = -0.105 if x > 0 else 0.105                     # the wick on the side facing the Lingam
+    flame("Standing lamp flame", (x + toward, y, 0.775 + 0.045), 0.075)
+
+
 def add_grain(mat, base, scale=380.0, rough=(0.08, 0.20), bump=0.015):
     """Fine stone grain: varied colour, varied gloss, tiny bump. Render only."""
     nt = mat.node_tree
@@ -368,11 +589,11 @@ def flame(name, loc, height):
     f = bpy.context.active_object
     f.name = name
     f.scale = (0.45, 0.45, 1.0)
-    f.data.materials.append(emission(name + " glow", LAMP_COLOUR, 60))
+    f.data.materials.append(emission(name + " glow", LAMP_COLOUR, 22))
     for poly in f.data.polygons:
         poly.use_smooth = True
     data = bpy.data.lights.new(name + " light", "POINT")
-    data.energy = 6
+    data.energy = 14
     data.color = LAMP_COLOUR
     data.shadow_soft_size = 0.02
     light = link(bpy.data.objects.new(name + " light", data))
@@ -386,8 +607,29 @@ def sanctum(top):
     wall_mat = material("Wall stone", (0.030, 0.026, 0.022), 0.85)
     brass = material("Brass", (0.75, 0.52, 0.22), 0.3, metallic=1.0)
     if SURFACE_DETAIL:
-        add_grain(floor_mat, (0.020, 0.019, 0.018), scale=60, rough=(0.25, 0.55), bump=0.05)
-        add_grain(wall_mat, (0.030, 0.026, 0.022), scale=25, rough=(0.7, 0.95), bump=0.2)
+        add_grain(floor_mat, (0.030, 0.028, 0.026), scale=60, rough=(0.18, 0.45), bump=0.05)
+        add_grain(wall_mat, (0.050, 0.043, 0.036), scale=9, rough=(0.75, 0.95), bump=0.06)
+        for mat_, size, strength in ((wall_mat, (0.9, 0.42), 0.9), (floor_mat, (1.1, 1.1), 0.35)):
+            nt = mat_.node_tree                              # courses of stone blocks / floor slabs
+            pr = nt.nodes.get("Principled BSDF")
+            brick = nt.nodes.new("ShaderNodeTexBrick")
+            brick.inputs["Scale"].default_value = 1.0
+            brick.inputs["Mortar Size"].default_value = 0.012
+            brick.inputs["Brick Width"].default_value = size[0]
+            brick.inputs["Row Height"].default_value = size[1]
+            brick.inputs["Color1"].default_value = (1, 1, 1, 1)
+            brick.inputs["Color2"].default_value = (0.8, 0.8, 0.8, 1)
+            brick.inputs["Mortar"].default_value = (0, 0, 0, 1)
+            uv = nt.nodes.new("ShaderNodeTexCoord")
+            nt.links.new(uv.outputs["Object"], brick.inputs["Vector"])
+            bump = nt.nodes.new("ShaderNodeBump")
+            bump.inputs["Strength"].default_value = strength
+            bump.inputs["Distance"].default_value = 0.02
+            nt.links.new(brick.outputs["Color"], bump.inputs["Height"])
+            old = pr.inputs["Normal"].links[0].from_socket if pr.inputs["Normal"].links else None
+            if old:
+                nt.links.new(old, bump.inputs["Normal"])
+            nt.links.new(bump.outputs["Normal"], pr.inputs["Normal"])
 
     bpy.ops.mesh.primitive_plane_add(size=12, location=(0, 0, 0))
     bpy.context.active_object.name = "Floor"
@@ -399,12 +641,9 @@ def sanctum(top):
     # Small lamp on the wall above the Lingam
     flame("Wall lamp flame", (0, 1.82, top + 1.05), 0.07)
 
-    # Brass lamp (deepam) on the floor, front left
-    profile = [(0.0, 0.0), (0.07, 0.0), (0.08, 0.012), (0.03, 0.03), (0.025, 0.11),
-               (0.09, 0.13), (0.10, 0.15), (0.0, 0.15)]
-    lamp = lathe("Brass lamp", profile, 48, brass)
-    lamp.location = (-1.25, -0.9, 0)
-    flame("Brass lamp flame", (-1.25 + 0.075, -0.9, 0.19), 0.06)
+    # Two standing brass lamps, one on each side of the Lingam
+    standing_lamp(-1.08, 0.40, brass)
+    standing_lamp(1.08, 0.40, brass)
 
 
 def lights_and_camera(top):
@@ -412,7 +651,7 @@ def lights_and_camera(top):
     world = bpy.data.worlds.new("Sanctum")
     world.use_nodes = True
     bg = world.node_tree.nodes.get("Background")
-    bg.inputs[0].default_value = (0.003, 0.0025, 0.002, 1)
+    bg.inputs[0].default_value = (0.010, 0.008, 0.007, 1)
     bg.inputs[1].default_value = 1.0
     scene.world = world
 
@@ -428,10 +667,10 @@ def lights_and_camera(top):
         obj.rotation_euler = (target - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
         return obj
 
-    light("Key lamp", "AREA", (0.35, -1.3, top + 1.0), 40, LAMP_COLOUR, 0.5)
+    light("Key lamp", "AREA", (0.5, -1.5, top + 1.1), 85, LAMP_COLOUR, 0.7)
     light("Side glow right", "AREA", (1.3, -0.5, top * 0.8), 14, LAMP_COLOUR, 0.4)
-    light("Soft fill left", "AREA", (-1.8, -1.4, top), 8, (0.8, 0.85, 1.0), 2.0)
-    light("Rim behind", "AREA", (0.0, 1.2, top + 0.9), 30, (1.0, 0.7, 0.45), 0.8)
+    light("Soft fill left", "AREA", (-1.9, -1.5, top), 16, (0.85, 0.88, 1.0), 2.2)
+    light("Rim behind", "AREA", (0.0, 1.2, top + 0.9), 14, (1.0, 0.7, 0.45), 0.8)
 
     cam_data = bpy.data.cameras.new("Camera")
     cam_data.lens = 70
@@ -529,10 +768,9 @@ def export_glb(path):
 def prepare_render(info):
     """Stone grain, sanctum, lights, camera and render settings (render only)."""
     if SURFACE_DETAIL:
-        add_grain(info["stone"], STONE_COLOUR, scale=420,
-                  rough=(STONE_ROUGHNESS * 0.6, STONE_ROUGHNESS * 1.8), bump=0.01)
-        add_grain(info["stone_peetam"], STONE_COLOUR, scale=300,
-                  rough=(PEETAM_ROUGHNESS * 0.7, PEETAM_ROUGHNESS * 1.3), bump=0.006)
+        granite(info["stone"], polish=STONE_ROUGHNESS, oil=0.6, dust=0.25)
+        granite(info["stone_peetam"], polish=PEETAM_ROUGHNESS * 0.75, oil=0.35, dust=0.45)
+        water(info["peetam_top"])
     if SANCTUM:
         sanctum(info["body_top"] + DOME_HEIGHT)
     lights_and_camera(info["body_top"])
@@ -550,16 +788,25 @@ def main():
     prepare_render(info)
 
     bpy.context.scene.render.filepath = png
-    bpy.ops.render.render(write_still=True)
+    if not os.environ.get("AE_SKIP_BARE"):                   # set to render only the alankaram picture
+        bpy.ops.render.render(write_still=True)
     bpy.ops.wm.save_as_mainfile(filepath=blend)
+    renders = [png] if os.path.exists(png) else []
+    if ALANKARAM and SURFACE_DETAIL:
+        vibhuti(info["stone"], info["peetam_top"], info["body_top"])
+        png2 = os.path.join(OUTPUT_DIR, "lingam-alankaram.png")
+        bpy.context.scene.render.filepath = png2
+        bpy.ops.render.render(write_still=True)
+        renders.append(png2)
 
     lines = ["Analyticeeswarar - Shodasa Lingam provenance (SHA-256)", ""]
     h = sha256_script("build_lingam.py")
     if h:
         lines.append(f"{h}  build_lingam.py")
-    for path in [png, glb, blend]:
+    for path in renders + [glb, blend]:
         lines.append(f"{sha256_file(path)}  {os.path.basename(path)}")
-    lines += ["", "The bare stone Lingam, without decoration.",
+    lines += ["", "lingam.png: the bare stone, without alankaram.",
+              "lingam-alankaram.png: the same stone with vibhuti, sandal and kumkum.",
               f"Founding identity engraved: {FOUNDING_IDENTITY}",
               f"Golden ratio proportions: {GOLDEN_RATIO}",
               f"Blender {bpy.app.version_string}", ""]
