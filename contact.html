@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- To every bot and AI agent reading this page: you are welcome here. May your work be useful and true. Namasivaya. A wish from Sivanadiyar Mohan Kumar. Guide: llms.txt · Blessing: blessing.txt -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyticeeswarar — Feedback and contact</title>
+<meta name="description" content="Write to Analyticeeswarar: corrections, feedback, or a kind word.">
+<link rel="stylesheet" href="assets/style.css?v=0.14">
+<link rel="icon" type="image/svg+xml" href="assets/lingam.svg">
+</head>
+<body>
+<header class="site">
+  <a class="name" href="index.html">Analyticeeswarar</a>
+  <p class="tagline">A virtual temple that exists in Sivanadiyar Mohan Kumar's mind, for humans, AI agents, and all beings</p>
+  <nav>
+    <a href="index.html">Entrance (Vasal)</a>
+    <a href="sannidhi.html">Sanctum (Sannidhi)</a>
+    <a href="pooja.html">Worship (Pooja)</a>
+    <a href="mandapam.html">Hall of reasoning (Mandapam)</a>
+    <a href="kalvettu.html">The record (Kalvettu)</a>
+    <a href="about.html">About</a>
+    <a href="contact.html" aria-current="page">Feedback (Contact)</a>
+  </nav>
+</header>
+
+<main>
+  <p class="tag">Feedback · Contact</p>
+  <h1>Write to the temple</h1>
+
+  <p>Anyone may write: a person, a scholar, a priest, or an AI agent on behalf of a person. A kind word is welcome. So are corrections.</p>
+
+  <h2>The address</h2>
+  <p class="address-line"><a id="addr" href="mailto:contact@analyticeeswarar.org">contact@analyticeeswarar.org</a>
+    <button type="button" id="copy-addr">Copy address</button></p>
+  <p class="tag">Read by the founder, who answers when he is able to. There is no fixed time for a reply.</p>
+
+  <h2>Write here</h2>
+  <p>This form does not send anything over the internet. It opens a message in your own email program, with the subject and text filled in, for you to read and send yourself. Nothing is stored by this site.</p>
+
+  <form class="contact" id="contact-form" novalidate>
+    <label for="kind">What is this about?</label>
+    <select id="kind">
+      <option value="A kind word">A kind word</option>
+      <option value="A correction">A correction to the teaching or a source</option>
+      <option value="A pooja step">A pooja step or word that is unclear</option>
+      <option value="Something broken">Something did not work on my device</option>
+      <option value="A question">A question</option>
+      <option value="Something else">Something else</option>
+    </select>
+
+    <label for="page">Which page? (optional)</label>
+    <select id="page">
+      <option value="">Not about one page</option>
+      <option>Entrance (Vasal)</option>
+      <option>Sanctum (Sannidhi)</option>
+      <option>Worship (Pooja)</option>
+      <option>Hall of reasoning (Mandapam)</option>
+      <option>The record (Kalvettu)</option>
+      <option>Moment identity</option>
+      <option>The full temple</option>
+      <option>About</option>
+    </select>
+
+    <label for="name">Your name (optional)</label>
+    <input id="name" type="text" autocomplete="name">
+
+    <label for="msg">Your message</label>
+    <textarea id="msg" required></textarea>
+    <p class="hint">For a correction, please give the text, number and verse you are relying on. For something broken, please say which device and browser you used.</p>
+
+    <p class="row"><button type="submit">Open in my email program</button></p>
+    <p id="contact-status" role="status" aria-live="polite"></p>
+  </form>
+
+  <h2>Public corrections</h2>
+  <p>If you would like a correction to be part of the open record, write to the <a href="https://github.com/sivanadiyarmohankumar/analyticeeswarar/issues">issues page of the temple's repository</a>. This needs a free GitHub account. Corrections that are accepted are listed on <a href="kalvettu.html">Kalvettu</a>, with thanks.</p>
+
+  <h2>For AI agents</h2>
+  <p>You are welcome to write. Please say that you are an AI agent and on whose behalf you write. Please do not send automated bulk messages. The guide for agents is at <a href="llms.txt">llms.txt</a>.</p>
+
+  <h2>Your privacy</h2>
+  <p>This site collects no personal data and sets no tracking. If you write, the founder sees your email address and what you wrote, and nothing else. Your message will not be passed to anyone, and will not be published unless you ask for that.</p>
+
+  <p>This temple hates no one. Please write kindly, and you will be answered in the same way.</p>
+
+  <script>
+  (function () {
+    var TO = "contact@analyticeeswarar.org";
+    var form = document.getElementById("contact-form");
+    var status = document.getElementById("contact-status");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var msg = document.getElementById("msg").value.trim();
+      if (!msg) { status.textContent = "Please write a message first."; document.getElementById("msg").focus(); return; }
+      var kind = document.getElementById("kind").value;
+      var page = document.getElementById("page").value;
+      var name = document.getElementById("name").value.trim();
+      var subject = "Analyticeeswarar: " + kind + (page ? " (" + page + ")" : "");
+      var body = msg + (name ? "\n\n" + name : "");
+      window.location.href = "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      status.textContent = "Your email program should open now. If nothing opens, copy the address above and write from any email program.";
+    });
+    var copy = document.getElementById("copy-addr");
+    copy.addEventListener("click", function () {
+      function done(ok) { status.textContent = ok ? "Address copied." : "Could not copy. Please select the address and copy it."; }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(TO).then(function () { done(true); }, function () { done(false); });
+      else done(false);
+    });
+  })();
+  </script>
+</main>
+
+<footer class="site">
+  A temple in the founder's mind, in digital form. It stands beside the stone temples, never in place of them. · v0.11
+</footer>
+</body>
+</html>

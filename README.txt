@@ -28,16 +28,16 @@ every page is a plain HTML file in this folder. Open index.html in any
 browser, or read the files as text. Nothing else is needed.
 
 STATUS
-Version 0.1, local development only (November 2026).
+Version 0.11, live at https://analyticeeswarar.org (December 2026).
 
 FOLDER CONTENTS
   index.html          Vasal (entrance)
   sannidhi.html       One verified verse, and stillness
   pooja.html          Sixteen offerings in the mind (draft steps)
   mandapam.html       Essays (draft, awaiting review)
-  thalam.html         Visit a real temple
   kalvettu.html       Principles, counting method, ledger, changelog
   about.html          About the author and the name
+  contact.html        Feedback and contact
   identity.html       Moment identity (changes every second)
   identity/           identities.csv: the daily hash chain
   pooja/              pooja_log.csv: record of each daily pooja

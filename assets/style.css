@@ -214,3 +214,17 @@ canvas.lingam-render { aspect-ratio: 1 / 1; background: #1a1410; touch-action: p
 .stone-key { font-family: Consolas, "Courier New", monospace; font-size: 1rem; line-height: 1.9; }
 .key-part { padding: 0.1rem 0.35rem; margin: 0 0.15rem; color: var(--muted); cursor: pointer; border-radius: 3px; }
 .key-part.current { color: #fff; background: var(--maroon); }
+
+/* contact form */
+form.contact { margin: 1rem 0 1.5rem; }
+form.contact label { display: block; margin: 0.9rem 0 0.25rem; color: var(--maroon); }
+form.contact input, form.contact select, form.contact textarea {
+  width: 100%; box-sizing: border-box; font: inherit; color: var(--ink);
+  background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0.5rem 0.6rem;
+}
+form.contact textarea { min-height: 9rem; resize: vertical; }
+form.contact input:focus, form.contact select:focus, form.contact textarea:focus { outline: 2px solid var(--saffron); outline-offset: 1px; }
+form.contact .hint { font-size: 0.85rem; color: var(--muted); margin: 0.25rem 0 0; }
+form.contact .row { margin-top: 1.1rem; }
+#contact-status { margin-top: 0.8rem; color: var(--muted); font-size: 0.9rem; min-height: 1.2em; }
+.address-line { font-size: 1.15rem; margin: 0.3rem 0; }
