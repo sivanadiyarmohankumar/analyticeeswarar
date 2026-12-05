@@ -15,3 +15,5 @@
 
 User-agent: *
 Allow: /
+
+Sitemap: https://analyticeeswarar.org/sitemap.xml
