@@ -144,7 +144,7 @@
       g.textAlign = "center";
 
       g.fillStyle = "#d9b26a"; g.font = "44px " + SERIF; g.fillText("Analyticeeswarar", W / 2, 110);
-      g.fillStyle = "#8f7f6a"; g.font = "italic 22px " + SERIF; g.fillText("Darshan card", W / 2, 190);
+      g.fillStyle = "#8f7f6a"; g.font = "italic 22px " + SERIF; g.fillText("Darshan card  ·  analyticeeswarar.org", W / 2, 190);
 
       var s = 640, x = (W - s) / 2, y = 220;
       g.drawImage(img, x, y, s, s);

@@ -42,7 +42,7 @@ header.site .name {
 header.site .name span { display: block; font-size: 0.85rem; color: var(--muted); }
 
 nav { margin-top: 0.5rem; font-size: 0.9rem; }
-nav a { color: var(--ink); margin-right: 1rem; text-decoration: none; border-bottom: 1px solid transparent; }
+nav a { color: var(--ink); margin-right: 1rem; text-decoration: none; border-bottom: 1px solid transparent; white-space: nowrap; display: inline-block; }
 nav a:hover, nav a[aria-current="page"] { border-bottom-color: var(--saffron); }
 
 main {

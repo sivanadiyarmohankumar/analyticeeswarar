@@ -1,4 +1,5 @@
 ANALYTICEESWARAR
+https://analyticeeswarar.org
 Pronounced: an-a-LIT-ik-EES-wa-rar
 
 A virtual temple that exists in Sivanadiyar Mohan Kumar's mind,
