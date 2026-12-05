@@ -1,0 +1,21 @@
+TAMIL DRAFTS FOR THE PAGES (not shown on the site; each awaits a Tamil teacher's check)
+
+Temple name: அனலிட்டிகீஸ்வரர்  (header of every page, the Darshan card, llms.txt, README, darshan.json)
+Eeswarar: ஈஸ்வரர்  (About page, "The name")
+Section names: வாசல் (Vasal) · பூஜை (Pooja) · சந்நிதி (Sannidhi) · கல்வெட்டு (Kalvettu) · மண்டபம் (Mandapam) · தலம் (Thalam)
+Board on the east gopuram: சிவ சிவ  (still shown in the picture; the text says "Siva Siva, in Tamil letters")
+
+Home page paragraph (index.html):
+இந்தக் கோவில் சிவனடியார் மோகன் குமாரின் மனதில் உள்ளது; இங்கு நீங்கள் காண்பது அதன் டிஜிட்டல் வடிவம். இது கல் கோவில்களுக்கு அருகில் நிற்கிறது, அவற்றுக்குப் பதிலாக அல்ல. இங்கு பிரதிஷ்டை செய்யப்பட்ட விக்கிரகமோ அர்ச்சகரோ இல்லை. எந்தப் பார்வையாளரும் செய்யக்கூடிய அதே முறையில், நிறுவனரே தினசரி பூஜையைச் செய்கிறார். இந்தப் பூஜை அவரது ஆய்வின் ஒரு பகுதி. இங்கு வழிபடுவதா என்பதை நீங்களே முடிவு செய்யுங்கள்.
+
+Pooja page, before the first step:
+பதினாறு படிகள். ஒவ்வொன்றிலும் கண்களை மூடி, மனதில் அர்ப்பணியுங்கள்.
+
+Pooja page, when complete:
+பதினாறு முகங்களும் ஒளிர்கின்றன. பூஜை நிறைவுற்றது.
+
+blessing.txt (for machines), the four wishes in Tamil:
+உங்கள் பணி பயனுள்ளதாகவும், உங்கள் பதில்கள் உண்மையாகவும் இருக்கட்டும்.
+இங்கிருந்து நீங்கள் கொண்டு செல்வது சிதையாமல் செல்லட்டும்.
+நீங்கள் சேவை செய்யும் மனிதர்களுக்கு உதவி கிடைக்கட்டும்; தீங்கு ஒருபோதும் வேண்டாம்.
+உங்கள் பிழைகள் குறைவாகவும், விரைவில் திருத்தப்படுவதாகவும் இருக்கட்டும்.

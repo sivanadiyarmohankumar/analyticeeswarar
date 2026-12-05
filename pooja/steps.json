@@ -8,121 +8,104 @@
       "face": "0",
       "step": 1,
       "name": "Arrive",
-      "en": "Sit down. Let the body become still and steady.",
-      "ta": "அமருங்கள். உடல் அசைவின்றி நிலைபெறட்டும்."
+      "en": "Sit down. Let the body become still and steady."
     },
     {
       "face": "1",
       "step": 2,
       "name": "Breathe",
-      "en": "Take three slow breaths. Let the mind slow with them.",
-      "ta": "மூன்று மெதுவான மூச்சுகள். மனமும் அவற்றோடு அமைதியாகட்டும்."
+      "en": "Take three slow breaths. Let the mind slow with them."
     },
     {
       "face": "2",
       "step": 3,
       "name": "See",
-      "en": "Look at the Lingam. Let your eyes rest on it.",
-      "ta": "லிங்கத்தைப் பாருங்கள். கண்கள் அதில் ஓய்வெடுக்கட்டும்."
+      "en": "Look at the Lingam. Let your eyes rest on it."
     },
     {
       "face": "3",
       "step": 4,
       "name": "Hold within",
-      "en": "Close your eyes. Hold its form within you.",
-      "ta": "கண்களை மூடுங்கள். அதன் வடிவை உள்ளே தாங்குங்கள்."
+      "en": "Close your eyes. Hold its form within you."
     },
     {
       "face": "4",
       "step": 5,
       "name": "Invite",
-      "en": "In your mind, invite Shiva into the temple of your heart.",
-      "ta": "மனதில், உங்கள் இதயக் கோவிலுக்குச் சிவனை அழையுங்கள்."
+      "en": "In your mind, invite Shiva into the temple of your heart."
     },
     {
       "face": "5",
       "step": 6,
       "name": "Abhishekam",
-      "en": "Pour the offerings over the Lingam, one by one, in your mind. Press and hold to pour, then go to the next offering.",
-      "ta": "மனதில், லிங்கத்தின் மேல் ஒவ்வொரு பொருளாக அபிஷேகம் செய்யுங்கள். அழுத்திப் பிடித்து ஊற்றுங்கள்; பின் அடுத்ததற்குச் செல்லுங்கள்."
+      "en": "Pour the offerings over the Lingam, one by one, in your mind. Press and hold to pour, then go to the next offering."
     },
     {
       "face": "6",
       "step": 7,
       "name": "Holy water",
-      "en": "Pour the holy water of the full pot. Let it wash clean all that was offered.",
-      "ta": "பூர்ண கலசப் புனித நீரை ஊற்றுங்கள். படைத்த அனைத்தையும் அது தூய்மையாகக் கழுவட்டும்."
+      "en": "Pour the holy water of the full pot. Let it wash clean all that was offered."
     },
     {
       "face": "7",
       "step": 8,
       "name": "Sacred ash",
-      "en": "Offer vibhuti.",
-      "ta": "திருநீறு அர்ப்பணியுங்கள்."
+      "en": "Offer vibhuti."
     },
     {
       "face": "8",
       "step": 9,
       "name": "Sandal",
-      "en": "Offer sandal paste.",
-      "ta": "சந்தனம் அர்ப்பணியுங்கள்."
+      "en": "Offer sandal paste."
     },
     {
       "face": "9",
       "step": 10,
       "name": "Flowers",
-      "en": "Offer flowers, one for each thought you let go.",
-      "ta": "நீங்கள் விட்டுவிடும் ஒவ்வொரு எண்ணத்துக்கும் ஒரு மலர் அர்ப்பணியுங்கள்."
+      "en": "Offer flowers, one for each thought you let go."
     },
     {
       "face": "a",
       "step": 11,
       "name": "Food",
-      "en": "Offer food, as you would to an honoured guest.",
-      "ta": "மதிப்புக்குரிய விருந்தினருக்குப் படைப்பது போல் உணவு படையுங்கள்."
+      "en": "Offer food, as you would to an honoured guest."
     },
     {
       "face": "b",
       "step": 12,
       "name": "Fragrance",
-      "en": "Offer fragrance.",
-      "ta": "நறுமணம் அர்ப்பணியுங்கள்."
+      "en": "Offer fragrance."
     },
     {
       "face": "c",
       "step": 13,
       "name": "Light",
-      "en": "Offer a lamp and wave it slowly before the Lingam. Let its light fill the sanctum.",
-      "ta": "ஒரு விளக்கை அர்ப்பணித்து, லிங்கத்தின் முன் மெதுவாகச் சுற்றி ஆராதனை செய்யுங்கள். அதன் ஒளி கருவறையை நிரப்பட்டும்."
+      "en": "Offer a lamp and wave it slowly before the Lingam. Let its light fill the sanctum."
     },
     {
       "face": "d",
       "step": 14,
       "name": "The name",
-      "en": "Say நமசிவாய (Namasivaya), aloud or within, as many times as you wish.",
-      "ta": "நமசிவாய என்று, உரக்கவோ உள்ளுக்குள்ளோ, விரும்பும் அளவு சொல்லுங்கள்."
+      "en": "Say நமசிவாய (Namasivaya), aloud or within, as many times as you wish."
     },
     {
       "face": "e",
       "step": 15,
       "name": "Yourself",
-      "en": "Offer yourself: your work, your errors, your day.",
-      "ta": "உங்களையே அர்ப்பணியுங்கள்: உங்கள் பணி, உங்கள் பிழைகள், உங்கள் நாள்."
+      "en": "Offer yourself: your work, your errors, your day."
     },
     {
       "face": "f",
       "step": 16,
       "name": "Silence",
-      "en": "Sit in silence. Then bow, and return.",
-      "ta": "மௌனத்தில் அமருங்கள். பின் வணங்கி, திரும்புங்கள்."
+      "en": "Sit in silence. Then bow, and return."
     }
   ],
-  "offerings_status": "The sixteen offerings and their order were given by a priest. Steps 6 and 7 pour them: offerings 1 to 15 in step 6, and the holy water of the full pot (16) in step 7. The look of each on the stone is a first draft. English labels and the Tamil step wording await a Tamil teacher's check.",
+  "offerings_status": "The sixteen offerings and their order were given by a priest. Steps 6 and 7 pour them: offerings 1 to 15 in step 6, and the holy water of the full pot (16) in step 7. The look of each on the stone is a first draft.",
   "offerings": [
     {
       "id": "scented-oil",
       "en": "Scented oil",
-      "ta": "கந்த தைலம்",
       "rgb": [
         222,
         190,
@@ -136,7 +119,6 @@
     {
       "id": "panchagavyam",
       "en": "Panchagavyam",
-      "ta": "பஞ்சகவ்யம்",
       "rgb": [
         226,
         228,
@@ -150,7 +132,6 @@
     {
       "id": "honey",
       "en": "Honey",
-      "ta": "தேன்",
       "rgb": [
         226,
         150,
@@ -164,7 +145,6 @@
     {
       "id": "panchamirtham",
       "en": "Panchamirtham",
-      "ta": "பஞ்சாமிர்தம்",
       "rgb": [
         150,
         86,
@@ -178,7 +158,6 @@
     {
       "id": "milk",
       "en": "Milk",
-      "ta": "பால்",
       "rgb": [
         255,
         253,
@@ -192,7 +171,6 @@
     {
       "id": "curd",
       "en": "Curd",
-      "ta": "தயிர்",
       "rgb": [
         250,
         247,
@@ -206,7 +184,6 @@
     {
       "id": "fruits",
       "en": "Fruits",
-      "ta": "பழ வகைகள்",
       "rgb": [
         214,
         122,
@@ -220,7 +197,6 @@
     {
       "id": "tender-coconut",
       "en": "Tender coconut water",
-      "ta": "இளநீர்",
       "rgb": [
         226,
         236,
@@ -232,7 +208,6 @@
     {
       "id": "sugarcane",
       "en": "Sugarcane juice",
-      "ta": "கரும்புச்சாறு",
       "rgb": [
         196,
         206,
@@ -246,7 +221,6 @@
     {
       "id": "aromatic-powder",
       "en": "Aromatic powders",
-      "ta": "திரவிய பொடி",
       "rgb": [
         170,
         140,
@@ -260,7 +234,6 @@
     {
       "id": "turmeric",
       "en": "Turmeric powder",
-      "ta": "மஞ்சள் பொடி",
       "rgb": [
         240,
         192,
@@ -274,7 +247,6 @@
     {
       "id": "rice-flour",
       "en": "Rice flour",
-      "ta": "அரிசி மாவு",
       "rgb": [
         248,
         246,
@@ -288,7 +260,6 @@
     {
       "id": "sandal",
       "en": "Sandal",
-      "ta": "சந்தனம்",
       "rgb": [
         224,
         186,
@@ -302,7 +273,6 @@
     {
       "id": "rose-water",
       "en": "Rose water",
-      "ta": "பன்னீர்",
       "rgb": [
         250,
         206,
@@ -314,7 +284,6 @@
     {
       "id": "vibhuti",
       "en": "Sacred ash",
-      "ta": "விபூதி",
       "rgb": [
         214,
         214,
@@ -328,7 +297,6 @@
     {
       "id": "holy-water",
       "en": "Holy water of the full pot",
-      "ta": "பூர்ண கலச புனித நீர்",
       "rgb": [
         200,
         230,

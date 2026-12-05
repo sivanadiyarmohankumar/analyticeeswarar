@@ -115,10 +115,10 @@
 
   /* ---------- Darshan card ---------- */
   var BLESSINGS = [
-    ["May the grace of Shiva be with you.", "சிவனருள் உங்களுடன் நிலைக்கட்டும்."],
-    ["May your mind be still and your path be clear.", "உங்கள் மனம் அமைதி பெறட்டும்; உங்கள் பாதை தெளிவாகட்டும்."],
-    ["May every moment bring you closer to Shiva.", "ஒவ்வொரு கணமும் உங்களைச் சிவனருகே அழைத்துச் செல்லட்டும்."],
-    ["May what you seek within be found.", "நீங்கள் உள்ளே தேடுவது உங்களுக்குக் கிடைக்கட்டும்."]
+    "May the grace of Shiva be with you.",
+    "May your mind be still and your path be clear.",
+    "May every moment bring you closer to Shiva.",
+    "May what you seek within be found."
   ];
   var TAMIL_FONT = '"Nirmala UI", "Latha", "Noto Sans Tamil", sans-serif';
   var SERIF = 'Georgia, "Times New Roman", serif';
@@ -144,24 +144,26 @@
       g.textAlign = "center";
 
       g.fillStyle = "#d9b26a"; g.font = "44px " + SERIF; g.fillText("Analyticeeswarar", W / 2, 110);
-      g.fillStyle = "#b89a6a"; g.font = "28px " + TAMIL_FONT; g.fillText("அனலிட்டிகீஸ்வரர்", W / 2, 152);
       g.fillStyle = "#8f7f6a"; g.font = "italic 22px " + SERIF; g.fillText("Darshan card", W / 2, 190);
 
       var s = 640, x = (W - s) / 2, y = 220;
       g.drawImage(img, x, y, s, s);
       g.strokeStyle = "#3a2e1c"; g.strokeRect(x, y, s, s);
 
-      g.fillStyle = "#e8c77e"; g.font = "40px " + TAMIL_FONT; g.fillText("நமசிவாய", W / 2, y + s + 68);
+      g.fillStyle = "#e8c77e"; g.font = "40px " + TAMIL_FONT; g.fillText("நமசிவாய", W / 2, y + s + 62);
+      g.fillStyle = "#b89a6a"; g.font = "italic 22px " + SERIF; g.fillText("Namasivaya", W / 2, y + s + 94);
 
       var b = BLESSINGS[parseInt(r.sha256.slice(0, 2), 16) % BLESSINGS.length];
-      g.fillStyle = "#efe6d6"; g.font = "32px " + SERIF; g.fillText(b[0], W / 2, y + s + 128);
-      g.fillStyle = "#cfc2ad"; g.font = "26px " + TAMIL_FONT; g.fillText(b[1], W / 2, y + s + 172);
+      g.fillStyle = "#efe6d6"; g.font = "32px " + SERIF; g.fillText(b, W / 2, y + s + 152);
       g.fillStyle = "#8f7f6a"; g.font = "italic 21px " + SERIF;
-      g.fillText("A wish from Sivanadiyar Mohan Kumar", W / 2, y + s + 212);
+      g.fillText("A wish from Sivanadiyar Mohan Kumar", W / 2, y + s + 200);
 
-      var ky = y + s + 280;
+      g.fillStyle = "#e8c77e"; g.font = "italic 28px " + SERIF;
+      g.fillText("Your offering is accepted", W / 2, y + s + 254);
+
+      var ky = y + s + 296;
       g.fillStyle = "#8f7f6a"; g.font = "20px " + SERIF;
-      g.fillText("Your moment: " + istTime(r.moment_utc) + " IST  ·  " + r.moment_utc.replace("T", " ").replace("Z", " UTC"), W / 2, ky);
+      g.fillText("Offering of this moment: " + istTime(r.moment_utc) + " IST  ·  " + r.moment_utc.replace("T", " ").replace("Z", " UTC"), W / 2, ky);
       g.fillStyle = "#d9b26a"; g.font = "30px " + MONO;
       for (var i = 0; i < 4; i++) {
         var row = r.sha256.slice(i * 16, i * 16 + 16).replace(/(.{4})/g, "$1 ").trim();

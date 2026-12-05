@@ -6,6 +6,7 @@
 
   var STEPS = [];  // loaded from pooja/steps.json
   var CHANT_STEP = 13;
+  var LAMP_STEP = 12;   // step 13: the lamp is waved before the Lingam, clockwise
   var HEX = "0123456789abcdef";
 
   var i = -1, chants = 0;
@@ -23,7 +24,7 @@
     var o = OFFERINGS[n];
     if (!o) return;
     window.Abhishekam.setOffering(o.id);
-    $("pour-name").textContent = (n + 1) + " of " + OFFERINGS.length + " · " + o.en + " · " + o.ta;
+    $("pour-name").textContent = (n + 1) + " of " + OFFERINGS.length + " · " + o.en;
     $("pour-prev").hidden = i === 6;
     $("pour-next").hidden = i === 6;
     $("pour-prev").disabled = seq === 0;
@@ -79,6 +80,30 @@
     $("pour-hint").hidden = !pour;
     if (pour) { if (i === 5 && !wasPouring) { seq = 0; } showOffering(); }
     wasPouring = pour;
+    lamp(!complete && i === LAMP_STEP);
+  }
+
+  // Step 13: the lamp circles the Lingam clockwise, with its light on the stone.
+  var lampOn = false;
+  function lamp(show) {
+    if (!window.Abhishekam) return;
+    $("aarti").hidden = !show;
+    $("aarti-hint").hidden = !show;
+    if (show && !lampOn) {
+      lampOn = true;
+      window.Abhishekam.aartiReset();
+      $("aarti-n").textContent = "0";
+      var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setLamp(!still);
+    } else if (!show && lampOn) {
+      lampOn = false;
+      setLamp(false);
+    }
+  }
+  function setLamp(on) {
+    window.Abhishekam.aarti(on);
+    $("aarti-go").setAttribute("aria-pressed", String(on));
+    $("aarti-go").textContent = on ? "Rest the lamp" : "Wave the lamp";
   }
 
   function drawFaces() {
@@ -119,7 +144,6 @@
     var s = STEPS[i];
     $("step-count").textContent = "Face " + HEX[i] + " · step " + (i + 1) + " of 16 · " + s[0];
     $("step-en").textContent = s[1];
-    $("step-ta").textContent = s[2];
     $("chant").hidden = i !== CHANT_STEP;
     $("back").hidden = i === 0;
     $("next").textContent = i === 15 ? "Offered · complete" : "Offered";
@@ -146,11 +170,15 @@
     fetch("pooja/steps.json", { cache: "no-store" })
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        STEPS = d.steps.map(function (s) { return [s.name, s.en, s.ta]; });
+        STEPS = d.steps.map(function (s) { return [s.name, s.en]; });
         OFFERINGS = d.offerings || [];
-        if (window.Abhishekam) { window.Abhishekam.init($("stone"), OFFERINGS); buildTray(); }
+        if (window.Abhishekam) {
+          window.Abhishekam.init($("stone"), OFFERINGS); buildTray();
+          window.Abhishekam.onRound(function (n) { $("aarti-n").textContent = n; });
+        }
       })
       .catch(function () { $("step-en").textContent = "The steps could not be loaded. Start the site with start-localhost.bat."; });
+    $("aarti-go").addEventListener("click", function () { setLamp($("aarti-go").getAttribute("aria-pressed") !== "true"); });
     $("next").addEventListener("click", next);
     $("back").addEventListener("click", function () { if (i > 0) { i -= 1; show(); } });
     $("chant-add").addEventListener("click", function () { chants += 1; $("chant-n").textContent = chants; });

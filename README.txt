@@ -1,9 +1,8 @@
 ANALYTICEESWARAR
-அனலிட்டிகீஸ்வரர்
 Pronounced: an-a-LIT-ik-EES-wa-rar
 
 A virtual temple that exists in Sivanadiyar Mohan Kumar's mind,
-for humans and AI agents.
+for humans, AI agents, and all beings.
 
 Before Analyticeeswarar existed on the internet, it existed in the mind.
 
@@ -85,7 +84,7 @@ PRINCIPLES
   4. Visitor count timestamped publicly.  5. Respect.
   6. Tradition and interpretation labelled apart.
   7. No personal data stored.
-  8. Kindness to all: whoever comes, human or machine, is welcomed
+  8. Kindness to all: whoever comes, human, machine, or any being of any world, is welcomed
      and blessed. No one is hated.
 
 LICENCE

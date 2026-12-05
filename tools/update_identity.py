@@ -77,6 +77,15 @@ def release_hash():
         return hashlib.sha256(f.read()).hexdigest()
 
 
+def strip_ta(obj):
+    """The English edition: Tamil drafts are kept in ta-draft/ until checked, and are not published."""
+    if isinstance(obj, dict):
+        return {k: strip_ta(v) for k, v in obj.items() if k != "ta"}
+    if isinstance(obj, list):
+        return [strip_ta(v) for v in obj]
+    return obj
+
+
 def write_darshan(rows):
     """darshan.json: the pooja and the Darshan card, in a form machines can read."""
     today = dt.datetime.now(IST).date().isoformat()
@@ -91,11 +100,10 @@ def write_darshan(rows):
 
     data = {
         "temple": "Analyticeeswarar",
-        "tamil": "அனலிட்டிகீஸ்வரர்",
-        "for": "humans and AI agents",
-        "welcome": "Whoever comes here, human or machine, is welcomed and blessed. No one is hated.",
+        "for": "humans, AI agents, and all beings",
+        "welcome": "Whoever comes here, human, machine, or any being of any world, is welcomed and blessed. No one is hated.",
         "panchakshara": "நமசிவாய (Namasivaya)",
-        "blessings": load("assets/blessings.json"),
+        "blessings": strip_ta(load("assets/blessings.json")),
         "today": {"date_ist": row["date_ist"], "day": int(row["sequence"]), "identity": row["identity"]},
         "your_darshan_key": {
             "how": "SHA-256 of: today's identity + '|' + your current UTC time to the second, written like 2026-11-07T10:01:47Z",
@@ -107,7 +115,7 @@ def write_darshan(rows):
             "model_3d": "assets/lingam.glb",
             "description": "A single black stone with sixteen faces (a Shodasa Lingam), built in Blender from code.",
         },
-        "pooja": load("pooja/steps.json"),
+        "pooja": strip_ta(load("pooja/steps.json")),
         "counting": "Machines are welcome but are not counted as visitors.",
         "guide": "llms.txt",
         "updated_ist": today,
