@@ -43,10 +43,10 @@
   </ol>
 
   <h2>How visitors are counted</h2>
-  <p><strong>Method v1 (not yet active).</strong> Counting begins when the site is first published. The method will be written here in full before the first count, and will not change without a new version number.</p>
+  <p><strong>Method v1 (active from 2026-12-05).</strong> Counting began when the site was first published. The method is written here in full, and will not change without a new version number.</p>
   <ul>
-    <li>Counter: a privacy-friendly tool that uses no cookies and stores no personal identifiers.</li>
-    <li>Counted each month: total page visits, and presses of the "I was here" button.</li>
+    <li>Counter: Cloudflare Web Analytics, a small script on each page that uses no cookies and stores no personal identifiers.</li>
+    <li>Counted each month: total visits, and total page views, as the counter reports them. The counter leaves out most automated traffic.</li>
     <li>Each month's numbers are added as one line to <code>ledger/visitors.csv</code>.</li>
     <li>The ledger is then timestamped with OpenTimestamps (Bitcoin).</li>
   </ul>
@@ -66,8 +66,8 @@
 
   <h2>Ledger</h2>
   <table>
-    <tr><th>Month</th><th>Visits</th><th>I was here</th><th>Method</th><th>Timestamp</th></tr>
-    <tr><td colspan="5">No entries yet. The site is in local development.</td></tr>
+    <tr><th>Month</th><th>Visits</th><th>Page views</th><th>Method</th><th>Timestamp</th></tr>
+    <tr><td colspan="5">No entries yet. The first line is added after the first full month.</td></tr>
   </table>
 
   <h2>Changelog</h2>
@@ -75,6 +75,7 @@
     <tr><th>Date</th><th>Version</th><th>Change</th></tr>
     <tr><td>2026-11-11</td><td>v0.10 preview</td><td>Pooja: the abhishekam can now be poured by hand. Press and hold on the Lingam to pour water, milk, curd, honey, tender coconut water, sandal water or panchamirtham (a draft list, awaiting review). The stone is bare for the abhishekam; then the vibhuti appears, then the sandal and kumkum.</td></tr>
     <tr><td>2026-11-28</td><td>v0.11 preview</td><td>The first English edition. Tamil text is held back until a Tamil teacher has checked it; only the mantra and the board on the gopuram remain in Tamil. Pooja: the sixteen offerings of the abhishekam, poured one at a time in order and ending with the holy water of the full pot, and the lamp waved before the Lingam in a clockwise circle.</td></tr>
+    <tr><td>2026-12-05</td><td>v0.12</td><td>The site went live at analyticeeswarar.org. The pooja ends by offering your hash, returned as a blessing on the Darshan card. A Feedback page. Menu words in plain English with the Tamil names in brackets. Visitor counting began, with a cookie-free counter.</td></tr>
     <tr><td>2026-11-10</td><td>v0.9 preview</td><td>The temple walls rebuilt: coursed granite on a moulded base, pilasters, a cornice with kudu arches, a rounded coping, red and white stripes, and a Nandi on each corner of the outer wall. The gopuram bases match the walls, and the courtyards are paved. The sanctum has the same two standing vilakku as the Lingam's picture; every other shrine holds a jothi alone.</td></tr>
     <tr><td>2026-11-10</td><td>v0.9 preview</td><td>The Lingam remade in black granite, with a moulded peetam and water in the basin. It is shown in two forms: without alankaram (the bare stone) and with alankaram (vibhuti, sandal and kumkum). The 112 marks are removed from the stone; the 112 meditations are honoured by the 112 lamps around the sanctum. Nandi remade as a carved statue.</td></tr>
     <tr><td>2026-11-08</td><td>v0.8 preview</td><td>The full temple in Dravidian detail: moulded bases, pillars with bracket capitals, cornices with kudu arches, domed shikharas. Name boards on the gopurams and shrines, and the lit board Siva Siva, in Tamil letters, on the east gopuram. Nandi in his pavilion and before the sanctum. Only the Lingam and Nandi are shown as images.</td></tr>
@@ -89,7 +90,8 @@
 </main>
 
 <footer class="site">
-  A temple in the founder's mind, in digital form. It stands beside the stone temples, never in place of them. · v0.11
+  A temple in the founder's mind, in digital form. It stands beside the stone temples, never in place of them. · v0.12
 </footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d0e6565f0707406e8e0452fdd5b60b37"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
