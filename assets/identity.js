@@ -14,6 +14,7 @@
   var today = null;      // row used for today
   var stale = false;     // true when today's row is not yet recorded
   var current = null;    // latest computed moment
+  var frozen = null;     // a moment held still (the pooja offers one and keeps it)
 
   function $(id) { return document.getElementById(id); }
 
@@ -62,12 +63,13 @@
   }
 
   function record() {
-    if (!current) return null;
+    var c = frozen || current;
+    if (!c) return null;
     return {
-      identity_id: "AE-M-" + current.time,
+      identity_id: "AE-M-" + c.time,
       kind: "moment identity",
-      moment_utc: current.time,
-      sha256: current.hash,
+      moment_utc: c.time,
+      sha256: c.hash,
       formula: "SHA256(daily_identity + '|' + moment_utc)",
       daily_identity: today.identity,
       daily_sequence: Number(today.sequence),
@@ -235,6 +237,14 @@
         set("moment-note", "The identity chain could not be read. Start the site with start-localhost.bat.");
       });
   }
+
+  // Used by the pooja: offer one moment's hash, and receive the same hash back on the Darshan card.
+  window.AEIdentity = {
+    current: function () { return current ? { time: current.time, hash: current.hash } : null; },
+    freeze: function () { frozen = current ? { time: current.time, hash: current.hash } : null; return frozen; },
+    release: function () { frozen = null; },
+    blessing: function (hash) { return BLESSINGS[parseInt(hash.slice(0, 2), 16) % BLESSINGS.length]; }
+  };
 
   document.addEventListener("DOMContentLoaded", start);
 })();

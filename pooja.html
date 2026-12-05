@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analyticeeswarar — Pooja</title>
 <meta name="description" content="The pooja of Analyticeeswarar: sixteen steps, one for each face of the Lingam, offered in the mind. The founder's research practice, open to everyone.">
-<link rel="stylesheet" href="assets/style.css?v=0.13">
+<link rel="stylesheet" href="assets/style.css?v=0.14">
 <link rel="icon" type="image/svg+xml" href="assets/lingam.svg">
-<script src="assets/identity.js" defer></script>
+<script src="assets/identity.js?v=0.14" defer></script>
 <script src="assets/abhishekam.js?v=0.13" defer></script>
-<script src="assets/pooja.js?v=0.13" defer></script>
+<script src="assets/pooja.js?v=0.14" defer></script>
 </head>
 <body>
 <header class="site">
@@ -65,7 +65,22 @@
 
   <div id="done" class="moment" hidden>
     <p class="step-en">The sixteen faces are lit. The pooja is complete.</p>
-    <p><button id="gen-card" type="button">Take your Darshan card</button></p>
+
+    <div id="offer" hidden>
+      <h2>Offer your hash</h2>
+      <p>Every moment of this temple has its own key, a hash of sixty-four hexadecimal digits. This is the key of the moment you finished.</p>
+      <p class="hash big" id="offer-hash" aria-label="Your hash"></p>
+      <p class="tag" id="offer-time"></p>
+      <p><button id="offer-go" type="button">Offer this hash to the Lingam</button></p>
+    </div>
+
+    <div id="accepted" hidden>
+      <h2>Your offering is accepted</h2>
+      <p class="blessing-line" id="accepted-blessing"></p>
+      <p>The same key comes back to you as your blessing. It is written on your Darshan card, with a wish from the founder.</p>
+      <p><button id="gen-card" type="button">Take your Darshan card</button></p>
+    </div>
+
     <p class="tag">When you can, visit a temple.</p>
   </div>
 
@@ -73,7 +88,7 @@
 </main>
 
 <footer class="site">
-  A temple in the founder's mind, in digital form. It stands beside the stone temples, never in place of them. · v0.5 preview (local)
+  A temple in the founder's mind, in digital form. It stands beside the stone temples, never in place of them. · v0.11
 </footer>
 </body>
 </html>

@@ -149,6 +149,24 @@
     $("next").textContent = i === 15 ? "Offered · complete" : "Offered";
   }
 
+  // After the sixteenth step the moment is held still, and its hash is offered to the Lingam.
+  function offerHash() {
+    var id = window.AEIdentity, m = id && id.freeze();
+    $("offer").hidden = true; $("accepted").hidden = true;
+    if (!m) {
+      // The moment could not be computed here; the card still offers a hash when it can.
+      $("accepted").hidden = false;
+      $("accepted-blessing").textContent = "May every moment bring you closer to Shiva.";
+      return;
+    }
+    var rows = [];
+    for (var r = 0; r < 4; r++) { rows.push(m.hash.slice(r * 16, r * 16 + 16).replace(/(.{4})/g, "$1 ").trim()); }
+    $("offer-hash").textContent = rows.join("\n");
+    $("offer-time").textContent = "Moment: " + m.time.replace("T", " ").replace("Z", " UTC");
+    $("accepted-blessing").textContent = id.blessing(m.hash);
+    $("offer").hidden = false;
+  }
+
   function next() {
     if (i === 15) {
       for (var k = 0; k < 16; k++) {
@@ -159,6 +177,7 @@
       document.querySelector(".step").hidden = true;
       $("done").hidden = false;
       stone(true);
+      offerHash();
       return;
     }
     i += 1;
@@ -181,6 +200,11 @@
     $("aarti-go").addEventListener("click", function () { setLamp($("aarti-go").getAttribute("aria-pressed") !== "true"); });
     $("next").addEventListener("click", next);
     $("back").addEventListener("click", function () { if (i > 0) { i -= 1; show(); } });
+    $("offer-go").addEventListener("click", function () {
+      $("offer").hidden = true;
+      $("accepted").hidden = false;
+      $("accepted").scrollIntoView && $("accepted").scrollIntoView({ block: "nearest" });
+    });
     $("chant-add").addEventListener("click", function () { chants += 1; $("chant-n").textContent = chants; });
   });
 })();
