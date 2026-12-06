@@ -155,6 +155,63 @@
     return lines;
   }
 
+  function saveBlob(blob, name) {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+  }
+
+  var ADDRESS = "https://analyticeeswarar.org/pooja.html";
+
+  function showShare(blob, name, r) {
+    var host = $("gen-card"); if (!host) return;
+    var box = $("card-share");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "card-share"; box.className = "card-share";
+      host.parentNode.parentNode.insertBefore(box, host.parentNode.nextSibling);
+    }
+    box.innerHTML = "";
+    var text = "My offering at the Analyticeeswarar temple: " + r.sha256.slice(0, 16) + "\u2026 Offer yours, free: " + ADDRESS;
+    var img = document.createElement("img");
+    img.alt = "Your Darshan card"; img.src = URL.createObjectURL(blob);
+    box.appendChild(img);
+    var row = document.createElement("p"); box.appendChild(row);
+    function btn(label, fn) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = label;
+      b.addEventListener("click", fn); row.appendChild(b); row.appendChild(document.createTextNode(" "));
+      return b;
+    }
+    var note = document.createElement("p"); note.className = "hint"; note.setAttribute("aria-live", "polite");
+    btn("Download the card", function () { saveBlob(blob, name); note.textContent = "The card is saved on your device."; });
+    var file = null;
+    try { file = new File([blob], name, { type: "image/png" }); } catch (e) {}
+    var canFile = file && navigator.canShare && navigator.canShare({ files: [file] });
+    if (navigator.share) {
+      btn("Share the card", function () {
+        var data = canFile ? { files: [file], text: text } : { text: text, url: ADDRESS };
+        navigator.share(data).catch(function () {});
+      });
+    }
+    var wa = document.createElement("a");
+    wa.href = "https://wa.me/?text=" + encodeURIComponent(text);
+    wa.target = "_blank"; wa.rel = "noopener"; wa.textContent = "Share on WhatsApp";
+    row.appendChild(wa); row.appendChild(document.createTextNode(" "));
+    btn("Copy a short message", function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { note.textContent = "Message copied."; },
+          function () { note.textContent = text; });
+      } else { note.textContent = text; }
+    });
+    box.appendChild(note);
+    var p2 = document.createElement("p"); p2.className = "hint";
+    p2.textContent = "Sharing opens your own apps. The temple sends nothing and keeps nothing. To share the picture on WhatsApp from a computer, download it and attach it.";
+    box.appendChild(p2);
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
   function makeCard() {
     var r = record();
     if (!r) return;
@@ -218,11 +275,9 @@
       g.fillText("This moment existed once and will never return. Not a token; it cannot be owned.", W / 2, ky + f0 + 52);
 
       c.toBlob(function (blob) {
-        var a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "darshan-" + r.moment_utc.replace(/:/g, "-") + ".png";
-        document.body.appendChild(a); a.click();
-        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+        var name = "darshan-" + r.moment_utc.replace(/:/g, "-") + ".png";
+        showShare(blob, name, r);
+        saveBlob(blob, name);
       }, "image/png");
     };
     img.src = "assets/lingam-800.jpg";
