@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analyticeeswarar — Kalvettu (The record)</title>
 <meta name="description" content="Principles, the visitor counting method, the timestamped public record, and the changelog.">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=0.15">
 <link rel="icon" type="image/svg+xml" href="assets/lingam.svg">
 </head>
 <body>
@@ -52,13 +52,16 @@
   </ul>
   <p>A timestamp proves when the ledger existed and that earlier lines were not edited afterwards. It does not prove the numbers are true; that rests on the method above.</p>
 
-  <h2>The founder's daily pooja</h2>
-  <p>Sivanadiyar Mohan Kumar performs the temple's daily pooja himself, on the same <a href="pooja.html">Pooja</a> page any visitor can use: sixteen offerings in the mind, one for each face of the Lingam. It is part of his research, and it is not performed on behalf of visitors.</p>
+  <h2>The daily poojas</h2>
+  <p>Two poojas are recorded each day, and each is labelled by who performed it.</p>
+  <p>The <strong>founder's pooja</strong>: Sivanadiyar Mohan Kumar performs it himself, in the evening, on the same <a href="pooja.html">Pooja</a> page any visitor can use: sixteen offerings in the mind, one for each face of the Lingam. It is part of his research, and it is not performed on behalf of visitors.</p>
+  <p>The <strong>machine pooja</strong>: each morning an automated daily job offers the new day's identity hash to the Lingam. It is a machine's offering, labelled as such. It is not a person's worship, and it never stands in for the founder's pooja.</p>
   <table>
     <tr><th>Performed by</th><th>From</th><th>Status</th></tr>
-    <tr><td>Sivanadiyar Mohan Kumar (founder)</td><td>November 2026</td><td>Current</td></tr>
+    <tr><td>Sivanadiyar Mohan Kumar (founder), by hand</td><td>November 2026</td><td>Current</td></tr>
+    <tr><td>Daily job (machine, automated)</td><td>December 2026</td><td>Current</td></tr>
   </table>
-  <p>Each pooja is recorded in <a href="pooja/pooja_log.csv">pooja/pooja_log.csv</a>, every entry chained to the one before it, so no past day can be changed unnoticed.</p>
+  <p>Each pooja is recorded in <a href="pooja/pooja_log.csv">pooja/pooja_log.csv</a>, every entry chained to the one before it and naming who performed it, so no past day can be changed unnoticed.</p>
 
   <h2>Moment identity</h2>
   <p>Darshan cards carry a moment identity. They are not uploaded one by one: each card is provable because the daily chain it comes from is timestamped on Bitcoin and preserved in the Internet Archive. </p>
@@ -75,7 +78,7 @@
     <tr><th>Date</th><th>Version</th><th>Change</th></tr>
     <tr><td>2026-11-11</td><td>v0.10 preview</td><td>Pooja: the abhishekam can now be poured by hand. Press and hold on the Lingam to pour water, milk, curd, honey, tender coconut water, sandal water or panchamirtham (a draft list, awaiting review). The stone is bare for the abhishekam; then the vibhuti appears, then the sandal and kumkum.</td></tr>
     <tr><td>2026-11-28</td><td>v0.11 preview</td><td>The first English edition. Tamil text is held back until a Tamil teacher has checked it; only the mantra and the board on the gopuram remain in Tamil. Pooja: the sixteen offerings of the abhishekam, poured one at a time in order and ending with the holy water of the full pot, and the lamp waved before the Lingam in a clockwise circle.</td></tr>
-    <tr><td>2026-12-05</td><td>v0.12</td><td>The site went live at analyticeeswarar.org. The pooja ends by offering your hash, returned as a blessing on the Darshan card. A Feedback page. Menu words in plain English with the Tamil names in brackets. Visitor counting began, with a cookie-free counter.</td></tr>
+    <tr><td>2026-12-05</td><td>v0.12</td><td>The site went live at analyticeeswarar.org. A daily machine pooja, labelled apart from the founder's own. The pooja ends by offering your hash, returned as a blessing on the Darshan card. A Feedback page. Menu words in plain English with the Tamil names in brackets. Visitor counting began, with a cookie-free counter.</td></tr>
     <tr><td>2026-11-10</td><td>v0.9 preview</td><td>The temple walls rebuilt: coursed granite on a moulded base, pilasters, a cornice with kudu arches, a rounded coping, red and white stripes, and a Nandi on each corner of the outer wall. The gopuram bases match the walls, and the courtyards are paved. The sanctum has the same two standing vilakku as the Lingam's picture; every other shrine holds a jothi alone.</td></tr>
     <tr><td>2026-11-10</td><td>v0.9 preview</td><td>The Lingam remade in black granite, with a moulded peetam and water in the basin. It is shown in two forms: without alankaram (the bare stone) and with alankaram (vibhuti, sandal and kumkum). The 112 marks are removed from the stone; the 112 meditations are honoured by the 112 lamps around the sanctum. Nandi remade as a carved statue.</td></tr>
     <tr><td>2026-11-08</td><td>v0.8 preview</td><td>The full temple in Dravidian detail: moulded bases, pillars with bracket capitals, cornices with kudu arches, domed shikharas. Name boards on the gopurams and shrines, and the lit board Siva Siva, in Tamil letters, on the east gopuram. Nandi in his pavilion and before the sanctum. Only the Lingam and Nandi are shown as images.</td></tr>

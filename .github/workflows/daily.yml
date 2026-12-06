@@ -1,0 +1,46 @@
+# Analyticeeswarar: the daily job.
+# Every day, just after midnight India Standard Time, it
+#   1. adds the new day to the identity chain, and
+#   2. records the machine pooja: an automated offering of that day's identity hash.
+# The founder's own pooja is separate. He records it himself with tools/log_pooja.py.
+name: Daily identity and machine pooja
+
+on:
+  schedule:
+    - cron: "35 18 * * *"   # 18:35 UTC = 00:05 IST
+  workflow_dispatch: {}      # lets the founder run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily
+  cancel-in-progress: false
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Add today's identity
+        run: python tools/update_identity.py
+      - name: Record the machine pooja
+        run: python tools/log_pooja.py --machine
+      - name: Verify both records
+        run: |
+          python tools/update_identity.py --verify
+          python tools/log_pooja.py --verify
+      - name: Commit and push if anything changed
+        run: |
+          git config user.name "analyticeeswarar daily job"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+          else
+            git commit -m "Daily job: identity and machine pooja for $(date -u +%F)"
+            git push
+          fi

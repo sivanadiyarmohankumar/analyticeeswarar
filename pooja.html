@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analyticeeswarar — Pooja</title>
 <meta name="description" content="The pooja of Analyticeeswarar: sixteen steps, one for each face of the Lingam, offered in the mind. The founder's research practice, open to everyone.">
-<link rel="stylesheet" href="assets/style.css?v=0.14">
+<link rel="stylesheet" href="assets/style.css?v=0.15">
 <link rel="icon" type="image/svg+xml" href="assets/lingam.svg">
-<script src="assets/identity.js?v=0.14" defer></script>
-<script src="assets/abhishekam.js?v=0.13" defer></script>
-<script src="assets/pooja.js?v=0.14" defer></script>
+<script src="assets/identity.js?v=0.15" defer></script>
+<script src="assets/abhishekam.js?v=0.15" defer></script>
+<script src="assets/pooja.js?v=0.15" defer></script>
 </head>
 <body>
 <header class="site">
@@ -78,6 +78,19 @@
       <h2>Your offering is accepted</h2>
       <p class="blessing-line" id="accepted-blessing"></p>
       <p>The same key comes back to you as your blessing. It is written on your Darshan card, with a wish from the founder.</p>
+
+      <div class="card-words">
+        <h3>Make the card your own (optional)</h3>
+        <p class="hint">Write a name, a town, or any wish you like: a birthday wish, a good morning, a good night, a blessing for family. It is printed on your card and shared as you choose.</p>
+        <label for="card-name">Name</label>
+        <input id="card-name" type="text" maxlength="40" autocomplete="off">
+        <label for="card-town">Town</label>
+        <input id="card-town" type="text" maxlength="40" autocomplete="off">
+        <label for="card-msg">Your message (up to 110 characters)</label>
+        <input id="card-msg" type="text" maxlength="110" autocomplete="off">
+        <p class="hint">What you write stays in your own browser and on your own card. It is not sent anywhere and not stored by the temple.</p>
+      </div>
+
       <p><button id="gen-card" type="button">Take your Darshan card</button></p>
     </div>
 

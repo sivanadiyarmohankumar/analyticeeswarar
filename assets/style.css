@@ -230,3 +230,9 @@ form.contact .row { margin-top: 1.1rem; }
 .address-line { font-size: 1.15rem; margin: 0.3rem 0; }
 #offer-hash { white-space: pre-line; text-align: center; line-height: 1.7; }
 .blessing-line { font-size: 1.15rem; color: var(--maroon); }
+.card-words { text-align: left; max-width: 28rem; margin: 1.2rem auto; }
+.card-words h3 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+.card-words label { display: block; margin: 0.7rem 0 0.2rem; color: var(--maroon); }
+.card-words input { width: 100%; box-sizing: border-box; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0.45rem 0.6rem; }
+.card-words input:focus { outline: 2px solid var(--saffron); outline-offset: 1px; }
+.card-words .hint { font-size: 0.85rem; color: var(--muted); margin: 0.3rem 0 0; }

@@ -2,6 +2,8 @@
 
 Address: https://analyticeeswarar.org
 
+The Lingam exists at every moment as a hash value (SHA-256). The daily identities form a hash chain, each built from the one before it: the same idea as a blockchain.
+
 > A virtual temple that exists in Sivanadiyar Mohan Kumar's mind, presented in digital form, for humans, AI agents, and all beings. It stands beside stone temples and never replaces them. It has no consecrated image and no priest. The founder performs its daily pooja himself, on the same Pooja page any visitor can use: sixteen offerings in the mind, one for each face of the Lingam. The pooja is part of his research. Visitors decide for themselves whether to worship here. It also offers reflection on Tamil Shaiva Siddhantam read with ideas from data engineering.
 
 Pronunciation: an-a-LIT-ik-EES-wa-rar.

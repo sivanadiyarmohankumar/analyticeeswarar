@@ -131,6 +131,30 @@
     return d.slice(0, 10) + " " + d.slice(11, 19);
   }
 
+  // Read an optional field from the page: trimmed, single-spaced, capped in length.
+  function clean(id, max) {
+    var el = $(id);
+    return el ? el.value.replace(/\s+/g, " ").trim().slice(0, max) : "";
+  }
+
+  // Break text into at most `max` lines that fit `width`; the last line is cut with an ellipsis if needed.
+  function wrap(g, text, width, max) {
+    var words = text.split(" "), lines = [], cur = "";
+    for (var k = 0; k < words.length; k++) {
+      var tryLine = cur ? cur + " " + words[k] : words[k];
+      if (g.measureText(tryLine).width <= width || !cur) { cur = tryLine; }
+      else { lines.push(cur); cur = words[k]; }
+    }
+    if (cur) lines.push(cur);
+    if (lines.length > max) {
+      lines = lines.slice(0, max);
+      var last = lines[max - 1];
+      while (last.length > 1 && g.measureText(last + "…").width > width) last = last.slice(0, -1);
+      lines[max - 1] = last + "…";
+    }
+    return lines;
+  }
+
   function makeCard() {
     var r = record();
     if (!r) return;
@@ -145,10 +169,16 @@
       g.strokeStyle = "#3a2e1c"; g.lineWidth = 1; g.strokeRect(42, 42, W - 84, H - 84);
       g.textAlign = "center";
 
+      // Optional words from the visitor. They exist only in this browser and are printed on this card; nothing is sent or stored.
+      var name = clean("card-name", 40), town = clean("card-town", 40), msg = clean("card-msg", 110);
+      var who = name && town ? name + ", " + town : name || town;
+      g.font = "italic 27px " + SERIF;
+      var msgLines = msg ? wrap(g, msg, 860, 2) : [];
+      var personal = !!(who || msgLines.length);
       g.fillStyle = "#d9b26a"; g.font = "44px " + SERIF; g.fillText("Analyticeeswarar", W / 2, 110);
       g.fillStyle = "#8f7f6a"; g.font = "italic 22px " + SERIF; g.fillText("Darshan card  ·  analyticeeswarar.org", W / 2, 190);
 
-      var s = 640, x = (W - s) / 2, y = 220;
+      var s = personal ? 520 : 640, x = (W - s) / 2, y = 220;
       g.drawImage(img, x, y, s, s);
       g.strokeStyle = "#3a2e1c"; g.strokeRect(x, y, s, s);
 
@@ -160,21 +190,32 @@
       g.fillStyle = "#8f7f6a"; g.font = "italic 21px " + SERIF;
       g.fillText("A wish from Sivanadiyar Mohan Kumar", W / 2, y + s + 200);
 
+      var py = y + s + 252;
+      if (personal) {
+        g.fillStyle = "#e8c77e"; g.font = "30px " + SERIF;
+        if (who) { g.fillText("For " + who, W / 2, py); py += 40; }
+        g.fillStyle = "#efe6d6"; g.font = "italic 27px " + SERIF;
+        msgLines.forEach(function (ln) { g.fillText(ln, W / 2, py); py += 36; });
+        py += 14;
+      } else {
+        py = y + s + 254;
+      }
       g.fillStyle = "#e8c77e"; g.font = "italic 28px " + SERIF;
-      g.fillText("Your offering is accepted", W / 2, y + s + 254);
+      g.fillText("Your offering is accepted", W / 2, py);
 
-      var ky = y + s + 296;
+      var ky = personal ? py + 56 : y + s + 296;
+      var d1 = personal ? 44 : 52, d2 = personal ? 36 : 40, f0 = personal ? 190 : 240;
       g.fillStyle = "#8f7f6a"; g.font = "20px " + SERIF;
       g.fillText("Offering of this moment: " + istTime(r.moment_utc) + " IST  ·  " + r.moment_utc.replace("T", " ").replace("Z", " UTC"), W / 2, ky);
       g.fillStyle = "#d9b26a"; g.font = "30px " + MONO;
       for (var i = 0; i < 4; i++) {
         var row = r.sha256.slice(i * 16, i * 16 + 16).replace(/(.{4})/g, "$1 ").trim();
-        g.fillText(row, W / 2, ky + 52 + i * 40);
+        g.fillText(row, W / 2, ky + d1 + i * d2);
       }
       g.fillStyle = "#6f6352"; g.font = "18px " + SERIF;
-      g.fillText("Day " + r.daily_sequence + " · " + r.daily_date_ist + " · daily identity " + r.daily_identity.slice(0, 16) + "…", W / 2, ky + 240);
-      g.fillText("Verify: SHA-256 of (daily identity + \"|\" + moment UTC) gives this key.", W / 2, ky + 266);
-      g.fillText("This moment existed once and will never return. Not a token; it cannot be owned.", W / 2, ky + 292);
+      g.fillText("Day " + r.daily_sequence + " · " + r.daily_date_ist + " · daily identity " + r.daily_identity.slice(0, 16) + "…", W / 2, ky + f0);
+      g.fillText("Verify: SHA-256 of (daily identity + \"|\" + moment UTC) gives this key.", W / 2, ky + f0 + 26);
+      g.fillText("This moment existed once and will never return. Not a token; it cannot be owned.", W / 2, ky + f0 + 52);
 
       c.toBlob(function (blob) {
         var a = document.createElement("a");
@@ -227,7 +268,7 @@
         pickToday();
         set("day-id", today.identity);
         set("day-label", "Day " + today.sequence + " · " + today.date_ist + " (IST)");
-        if (stale) set("moment-note", "Today's identity is not recorded yet; using the last recorded day. Run tools/update_identity.py.");
+        if (stale) set("moment-note", "Today's identity is not recorded yet; the last recorded day is used until it is.");
         fillArchive();
         wire();
         tick();
