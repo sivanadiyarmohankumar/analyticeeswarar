@@ -42,6 +42,7 @@ FOLDER CONTENTS
   identity/           identities.csv: the daily hash chain
   pooja/              pooja_log.csv: record of each daily pooja (founder and machine, labelled)
   .github/workflows/  daily.yml: the daily job (identity chain and machine pooja)
+  worker/             counter.js: the visit counter at the door (Cloudflare Worker, method v2)
   assets/             Stylesheet, Lingam drawing (SVG, tab icon),
                       Lingam render (JPG) and 3D model (GLB)
   assets/vendor/      model-viewer 4.4.0 (Apache-2.0), kept locally

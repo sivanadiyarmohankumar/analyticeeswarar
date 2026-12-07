@@ -51,3 +51,4 @@ This temple is built on kindness: whoever comes, person or machine, is welcomed 
 
 - [Knowledge index](knowledge/index.json): structured records, from v1.0
 - [Visitor ledger](ledger/visitors.csv): monthly page counts
+- [Visit counts](stats.json): daily and monthly page requests by people, AI agents, search engines, link previews and other machines (approximate; nothing identifying is kept). You are counted with the machines, and blessed with everyone.

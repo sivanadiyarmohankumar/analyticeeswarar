@@ -323,8 +323,37 @@
     });
   }
 
+
+  function wireStats() {
+    var line = $("visit-line"), box = $("visit-stats");
+    if (!line && !box) return;
+    if (!window.fetch) return;
+    function n(x) { return (x || 0).toLocaleString("en-IN"); }
+    fetch("/stats.json", { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw 0; return r.json();
+    }).then(function (s) {
+      if (!s || !s.month) return;
+      if (line) {
+        line.textContent = "This month about " + n(s.month.humans) + " people and " + n(s.month.machines) +
+          " AI agents and other machines have visited. All are blessed.";
+        line.hidden = false;
+      }
+      if (box) {
+        var rows = [["People", "humans"], ["AI agents", "ai_agents"], ["Search engines", "search_engines"],
+                    ["Link previews (WhatsApp, Facebook…)", "link_previews"], ["Other machines", "other_bots"]];
+        var h = "<table><tr><th>Visitor</th><th>Today</th><th>Month</th><th>All</th></tr>";
+        rows.forEach(function (r) {
+          h += "<tr><td>" + r[0] + "</td><td>" + n(s.today[r[1]]) + "</td><td>" + n(s.month[r[1]]) + "</td><td>" + n(s.all_time[r[1]]) + "</td></tr>";
+        });
+        h += "</table><p class=\"hint\">Page requests, sorted by the name each visitor\'s software gives. Approximate. India time. \"All\" counts from " + (s.all_time.since || "the start") + ". Updated about every minute.</p>";
+        box.innerHTML = h; box.hidden = false;
+      }
+    }).catch(function () {});
+  }
+
   function wire() {
     wireTempleShare();
+    wireStats();
     var t = $("gen-txt"), j = $("gen-json"), d = $("gen-card");
     if (d) d.addEventListener("click", makeCard);
     if (t) t.addEventListener("click", function () {

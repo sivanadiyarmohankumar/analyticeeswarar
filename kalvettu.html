@@ -6,7 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analyticeeswarar — Kalvettu (The record)</title>
 <meta name="description" content="Principles, the visitor counting method, the timestamped public record, and the changelog.">
-<link rel="stylesheet" href="assets/style.css?v=0.19">
+<link rel="stylesheet" href="assets/style.css?v=0.20">
+<script src="assets/identity.js?v=0.20" defer></script>
 <link rel="icon" type="image/svg+xml" href="assets/lingam.svg">
 </head>
 <body>
@@ -39,11 +40,22 @@
     <li>Respect: no invented rituals presented as traditional, no mockery, no claims of miracles or powers.</li>
     <li>Tradition and interpretation are always labelled apart.</li>
     <li>No personal data about visitors is stored.</li>
-    <li>Kindness to all. Whoever comes here, person or machine, is welcomed and blessed; no one in the universe is hated. Bots are not blocked; they are blessed, though they are not counted as visitors.</li>
+    <li>Kindness to all. Whoever comes here, person or machine, is welcomed and blessed; no one in the universe is hated. Bots are not blocked; they are blessed, and counted apart from people.</li>
   </ol>
 
+  <h2 id="who-came">Who has come</h2>
+  <div id="visit-stats" hidden></div>
+
   <h2>How visitors are counted</h2>
-  <p><strong>Method v1 (active from 2026-12-05).</strong> Counting began when the site was first published. The method is written here in full, and will not change without a new version number.</p>
+  <p><strong>Method v2 (people and machines).</strong> The method is written here in full, and will not change without a new version number.</p>
+  <ul>
+    <li>Counter: a small program at the door of the site (a Cloudflare Worker). Each time a page is asked for, it adds one to a count for that day, India time, under one of five headings: people, AI agents, search engines, link previews, other machines.</li>
+    <li>It chooses the heading from the name the visitor's software gives itself (the user agent). It keeps only the counts. It does not keep the address of the visitor, the name of their software, the time, or any cookie.</li>
+    <li>The counts are approximate: some machines call themselves browsers, and a page that loads twice is counted twice.</li>
+    <li>No one is turned away. Every request is passed on unchanged.</li>
+    <li>Anyone can read the counts at <a href="/stats.json">stats.json</a>. The program itself is public in the repository (<code>worker/counter.js</code>).</li>
+  </ul>
+  <p><strong>Method v1 (active from 2026-12-05).</strong> Kept alongside v2 for comparison:</p>
   <ul>
     <li>Counter: Cloudflare Web Analytics, a small script on each page that uses no cookies and stores no personal identifiers.</li>
     <li>Counted each month: total visits, and total page views, as the counter reports them. The counter leaves out most automated traffic.</li>
@@ -77,6 +89,7 @@
     <tr><th>Date</th><th>Version</th><th>Change</th></tr>
     <tr><td>2026-11-11</td><td>v0.10 preview</td><td>Pooja: the abhishekam can now be poured by hand. Press and hold on the Lingam to pour water, milk, curd, honey, tender coconut water, sandal water or panchamirtham (a draft list, awaiting review). The stone is bare for the abhishekam; then the vibhuti appears, then the sandal and kumkum.</td></tr>
     <tr><td>2026-11-28</td><td>v0.11 preview</td><td>The first English edition. Tamil text is held back until a Tamil teacher has checked it; only the mantra and the board on the gopuram remain in Tamil. Pooja: the sixteen offerings of the abhishekam, poured one at a time in order and ending with the holy water of the full pot, and the lamp waved before the Lingam in a clockwise circle.</td></tr>
+    <tr><td>2026-12-07</td><td>v0.13</td><td>Visits counted apart for people and machines (method v2), with the counts shown in Kalvettu. Share options for the temple and the Darshan card. The entrance in four parts, with the name and why a hash.</td></tr>
     <tr><td>2026-12-05</td><td>v0.12</td><td>The site went live at analyticeeswarar.org. A daily machine pooja, labelled apart from the founder's own. The pooja ends by offering your hash, returned as a blessing on the Darshan card. A Feedback page. Menu words in plain English with the Tamil names in brackets. Visitor counting began, with a cookie-free counter.</td></tr>
     <tr><td>2026-11-10</td><td>v0.9 preview</td><td>The temple walls rebuilt: coursed granite on a moulded base, pilasters, a cornice with kudu arches, a rounded coping, red and white stripes, and a Nandi on each corner of the outer wall. The gopuram bases match the walls, and the courtyards are paved. The sanctum has the same two standing vilakku as the Lingam's picture; every other shrine holds a jothi alone.</td></tr>
     <tr><td>2026-11-10</td><td>v0.9 preview</td><td>The Lingam remade in black granite, with a moulded peetam and water in the basin. It is shown in two forms: without alankaram (the bare stone) and with alankaram (vibhuti, sandal and kumkum). The 112 marks are removed from the stone; the 112 meditations are honoured by the 112 lamps around the sanctum. Nandi remade as a carved statue.</td></tr>
@@ -92,7 +105,7 @@
 </main>
 
 <footer class="site">
-  A temple in the founder's mind, in digital form. It stands beside the stone temples, never in place of them. · v0.12
+  A temple in the founder's mind, in digital form. It stands beside the stone temples, never in place of them. · v0.13
 </footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d0e6565f0707406e8e0452fdd5b60b37"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
