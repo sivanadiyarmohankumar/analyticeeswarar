@@ -283,7 +283,29 @@
     img.src = "assets/lingam-800.jpg";
   }
 
+
+  function wireTempleShare() {
+    var go = $("share-temple-go"), cp = $("share-temple-copy"), note = $("share-temple-note");
+    if (!cp) return;
+    var url = "https://analyticeeswarar.org";
+    var text = "Visit the Analyticeeswarar temple, a sixteen-faced Shiva Lingam that lives as a hash value:";
+    if (go && navigator.share) {
+      go.hidden = false;
+      go.addEventListener("click", function () {
+        navigator.share({ title: "Analyticeeswarar", text: text, url: url }).catch(function () {});
+      });
+    }
+    cp.addEventListener("click", function () {
+      var msg = text + " " + url;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).then(function () { note.textContent = "Link copied."; },
+          function () { note.textContent = msg; });
+      } else { note.textContent = msg; }
+    });
+  }
+
   function wire() {
+    wireTempleShare();
     var t = $("gen-txt"), j = $("gen-json"), d = $("gen-card");
     if (d) d.addEventListener("click", makeCard);
     if (t) t.addEventListener("click", function () {
