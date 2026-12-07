@@ -48,9 +48,8 @@
     <li>Counter: Cloudflare Web Analytics, a small script on each page that uses no cookies and stores no personal identifiers.</li>
     <li>Counted each month: total visits, and total page views, as the counter reports them. The counter leaves out most automated traffic.</li>
     <li>Each month's numbers are added as one line to <code>ledger/visitors.csv</code>.</li>
-    <li>The ledger is then timestamped with OpenTimestamps (Bitcoin).</li>
   </ul>
-  <p>A timestamp proves when the ledger existed and that earlier lines were not edited afterwards. It does not prove the numbers are true; that rests on the method above.</p>
+  <p>The ledger is kept in the public repository, so every change to it can be seen in its history. That does not prove the numbers are true; that rests on the method above.</p>
 
   <h2>The daily poojas</h2>
   <p>Two poojas are recorded each day, and each is labelled by who performed it.</p>
@@ -64,7 +63,7 @@
   <p>Each pooja is recorded in <a href="pooja/pooja_log.csv">pooja/pooja_log.csv</a>, every entry chained to the one before it and naming who performed it, so no past day can be changed unnoticed.</p>
 
   <h2>Moment identity</h2>
-  <p>Darshan cards carry a moment identity. They are not uploaded one by one: each card is provable because the daily chain it comes from is timestamped on Bitcoin and preserved in the Internet Archive. </p>
+  <p>Darshan cards carry a moment identity. They are not uploaded one by one: each card can be checked because the daily chain it comes from is public, and anyone can recompute it.</p>
   <p>The Lingam carries an identity that changes every second and never repeats, built on a daily chain of hashes. See <a href="identity.html">how it is made</a> and the <a href="identity/identities.csv">record of days</a>.</p>
 
   <h2>Ledger</h2>

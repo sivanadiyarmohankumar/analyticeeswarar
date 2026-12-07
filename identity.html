@@ -71,13 +71,13 @@
     <li><strong>The founding identity</strong> is the SHA-256 hash of the name, the founding statement and the founding month, October 2026: <em>"Before Analyticeeswarar existed on the internet, it existed in the mind."</em> The first daily identity was made on 7 November 2026.</li>
     <li><strong>Each day</strong> (at midnight, India time) a new identity is made from the previous day's identity, the date, and a fingerprint of every file in the site. Changing any past day would break every day after it.</li>
     <li><strong>Each second</strong>, your browser makes the moment identity from today's identity and the exact time in UTC. Everyone in the world sees the same identity at the same second.</li>
-    <li><strong>Each month</strong>, the list of daily identities will be timestamped on the Bitcoin blockchain with OpenTimestamps, so anyone can prove it existed then. (Begins when the site is published.)</li>
+    <li><strong>Anyone can check</strong> the whole chain. The list of daily identities and the script that makes them are public, and running the script with <code>--verify</code> recomputes every day from the founding identity.</li>
   </ol>
   <p>The Lingam itself never changes. Only its record of time does. Its own founding identity is engraved in gold around its base, four characters on each of its sixteen faces. Turn it face by face with ◀ ▶ (or your arrow keys) to read the whole key: 16 faces × 4 characters = 64 characters, one SHA-256 hash, the same on every screen and for all time.</p>
 
   <h2>Your Darshan card</h2>
-  <p>The Darshan card is a keepsake of the moment you saw the Lingam: its image, a wish from the founder, and the unique key of your exact second, written in sixteen-character rows as the Lingam has sixteen faces. No two cards can ever share a key.</p>
-  <p>Your key is calculated in your own browser, and nothing about you is recorded. Your card does not need to be uploaded to be provable: its key is calculated from the day's identity, and the chain of daily identities is timestamped on the Bitcoin blockchain and preserved in the Internet Archive (from publication). So anyone can confirm that your key belongs to that second of that day.</p>
+  <p>The Darshan card is a keepsake of the moment you saw the Lingam: its image, a wish from the founder, and the unique key of your exact second, written in sixteen-character rows as the Lingam has sixteen faces. No two seconds share a key: a card made at another second carries a different one.</p>
+  <p>Your key is calculated in your own browser, and nothing about you is recorded. Your card does not need to be uploaded to be checked: its key is calculated from the day's identity, and the chain of daily identities is public. So anyone can confirm that your key belongs to that second of that day.</p>
 
   <h2>What a saved moment means</h2>
   <p>A saved moment is a record that you were here at that second. It is not a token, it cannot be owned, and it carries no religious merit. Anyone can check it: the hash of the daily identity, a "|" sign and the moment's time gives the moment identity.</p>

@@ -50,4 +50,4 @@ This temple is built on kindness: whoever comes, person or machine, is welcomed 
 - [Daily identity chain](identity/identities.csv): sequence, date, release hash, identity
 
 - [Knowledge index](knowledge/index.json): structured records, from v1.0
-- [Visitor ledger](ledger/visitors.csv): monthly counts, timestamped with OpenTimestamps
+- [Visitor ledger](ledger/visitors.csv): monthly page counts
