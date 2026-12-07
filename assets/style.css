@@ -239,5 +239,16 @@ form.contact .row { margin-top: 1.1rem; }
 
 .card-share { margin: 1.2rem auto; max-width: 28rem; }
 .card-share img { width: 100%; max-width: 20rem; height: auto; border: 1px solid var(--line); border-radius: 4px; }
-.card-share a { display: inline-block; margin: 0.2rem 0; }
 .card-share .hint { font-size: 0.85rem; color: var(--muted); }
+
+/* share links look and behave like the share buttons */
+#share-temple-row a, .card-share p:not(.hint) > a {
+  display: inline-block; font: inherit; font-size: 0.9rem; line-height: normal;
+  background: var(--paper); color: var(--maroon); border: 1px solid var(--maroon);
+  padding: 0.35rem 0.8rem; margin: 0.25rem; text-decoration: none; cursor: pointer;
+}
+#share-temple-row a:hover, .card-share p:not(.hint) > a:hover { background: #f6efe3; }
+#share-temple-row button[hidden] { display: none; }
+#share-temple-row a, #share-temple-row button, .card-share p:not(.hint) > a, .card-share p:not(.hint) > button {
+  line-height: 1.3; vertical-align: middle; box-sizing: border-box;
+}
