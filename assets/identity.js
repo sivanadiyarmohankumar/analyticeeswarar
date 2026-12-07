@@ -199,6 +199,19 @@
     wa.href = "https://wa.me/?text=" + encodeURIComponent(text);
     wa.target = "_blank"; wa.rel = "noopener"; wa.textContent = "Share on WhatsApp";
     row.appendChild(wa); row.appendChild(document.createTextNode(" "));
+    var fb = document.createElement("a");
+    fb.href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(ADDRESS);
+    fb.target = "_blank"; fb.rel = "noopener"; fb.textContent = "Share on Facebook";
+    row.appendChild(fb); row.appendChild(document.createTextNode(" "));
+    btn("Share on Instagram", function () {
+      if (canFile) {
+        navigator.share({ files: [file] }).catch(function () {});
+        note.textContent = "Choose Instagram in the list, then add the card to your Story or a post.";
+      } else {
+        saveBlob(blob, name);
+        note.textContent = "The card is saved. Open Instagram on your phone and add it to your Story or a post. Instagram does not take pictures from websites directly.";
+      }
+    });
     btn("Copy a short message", function () {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function () { note.textContent = "Message copied."; },
@@ -207,7 +220,7 @@
     });
     box.appendChild(note);
     var p2 = document.createElement("p"); p2.className = "hint";
-    p2.textContent = "Sharing opens your own apps. The temple sends nothing and keeps nothing. To share the picture on WhatsApp from a computer, download it and attach it.";
+    p2.textContent = "Sharing opens your own apps. The temple sends nothing and keeps nothing. From a computer, download the card and attach it in WhatsApp, Facebook or Instagram. Facebook shares the temple link; the picture travels best by Share or download.";
     box.appendChild(p2);
     box.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
@@ -295,6 +308,12 @@
         navigator.share({ title: "Analyticeeswarar", text: text, url: url }).catch(function () {});
       });
     }
+    var ig = $("share-temple-ig");
+    if (ig) ig.addEventListener("click", function () {
+      var msg = text + " " + url;
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).catch(function () {});
+      note.textContent = "Link copied. Paste it in your Instagram Story (link sticker), post caption or bio.";
+    });
     cp.addEventListener("click", function () {
       var msg = text + " " + url;
       if (navigator.clipboard && navigator.clipboard.writeText) {
