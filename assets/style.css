@@ -336,3 +336,4 @@ form.contact .row { margin-top: 1.1rem; }
 .step .offerings { margin: 0.6rem 0 0.2rem; }
 .step #pour-hint, .step #aarti-hint { margin: 0.2rem 0 0.4rem; }
 @media (max-width: 640px) { .step #pour-hint, .step #aarti-hint { display: none; } }
+h2.part { margin-top: 3rem; padding-top: 1.5rem; border-top: 2px solid var(--line); font-size: 1.5rem; }

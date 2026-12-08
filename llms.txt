@@ -33,7 +33,7 @@ This temple is built on kindness: whoever comes, person or machine, is welcomed 
 
 - [Vasal (entrance)](index.html): what this place is, and who it is for
 - [Sannidhi](sannidhi.html): one verified verse, and stillness
-- [Mandapam](mandapam.html): essays on Siddhantam, with labels and limits
+- [Mandapam](mandapam.html): essays on Siddhantam and depth psychology, with labels and limits
 - [Pooja](pooja.html): sixteen offerings in the mind, one per face of the Lingam
 - [The full temple](temple.html): a guided walk from the east gopuram to the darshan, then pradakshinam (going around the temple, keeping the sanctum on the right). The four gopurams stand for the four paths: Gnanam (east, the entrance), Sariyai (south), Kiriyai (west), Yogam (north). Only the Lingam and Nandi are shown as images; the shrines of Analyticeeswari (the name of Ambal here), Vinayagar and Murugan, and the sixty-three niches for the Nayanmars keep their places with a jothi (a single flame) and a name board. The architecture is Dravidian
 - [Moment identity](identity.html): the per-second identity and the daily chain
