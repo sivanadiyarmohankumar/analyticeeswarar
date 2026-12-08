@@ -333,3 +333,6 @@ form.contact .row { margin-top: 1.1rem; }
   .pooja-right .faces { width: 11rem; margin: 0 auto 0.6rem; }
   .pooja-right .step { margin-top: 0.4rem; }
 }
+.step .offerings { margin: 0.6rem 0 0.2rem; }
+.step #pour-hint, .step #aarti-hint { margin: 0.2rem 0 0.4rem; }
+@media (max-width: 640px) { .step #pour-hint, .step #aarti-hint { display: none; } }

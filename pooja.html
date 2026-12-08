@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analyticeeswarar — Pooja</title>
 <meta name="description" content="The pooja of Analyticeeswarar: sixteen steps, one for each face of the Lingam, offered in the mind. The founder's research practice, open to everyone.">
-<link rel="stylesheet" href="assets/style.css?v=0.23">
+<link rel="stylesheet" href="assets/style.css?v=0.24">
 <link rel="icon" type="image/svg+xml" href="assets/lingam.svg">
 <script src="assets/identity.js?v=0.22" defer></script>
 <script src="assets/abhishekam.js?v=0.22" defer></script>
-<script src="assets/pooja.js?v=0.23" defer></script>
+<script src="assets/pooja.js?v=0.24" defer></script>
 </head>
 <body>
 <header class="site">
@@ -46,21 +46,19 @@
 </div>
 <div class="pooja-right">
 
-  <div id="tray" class="offerings" role="group" aria-label="Offerings to pour" hidden></div>
-  <p id="pour-hint" class="caption" hidden>Press and hold on the Lingam to pour, then go to the next offering. The holy water comes last. Pouring is optional: the offering is made in the mind.</p>
-
-  <div id="aarti" class="offerings" role="group" aria-label="The lamp" hidden>
-    <p class="pour-name">Rounds: <span id="aarti-n">0</span></p>
-    <div class="pour-row"><button id="aarti-go" type="button" aria-pressed="true">Rest the lamp</button></div>
-  </div>
-  <p id="aarti-hint" class="caption" hidden>The lamp is waved before the Lingam in a clockwise circle, as you face it. Let it go round as many times as you wish, and rest it when you are ready.</p>
-
-  <svg id="faces" class="faces" viewBox="-110 -110 220 220" role="img" aria-label="The sixteen faces of the Lingam, seen from above"></svg>
-
   <div class="step">
     <p id="step-count" class="tag">Begin when you are ready</p>
     <p id="step-trad" class="step-trad" hidden></p>
     <p id="step-en" class="step-en">Sixteen steps. At each one, close your eyes and offer it in your mind. Then press <em>Offered</em>.</p>
+    <div id="tray" class="offerings" role="group" aria-label="Offerings to pour" hidden></div>
+    <p id="pour-hint" class="caption" hidden>Press and hold on the Lingam to pour, then go to the next offering. The holy water comes last. Pouring is optional: the offering is made in the mind.</p>
+
+    <div id="aarti" class="offerings" role="group" aria-label="The lamp" hidden>
+      <p class="pour-name">Rounds: <span id="aarti-n">0</span></p>
+      <div class="pour-row"><button id="aarti-go" type="button" aria-pressed="true">Rest the lamp</button></div>
+    </div>
+    <p id="aarti-hint" class="caption" hidden>The lamp is waved before the Lingam in a clockwise circle, as you face it. Let it go round as many times as you wish, and rest it when you are ready.</p>
+
     <div id="chant" class="chant" hidden>
       <button id="chant-add" type="button">நமசிவாய · Namasivaya +1</button>
       <span id="chant-n">0</span> <span class="tag">of 108 (or as many as you wish)</span>
@@ -71,6 +69,8 @@
       <button id="bell" class="bell" type="button" aria-pressed="false" title="A soft temple bell at the start, at the lamp and at the end">Bell: off</button>
     </p>
   </div>
+
+  <svg id="faces" class="faces" viewBox="-110 -110 220 220" role="img" aria-label="The sixteen faces of the Lingam, seen from above"></svg>
 
   <div id="done" class="moment" hidden>
     <p class="step-en">The sixteen faces are lit. The pooja is complete.</p>
