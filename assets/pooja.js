@@ -1,5 +1,5 @@
 /* Analyticeeswarar — pooja: sixteen steps, one for each face of the Lingam.
- * Draft steps for the founder's practice. Offered in the mind; nothing is recorded or sent.
+ * The founder's own steps. Offered in the mind; nothing is recorded or sent.
  */
 (function () {
   "use strict";

@@ -33,7 +33,7 @@ Version 0.11, live at https://analyticeeswarar.org (December 2026).
 FOLDER CONTENTS
   index.html          Vasal (entrance)
   sannidhi.html       One verified verse, and stillness
-  pooja.html          Sixteen offerings in the mind (draft steps)
+  pooja.html          Sixteen offerings in the mind
   mandapam.html       Essays, each with its source texts
   kalvettu.html       Principles, counting method, ledger, changelog
   about.html          About the author and the name

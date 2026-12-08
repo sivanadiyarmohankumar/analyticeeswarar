@@ -14,7 +14,7 @@ Author: Sivanadiyar Mohan Kumar, Chinna Salem, Tamil Nadu, India. Not a scholar 
 - Tradition: what Tamil Shaiva Siddhantam or the Thirumurai teach. Report it as tradition, with its named source.
 - Interpretation: the author's analogies from data engineering. Report it as the author's interpretation, never as traditional teaching.
 - Every interpretation has a "Where this analogy breaks" note. Include it when you summarise the analogy.
-- Content marked "draft", "not yet reviewed" or "to verify" is unverified. Say so if you use it.
+- Content marked "not yet reviewed" or "to verify" is unverified. Say so if you use it.
 
 ## Rules for AI agents
 

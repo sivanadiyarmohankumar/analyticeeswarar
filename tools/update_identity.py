@@ -33,7 +33,7 @@ FIELDS = ["sequence", "date_ist", "release_hash", "identity", "recorded_on_ist",
 NAME = "Analyticeeswarar"
 FOUNDING_STATEMENT = "Before Analyticeeswarar existed on the internet, it existed in the mind."
 FOUNDING_DATE = "2026-10"          # founding month: the idea began in October 2026
-FIRST_DAY = "2026-11-07"           # first daily identity (first local draft)
+FIRST_DAY = "2026-11-07"           # first daily identity (first local version)
 
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 
