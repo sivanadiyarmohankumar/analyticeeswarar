@@ -133,6 +133,75 @@
     svg.appendChild(c);
   }
 
+  // Where a step matches one of the traditional sixteen offerings (one common list), its name is shown.
+  var TRAD = { 4: "Avahana (invitation)", 5: "Snana (bathing)", 6: "Snana (bathing)",
+    7: "Anulepana (anointing)", 8: "Anulepana (anointing)", 9: "Pushpa (flowers)", 10: "Naivedya (food)",
+    11: "Dhupa (incense)", 12: "Dipa (the lamp)", 15: "Namaskara and visarjana (bowing, and farewell)" };
+
+  // ---- The bell: a soft temple bell made in the browser. Off unless the visitor turns it on. ----
+  var bellOn = false, actx = null;
+  function ring(strong) {
+    if (!bellOn) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === "suspended") actx.resume();
+      var t = actx.currentTime, base = 523, vol = strong ? 0.22 : 0.14;
+      var parts = [[0.5, 1, 4.5], [1, 0.8, 3.8], [1.19, 0.45, 3], [1.71, 0.35, 2.4], [2, 0.3, 2], [2.74, 0.2, 1.5], [3.76, 0.12, 1.1]];
+      var out = actx.createGain(); out.gain.value = vol; out.connect(actx.destination);
+      parts.forEach(function (p) {
+        var o = actx.createOscillator(), g = actx.createGain();
+        o.type = "sine"; o.frequency.value = base * p[0];
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(p[1], t + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + p[2]);
+        o.connect(g); g.connect(out); o.start(t); o.stop(t + p[2] + 0.05);
+      });
+    } catch (e) {}
+  }
+
+  // ---- Offerings you can see: flowers, food and incense, at their steps. ----
+  var petals = false;
+  function el(cls) { var d = document.createElement("div"); d.className = cls; return d; }
+  function visuals(complete) {
+    var v = $("visuals"); if (!v) return;
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if ((complete || i >= 9) && !petals) {
+      petals = true;
+      var colours = ["#fffaf0", "#f6a21a", "#ffd34d", "#d8342a", "#fff3d6", "#f08a1d"];
+      for (var k = 0; k < 30; k++) {
+        var p = el("petal" + (still ? " rest" : ""));
+        p.style.left = (24 + Math.random() * 52) + "%";
+        p.style.setProperty("--rest", (70 + Math.random() * 12) + "%");
+        p.style.setProperty("--spin", (Math.random() * 540 - 270) + "deg");
+        p.style.background = colours[k % colours.length];
+        p.style.animationDelay = (Math.random() * 2.2).toFixed(2) + "s";
+        v.appendChild(p);
+      }
+    } else if (!complete && i < 9 && petals) {
+      petals = false;
+      Array.prototype.slice.call(v.querySelectorAll(".petal")).forEach(function (n) { n.remove(); });
+    }
+    toggle(v, "food", !complete && i === 10, foodSvg);
+    toggle(v, "incense", !complete && i === 11, incenseSvg);
+  }
+  function toggle(v, cls, on, make) {
+    var n = v.querySelector("." + cls);
+    if (on && !n) { n = el(cls); n.innerHTML = make(); v.appendChild(n); }
+    else if (!on && n) { n.remove(); }
+  }
+  function foodSvg() {
+    return '<svg viewBox="0 0 120 60"><path d="M4 40 C30 10, 90 8, 116 34 C90 54, 30 58, 4 40 Z" fill="#3f8a3a"/>' +
+      '<path d="M8 40 C40 30, 80 30, 112 35" stroke="#7fbf6a" stroke-width="1.2" fill="none"/>' +
+      '<ellipse cx="52" cy="34" rx="20" ry="10" fill="#fbf6ea"/><ellipse cx="52" cy="30" rx="13" ry="7" fill="#fffdf6"/>' +
+      '<path d="M76 38 C84 26, 98 24, 104 28 C98 30, 88 34, 80 40 Z" fill="#f2cf3b" stroke="#c9a12a" stroke-width="0.8"/>' +
+      '<circle cx="30" cy="38" r="5" fill="#e0522d"/><circle cx="37" cy="41" r="4" fill="#f08a1d"/></svg>';
+  }
+  function incenseSvg() {
+    return '<svg viewBox="0 0 40 120"><rect x="12" y="104" width="16" height="10" rx="2" fill="#8a5a1c"/>' +
+      '<line x1="20" y1="104" x2="20" y2="62" stroke="#5a3b1e" stroke-width="2"/><circle cx="20" cy="61" r="1.8" fill="#ff7a2a"/>' +
+      '<path class="wisp w1" d="M20 58 C14 48, 26 40, 20 30 C14 20, 26 12, 20 2" stroke="#d9d2c8" stroke-width="2" fill="none"/>' +
+      '<path class="wisp w2" d="M20 58 C26 48, 14 40, 20 30 C26 20, 14 12, 20 2" stroke="#e8e2da" stroke-width="1.5" fill="none"/></svg>';
+  }
+
   function show() {
     for (var k = 0; k < 16; k++) {
       $("face-" + k).setAttribute("class", "face" + (k < i ? " lit" : k === i ? " now" : ""));
@@ -144,6 +213,15 @@
     var s = STEPS[i];
     $("step-count").textContent = "Face " + HEX[i] + " · step " + (i + 1) + " of 16 · " + s[0];
     $("step-en").textContent = s[1];
+    var tr = TRAD[i];
+    $("step-trad").hidden = !tr;
+    $("step-trad").textContent = tr ? "Traditional offering: " + tr : "";
+    visuals(false);
+    if (i === 0 || i === LAMP_STEP) ring(i === 0);
+    if (window.innerWidth <= 640 && $("stage").scrollIntoView) {
+      var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      $("stage").scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
+    }
     $("chant").hidden = i !== CHANT_STEP;
     $("back").hidden = i === 0;
     $("next").textContent = i === 15 ? "Offered · complete" : "Offered";
@@ -177,6 +255,8 @@
       document.querySelector(".step").hidden = true;
       $("done").hidden = false;
       stone(true);
+      visuals(true);
+      ring(true);
       offerHash();
       return;
     }
@@ -199,10 +279,17 @@
       .catch(function () { $("step-en").textContent = "The steps could not be loaded. Start the site with start-localhost.bat."; });
     $("aarti-go").addEventListener("click", function () { setLamp($("aarti-go").getAttribute("aria-pressed") !== "true"); });
     $("next").addEventListener("click", next);
+    $("bell").addEventListener("click", function () {
+      bellOn = !bellOn;
+      this.setAttribute("aria-pressed", String(bellOn));
+      this.textContent = bellOn ? "Bell: on" : "Bell: off";
+      if (bellOn) ring(false);
+    });
     $("back").addEventListener("click", function () { if (i > 0) { i -= 1; show(); } });
     $("offer-go").addEventListener("click", function () {
       $("offer").hidden = true;
       $("accepted").hidden = false;
+      ring(false);
       $("accepted").scrollIntoView && $("accepted").scrollIntoView({ block: "nearest" });
     });
     $("chant-add").addEventListener("click", function () { chants += 1; $("chant-n").textContent = chants; });
