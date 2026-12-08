@@ -92,7 +92,7 @@
     if (show && !lampOn) {
       lampOn = true;
       window.Abhishekam.aartiReset();
-      $("aarti-n").textContent = "0";
+      lampDone = false; roundText(0, false);
       var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       setLamp(!still);
     } else if (!show && lampOn) {
@@ -100,7 +100,15 @@
       setLamp(false);
     }
   }
+  var lampDone = false;
+  function roundText(n, done) {
+    var cw = Math.min(n, 3), acw = Math.max(0, n - 3);
+    $("aarti-n").textContent = done ? "three times each way, complete"
+      : n <= 3 ? "clockwise " + cw + " of 3" : "anticlockwise " + acw + " of 3";
+    if (done) { lampDone = true; $("aarti-go").setAttribute("aria-pressed", "false"); $("aarti-go").textContent = "Wave the lamp again"; ring(false); }
+  }
   function setLamp(on) {
+    if (on && lampDone) { window.Abhishekam.aartiReset(); lampDone = false; roundText(0, false); }
     window.Abhishekam.aarti(on);
     $("aarti-go").setAttribute("aria-pressed", String(on));
     $("aarti-go").textContent = on ? "Rest the lamp" : "Wave the lamp";
@@ -273,7 +281,7 @@
         OFFERINGS = d.offerings || [];
         if (window.Abhishekam) {
           window.Abhishekam.init($("stone"), OFFERINGS); buildTray();
-          window.Abhishekam.onRound(function (n) { $("aarti-n").textContent = n; });
+          window.Abhishekam.onRound(function (n, done) { roundText(n, done); });
         }
       })
       .catch(function () { $("step-en").textContent = "The steps could not be loaded. Start the site with start-localhost.bat."; });

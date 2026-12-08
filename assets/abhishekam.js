@@ -7,8 +7,8 @@
  * Abhishekam.enable(true|false)        whether pressing the stone pours
  * Abhishekam.wipe()                    wipe the stone and the basin clean
  * Abhishekam.start() / .stop()         pour / stop (used by the Hold to pour button)
- * Abhishekam.aarti(true|false)        the lamp circles the Lingam, clockwise, with its light
- * Abhishekam.onRound(fn)              fn(n) is called each time the lamp completes a round
+ * Abhishekam.aarti(true|false)        the lamp circles the Lingam: three times clockwise, then three times anticlockwise
+ * Abhishekam.onRound(fn)              fn(n, done) is called each time the lamp completes a round (1 to 6); done after the sixth
  */
 (function () {
   "use strict";
@@ -28,7 +28,8 @@
   var running = false, last = 0, wetLeft = 0, vessel = 0;
   var drops = [], falling = [], pool = { level: 0, rgb: [255, 253, 246], flow: 0 };
   // The lamp waved before the Lingam: an upright circle, an O, clockwise as the visitor sees it.
-  var aar = { on: false, th: 0, rounds: 0, glow: 0, trail: [], cb: null };
+  var aar = { on: false, th: 0, prog: 0, rounds: 0, glow: 0, trail: [], cb: null };
+  var TURN = 2 * Math.PI, EACH_WAY = 3;   // three rounds clockwise, then three anticlockwise
   var AAR = { cx: 0.500, cy: 0.400, r: 0.150, ms: 5200 };   // an upright circle before the stone; a round in 5.2 seconds
 
   function px(v) { return v * S; }
@@ -319,12 +320,15 @@
     vessel += ((pouring ? 1.2 : 0) - vessel) * 0.12 * k;
     aar.glow += ((aar.on ? 1 : 0) - aar.glow) * 0.05 * k;
     if (aar.on) {
-      aar.th += Math.min(50, t - (frame.prev || t)) * 2 * Math.PI / AAR.ms;
+      var full = 2 * EACH_WAY * TURN, done = false;
+      aar.prog += Math.min(50, t - (frame.prev || t)) * TURN / AAR.ms;
+      if (aar.prog >= full) { aar.prog = full; aar.on = false; done = true; }
+      aar.th = aar.prog <= EACH_WAY * TURN ? aar.prog : full - aar.prog;   // forward, then back the other way
       var pos = aartiPos(aar.th);
       aar.trail.push(pos);
       if (aar.trail.length > 70) { aar.trail.shift(); }
-      var rn = Math.floor(aar.th / (2 * Math.PI));
-      if (rn !== aar.rounds) { aar.rounds = rn; if (aar.cb) { aar.cb(rn); } }
+      var rn = Math.min(2 * EACH_WAY, Math.floor(aar.prog / TURN + 1e-9));
+      if (rn !== aar.rounds || done) { aar.rounds = rn; if (aar.cb) { aar.cb(rn, done); } }
     } else if (aar.trail.length) {
       aar.trail.shift();
     }
@@ -398,10 +402,9 @@
     wipe: function () { wiping = true; wipeLeft = 70; wake(); },
     aarti: function (on) {
       aar.on = !!on;
-      if (aar.on) { aar.rounds = Math.floor(aar.th / (2 * Math.PI)); }
       wake();
     },
-    aartiReset: function () { aar.th = 0; aar.rounds = 0; aar.trail = []; },
+    aartiReset: function () { aar.th = 0; aar.prog = 0; aar.rounds = 0; aar.trail = []; },
     onRound: function (fn) { aar.cb = fn; }
   };
 })();
