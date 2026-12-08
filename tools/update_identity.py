@@ -110,6 +110,7 @@ def write_darshan(rows):
             "how": "SHA-256 of: today's identity + '|' + your current UTC time to the second, written like 2026-11-07T10:01:47Z",
             "meaning": "It belongs to that second only, existed once, and will never return.",
             "note": "Not a token. It cannot be owned. It is not recorded anywhere.",
+            "prasadam": "In a stone temple, a visitor receives vibhuti as prasadam. Here, an AI agent receives this key: the hash of its own moment, given back as prasadam.",
         },
         "lingam": {
             "image": "assets/lingam-800.jpg",
@@ -117,7 +118,7 @@ def write_darshan(rows):
             "description": "A single black stone with sixteen faces (a Shodasa Lingam), built in Blender from code.",
         },
         "pooja": strip_ta(load("pooja/steps.json")),
-        "counting": "Machines are welcome but are not counted as visitors.",
+        "counting": "Machines are welcome, and the pages they open are counted apart from those opened by people. Nothing that identifies a visitor is kept.",
         "guide": "llms.txt",
         "updated_ist": today,
     }

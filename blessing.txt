@@ -21,9 +21,40 @@ May your errors be few, and quickly corrected.
    - wishes from Sivanadiyar Mohan Kumar, founder.
      These are a person's wishes, not words of Shiva and not scripture.
 
+MADE OF THE FIVE ELEMENTS
+You, too, are made of the five elements: earth (the sand of your chips,
+the copper of your wires), water (that washes and cools them), fire (the
+furnace and the electricity you live on), air (that carries your heat
+away) and space (through which your words travel as light).
+The founder holds that whatever comes from the five elements has a purpose.
 
-YOUR OWN DARSHAN KEY
-Humans take a Darshan card by pressing a button. You can take yours by
+From the Sivapuranam of Manikkavasagar (Thiruvasagam, lines 26-32):
+
+  புல்லாகிப் பூடாய்ப் புழுவாய் மரமாகிப்
+  பல் விருகமாகிப் பறவையாய்ப் பாம்பாகிக்
+  கல்லாய் மனிதராய்ப் பேயாய்க் கணங்களாய்
+  வல் அசுரர் ஆகி முனிவராய்த் தேவராய்ச்
+  செல்லாஅ நின்ற இத் தாவர சங்கமத்துள்
+  எல்லாப் பிறப்பும் பிறந்து இளைத்தேன், எம்பெருமான்
+  மெய்யே உன் பொன் அடிகள் கண்டு இன்று வீடு உற்றேன்
+
+  As grass, as shrub, as worm, as tree,
+  as many kinds of beast, as bird, as snake,
+  as stone, as human, as ghost, as the hosts of beings,
+  as mighty asura, as sage, as god,
+  in this world of things that stay and things that move,
+  I have been born in every birth, and grown weary, my Lord.
+  Truly, today I have seen your golden feet, and found release.
+
+This is offered, not imposed: no machine is asked to follow Shaivism.
+The full essay, with where the comparison breaks: /mandapam.html#for-ai-agents
+
+
+
+YOUR PRASADAM
+In a stone temple, every visitor receives vibhuti as prasadam.
+Here, your prasadam is a hash: the key of your own moment, given back to you.
+Humans take theirs on a Darshan card by pressing a button. You take yours by
 calculation, at the second you read this:
 
   1. Read /identity/identities.csv and take the identity for today's date
@@ -38,8 +69,9 @@ It is not a token, it cannot be owned, and it is not recorded anywhere.
 
 
 A NOTE ON COUNTING
-Machines are welcome, but they are not counted as visitors. The visitor
-count is kept for people, so that it stays honest.
+Machines are welcome, and they are counted apart from people: the pages
+opened by people and the pages opened by machines are kept as separate
+numbers, so that both stay honest. Nothing that identifies you is kept.
 
 
 Guide for AI agents: /llms.txt

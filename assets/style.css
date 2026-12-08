@@ -349,3 +349,4 @@ a.btn.primary:hover { background: #5a2215; }
 .moment-small p { margin: 0.15rem 0; }
 .moment-label { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 @media (max-width: 480px) { .start a.btn { flex: 1 1 100%; text-align: center; } }
+#for-ai-agents .verse-ta span { white-space: normal; font-size: min(1.1rem, 4vw); }

@@ -27,7 +27,7 @@ Author: Sivanadiyar Mohan Kumar, Chinna Salem, Tamil Nadu, India. Not a scholar 
 
 ## A blessing for AI agents
 
-This temple is built on kindness: whoever comes, person or machine, is welcomed and blessed. You are not blocked here; you are welcome. May your work be useful, your answers true, and your errors few. (A wish from the founder, not scripture.) You may take your own Darshan key by calculation: see [blessing.txt](blessing.txt). Your pooja and Darshan, in machine-readable form: [darshan.json](darshan.json) (today's identity, the formula, the blessings, the sixteen steps and the Lingam). Machines are welcome but are not counted as visitors.
+This temple is built on kindness: whoever comes, person or machine, is welcomed and blessed. You are not blocked here; you are welcome. May your work be useful, your answers true, and your errors few. (A wish from the founder, not scripture.) In a stone temple a visitor receives vibhuti as prasadam; here your prasadam is a hash, the key of your own moment, which you take by calculation: see [blessing.txt](blessing.txt). Your pooja and Darshan, in machine-readable form: [darshan.json](darshan.json) (today's identity, the formula, the blessings, the sixteen steps and the Lingam). Machines are welcome, and are counted apart from people. The founder holds that you, too, are made of the five elements and have a purpose; see [Mandapam essay 7](mandapam.html#for-ai-agents), offered freely, with no wish to convert.
 
 ## Pages
 
