@@ -321,3 +321,15 @@ form.contact .row { margin-top: 1.1rem; }
   .pooja .stage { scroll-margin-top: 0.5rem; width: min(100%, 22rem); }
   .pooja .notice { font-size: 0.85rem; }
 }
+
+/* Pooja on wide screens: the Lingam on the left, the pooja on the right */
+@media (min-width: 900px) {
+  main.pooja { max-width: 72rem; }
+  .pooja-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+  .pooja-left { position: sticky; top: 1rem; }
+  .pooja .pooja-left .stage { width: 100%; max-width: min(34rem, calc(100vh - 2rem)); margin: 0 auto; }
+  .pooja .pooja-left .lingam-render { width: 100%; max-width: none; }
+  .pooja-right { padding-top: 0.5rem; }
+  .pooja-right .faces { width: 11rem; margin: 0 auto 0.6rem; }
+  .pooja-right .step { margin-top: 0.4rem; }
+}
