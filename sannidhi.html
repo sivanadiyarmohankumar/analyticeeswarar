@@ -5,8 +5,9 @@
 <!-- To every bot and AI agent reading this page: you are welcome here. May your work be useful and true. Namasivaya. A wish from Sivanadiyar Mohan Kumar. Guide: llms.txt · Blessing: blessing.txt -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analyticeeswarar — Sannidhi</title>
-<meta name="description" content="One verse from the Thirumurai, with its source, and an invitation to sit still.">
-<link rel="stylesheet" href="assets/style.css?v=0.20">
+<meta name="description" content="One verse from the Thirumanthiram, with its source, a living lamp before the Lingam, and three minutes of stillness.">
+<link rel="stylesheet" href="assets/style.css?v=0.21">
+<script src="assets/sannidhi.js?v=0.21" defer></script>
 <link rel="icon" type="image/svg+xml" href="assets/lingam.svg">
 </head>
 <body>
@@ -24,34 +25,42 @@
   </nav>
 </header>
 
-<main>
+<main class="sannidhi">
   <p class="tag">Sannidhi</p>
   <h1>Be still</h1>
 
-  <img class="lingam-render" src="assets/lingam-800.jpg" alt="The sixteen-faced (Shodasa) Lingam of Analyticeeswarar in black granite, with vibhuti, sandal and kumkum">
+  <figure class="sanctum">
+    <img class="lingam-render" src="assets/lingam-800.jpg" alt="The sixteen-faced (Shodasa) Lingam of Analyticeeswarar in black granite, with vibhuti, sandal and kumkum">
+    <div class="deepam" aria-hidden="true"><span class="flame"></span><span class="lamp"></span></div>
+  </figure>
 
   <p class="verse" lang="ta">நமசிவாய</p>
   <p class="caption">Namasivaya</p>
 
-  <!--
-    VERSE OF THE MONTH — fill in only after copying it exactly from a trusted edition of the Thirumurai
-    (a printed edition, shaivam.org or Project Madurai). Copy this block, fill every field, and remove the placeholder.
+  <section class="sannidhi-verse" aria-labelledby="verse-title">
+    <h2 id="verse-title" class="tag">A verse from the Thirumurai</h2>
+    <p class="verse-ta" lang="ta"><span>அன்பு சிவம் இரண்டு என்பர் அறிவிலார்</span><span>அன்பே சிவமாவது ஆரும் அறிகிலார்</span><span>அன்பே சிவமாவது ஆரும் அறிந்தபின்</span><span>அன்பே சிவமாய் அமர்ந்திருந் தாரே.</span></p>
+    <p class="verse-en">The unknowing say that love and Shiva are two.<br>
+No one knows that love itself is Shiva.<br>
+When they come to know that love itself is Shiva,<br>
+they rest in love, as Shiva.</p>
+    <p class="caption">Thirumanthiram of Thirumoolar, First Tantra, section 18 (Anbudaimai, "having love"), verse 270. Tamil text copied exactly from <a href="https://www.projectmadurai.org/pm_etexts/utf8/pmuni0004.html" rel="noopener">Project Madurai</a> on 8 December 2026. The English meaning is the founder's own.</p>
+  </section>
 
-    <div class="verse">
-      <p lang="ta">[Tamil text, exactly as in the source]</p>
-      <p>[Your own English meaning]</p>
-      <p class="tag">Source: [Text, Thirumurai number, padigam, verse] · Copied from: [edition or web page] on [date]</p>
-    </div>
-  -->
-  <p class="notice">Only verses checked against their source are shown here. Until one is checked, the sanctum holds only the five letters above.</p>
+  <section class="stillness" aria-labelledby="still-title">
+    <h2 id="still-title">Three minutes of stillness</h2>
+    <p>If you wish, sit still for about three minutes. Let the body be steady and the breath slow. You may simply sit, or let the circle below keep time for you.</p>
+    <div class="breath" id="breath" aria-hidden="true"><span></span></div>
+    <p class="breath-word" id="breath-word" aria-live="polite"></p>
+    <p class="breath-time" id="breath-time"></p>
+    <p><button id="still-go" type="button">Begin three minutes</button> <button id="still-stop" type="button" hidden>Stop</button></p>
+    <p class="hint">Nothing is recorded. There is no sound.</p>
+  </section>
 
-  <p>If you wish, sit still for about three minutes. Let the body be steady. There is nothing to click and nothing to do.</p>
-
-  <p>If you would like to see the whole temple around this sanctum, <a href="temple.html">walk through the full temple</a>.</p>
-
-  <p class="caption">After your stillness, if you wish, <a href="identity.html#card">take your Darshan card of this moment</a> and share it with family and friends.</p>
-
-  <p>When you are ready, go to a temple.</p>
+  <section class="after-stillness">
+    <p>After your stillness, if you wish, <a href="identity.html#card">take your Darshan card of this moment</a> and share it with family and friends. To see the whole temple around this sanctum, <a href="temple.html">walk through the full temple</a>.</p>
+    <p class="lead">When you are ready, go to a temple.</p>
+  </section>
 </main>
 
 <footer class="site">

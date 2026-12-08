@@ -252,3 +252,42 @@ form.contact .row { margin-top: 1.1rem; }
 #share-temple-row a, #share-temple-row button, .card-share p:not(.hint) > a, .card-share p:not(.hint) > button {
   line-height: 1.3; vertical-align: middle; box-sizing: border-box;
 }
+
+/* Sannidhi */
+.sannidhi .sanctum { position: relative; width: min(100%, 26rem); margin: 2rem auto 0.6rem; }
+.sannidhi .sanctum .lingam-render { margin: 0 auto; }
+.deepam { position: absolute; left: 50%; bottom: 0.4rem; transform: translateX(-50%); width: 3.2rem; height: 4.4rem; pointer-events: none; }
+.deepam .lamp { position: absolute; bottom: 0; left: 0; width: 3.2rem; height: 1.1rem; border-radius: 0 0 1.6rem 1.6rem / 0 0 1.1rem 1.1rem;
+  background: linear-gradient(#d9a441, #8a5a1c); box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
+.deepam .flame { position: absolute; bottom: 1rem; left: 50%; width: 0.9rem; height: 2.1rem; margin-left: -0.45rem;
+  border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+  background: radial-gradient(ellipse at 50% 80%, #fff7d6 0%, #ffd36b 35%, #f28c1c 70%, rgba(242,140,28,0) 100%);
+  box-shadow: 0 0 18px 8px rgba(255,190,80,0.45), 0 0 50px 20px rgba(255,170,60,0.18);
+  transform-origin: 50% 100%; animation: flicker 2.6s ease-in-out infinite; }
+@keyframes flicker {
+  0%, 100% { transform: scale(1, 1) rotate(0deg); opacity: 1; }
+  20% { transform: scale(0.96, 1.05) rotate(-2deg); }
+  40% { transform: scale(1.03, 0.95) rotate(1.5deg); opacity: 0.92; }
+  60% { transform: scale(0.98, 1.07) rotate(-1deg); }
+  80% { transform: scale(1.02, 0.97) rotate(2deg); opacity: 0.96; }
+}
+.sannidhi-verse { text-align: center; margin: 2.2rem auto; max-width: 30rem; padding: 1.4rem 1rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.sannidhi-verse h2 { margin: 0 0 0.8rem; }
+.verse-ta { font-size: 1.15rem; line-height: 1.9; color: var(--maroon); margin: 0 0 1rem; }
+.verse-en { font-style: italic; line-height: 1.8; margin: 0 0 1rem; }
+.stillness { text-align: center; margin: 2rem auto; max-width: 30rem; }
+.breath { width: 9rem; height: 9rem; margin: 1.2rem auto 0.6rem; display: flex; align-items: center; justify-content: center; }
+.breath span { display: block; width: 3.5rem; height: 3.5rem; border-radius: 50%;
+  background: radial-gradient(circle, rgba(242,170,70,0.55), rgba(194,106,27,0.15) 70%, rgba(194,106,27,0) 100%);
+  border: 1px solid rgba(194,106,27,0.35); transition: width 4s ease-in-out, height 4s ease-in-out; }
+.breath.in span { width: 8.5rem; height: 8.5rem; transition-duration: 4s; }
+.breath.out span { width: 3.5rem; height: 3.5rem; transition-duration: 6s; }
+.breath-word { min-height: 1.5em; color: var(--maroon); margin: 0.2rem 0; }
+.breath-time { min-height: 1.2em; color: var(--muted); font-size: 0.9rem; margin: 0; font-variant-numeric: tabular-nums; }
+.after-stillness { text-align: center; max-width: 32rem; margin: 2rem auto 0; }
+@media (prefers-reduced-motion: reduce) {
+  .deepam .flame { animation: none; }
+  .breath span { transition: none; }
+}
+.verse-ta span { display: block; white-space: nowrap; font-size: min(1.15rem, 4.2vw); line-height: 1.9; }
+.verse-en { font-size: min(1.05rem, 4.4vw); }
