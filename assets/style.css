@@ -337,3 +337,15 @@ form.contact .row { margin-top: 1.1rem; }
 .step #pour-hint, .step #aarti-hint { margin: 0.2rem 0 0.4rem; }
 @media (max-width: 640px) { .step #pour-hint, .step #aarti-hint { display: none; } }
 h2.part { margin-top: 3rem; padding-top: 1.5rem; border-top: 2px solid var(--line); font-size: 1.5rem; }
+
+/* Entrance: start buttons */
+.start { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin: 1.4rem 0 0.4rem; }
+a.btn { display: inline-block; font-size: 1rem; text-decoration: none; color: var(--maroon); background: var(--paper);
+  border: 1px solid var(--maroon); border-radius: 4px; padding: 0.6rem 1.1rem; line-height: 1.3; }
+a.btn:hover { background: #f6efe3; }
+a.btn.primary { background: var(--maroon); color: #fff; }
+a.btn.primary:hover { background: #5a2215; }
+.start-hint { text-align: center; color: var(--muted); font-size: 0.92rem; margin: 0.4rem auto 1.2rem; max-width: 34rem; }
+.moment-small p { margin: 0.15rem 0; }
+.moment-label { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 480px) { .start a.btn { flex: 1 1 100%; text-align: center; } }
