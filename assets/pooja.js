@@ -264,6 +264,7 @@
       $("done").hidden = false;
       stone(true);
       visuals(true);
+      if (window.AEIdentity && window.AEIdentity.count) window.AEIdentity.count("pooja_done");
       ring(true);
       offerHash();
       return;
@@ -298,6 +299,7 @@
       $("offer").hidden = true;
       $("accepted").hidden = false;
       ring(false);
+      if (window.AEIdentity && window.AEIdentity.count) window.AEIdentity.count("hash_offered");
       $("accepted").scrollIntoView && $("accepted").scrollIntoView({ block: "nearest" });
     });
     $("chant-add").addEventListener("click", function () { chants += 1; $("chant-n").textContent = chants; });

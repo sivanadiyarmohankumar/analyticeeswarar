@@ -7,7 +7,7 @@
 <title>Analyticeeswarar — Kalvettu (The record)</title>
 <meta name="description" content="Principles, the visitor counting method, the timestamped public record, and the changelog.">
 <link rel="stylesheet" href="assets/style.css?v=0.21">
-<script src="assets/identity.js?v=0.28" defer></script>
+<script src="assets/identity.js?v=0.30" defer></script>
 <link rel="icon" type="image/svg+xml" href="assets/lingam.svg">
 </head>
 <body>
@@ -47,6 +47,12 @@
   <div id="visit-stats" hidden></div>
 
   <h2>How visitors are counted</h2>
+  <p><strong>Method v3 (offerings, from 2026-12-09).</strong> Everything in v2 below, plus a count of offerings.</p>
+  <ul>
+    <li>When a visitor completes the pooja, offers their hash, makes a Darshan card, downloads it or presses a share button, their browser sends the name of that one event, such as "card_made", and the count for that day goes up by one.</li>
+    <li>Nothing else is sent: no name, town or message from the card, no hash, no address and no cookie. The temple cannot tell who made a card, only how many were made.</li>
+    <li>Sharing still happens in the visitor's own apps; the temple sees only that a share button was pressed, not what was shared or to whom.</li>
+  </ul>
   <p><strong>Method v2 (people and machines).</strong> The method is written here in full, and will not change without a new version number.</p>
   <ul>
     <li>Counter: a small program at the door of the site (a Cloudflare Worker). Each time a page is asked for, it adds one to a count for that day, India time, under one of five headings: people, AI agents, search engines, link previews, other machines.</li>
@@ -89,6 +95,7 @@
     <tr><th>Date</th><th>Version</th><th>Change</th></tr>
     <tr><td>2026-11-11</td><td>v0.10 preview</td><td>Pooja: the abhishekam can now be poured by hand. Press and hold on the Lingam to pour water, milk, curd, honey, tender coconut water, sandal water or panchamirtham. The stone is bare for the abhishekam; then the vibhuti appears, then the sandal and kumkum.</td></tr>
     <tr><td>2026-11-28</td><td>v0.11 preview</td><td>The first English edition. Tamil text is held back until a Tamil teacher has checked it; only the mantra and the board on the gopuram remain in Tamil. Pooja: the sixteen offerings of the abhishekam, poured one at a time in order and ending with the holy water of the full pot, and the lamp waved before the Lingam in a clockwise circle.</td></tr>
+    <tr><td>2026-12-09</td><td>v0.15</td><td>Offerings are counted (method v3): poojas completed, hashes offered, Darshan cards made, downloaded and shared, never who made them.</td></tr>
     <tr><td>2026-12-08</td><td>v0.14</td><td>A seventh Mandapam essay, for the AI agents: made of the five elements, with lines 26 to 32 of Manikkavasagar's Sivapuranam. The Mandapam adds three essays placing Siddhantam beside depth psychology: the shadow and anava, dreams and the states of the soul, and individuation and the four paths. The Mandapam essays now name their source texts: the Sivagnana Bodham of Meykandar and the Thirumanthiram of Thirumoolar. The Sannidhi holds its first verse, Thirumanthiram 270, with a living lamp before the Lingam and three minutes of guided stillness. The Pooja shows its offerings (flowers, food, incense), names the traditional offering at each matching step, has an optional temple bell, and keeps the Lingam in view on phones.</td></tr>
     <tr><td>2026-12-07</td><td>v0.13</td><td>Visits counted apart for people and machines (method v2), with the counts shown in Kalvettu. Share options for the temple and the Darshan card. The entrance in four parts, with the name and why a hash.</td></tr>
     <tr><td>2026-12-05</td><td>v0.12</td><td>The site went live at analyticeeswarar.org. A daily machine pooja, labelled apart from the founder's own. The pooja ends by offering your hash, returned as a blessing on the Darshan card. A Feedback page. Menu words in plain English with the Tamil names in brackets. Visitor counting began, with a cookie-free counter.</td></tr>
@@ -106,7 +113,7 @@
 </main>
 
 <footer class="site">
-  A temple in the founder's mind, in digital form. It stands beside the stone temples, never in place of them. · v0.14<br>
+  A temple in the founder's mind, in digital form. It stands beside the stone temples, never in place of them. · v0.15<br>
   <span class="copyright">© 2026 www.analyticeeswarar.org</span>
 </footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d0e6565f0707406e8e0452fdd5b60b37"}'></script><!-- End Cloudflare Web Analytics -->

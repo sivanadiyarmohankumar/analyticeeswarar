@@ -155,6 +155,15 @@
     return lines;
   }
 
+  // Counting method v3: only the name of what happened is sent ("card_made"), nothing else.
+  function count(ev) {
+    try {
+      var u = "/count?e=" + encodeURIComponent(ev);
+      if (navigator.sendBeacon) { navigator.sendBeacon(u); }
+      else if (window.fetch) { fetch(u, { method: "POST", keepalive: true }).catch(function () {}); }
+    } catch (e) {}
+  }
+
   function saveBlob(blob, name) {
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -174,6 +183,7 @@
       host.parentNode.parentNode.insertBefore(box, host.parentNode.nextSibling);
     }
     box.innerHTML = "";
+    count("card_made");
     var text = "My offering at the Analyticeeswarar temple: " + r.sha256.slice(0, 16) + "\u2026 Offer yours, free: " + ADDRESS;
     var img = document.createElement("img");
     img.alt = "Your Darshan card"; img.src = URL.createObjectURL(blob);
@@ -185,12 +195,13 @@
       return b;
     }
     var note = document.createElement("p"); note.className = "hint"; note.setAttribute("aria-live", "polite");
-    btn("Download the card", function () { saveBlob(blob, name); note.textContent = "The card is saved on your device."; });
+    btn("Download the card", function () { count("card_downloaded"); saveBlob(blob, name); note.textContent = "The card is saved on your device."; });
     var file = null;
     try { file = new File([blob], name, { type: "image/png" }); } catch (e) {}
     var canFile = file && navigator.canShare && navigator.canShare({ files: [file] });
     if (navigator.share) {
       btn("Share the card", function () {
+        count("share_native");
         var data = canFile ? { files: [file], text: text } : { text: text, url: ADDRESS };
         navigator.share(data).catch(function () {});
       });
@@ -198,12 +209,15 @@
     var wa = document.createElement("a");
     wa.href = "https://wa.me/?text=" + encodeURIComponent(text);
     wa.target = "_blank"; wa.rel = "noopener"; wa.textContent = "Share on WhatsApp";
+    wa.addEventListener("click", function () { count("share_whatsapp"); });
     row.appendChild(wa); row.appendChild(document.createTextNode(" "));
     var fb = document.createElement("a");
     fb.href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(ADDRESS);
     fb.target = "_blank"; fb.rel = "noopener"; fb.textContent = "Share on Facebook";
+    fb.addEventListener("click", function () { count("share_facebook"); });
     row.appendChild(fb); row.appendChild(document.createTextNode(" "));
     btn("Share on Instagram", function () {
+      count("share_instagram");
       if (canFile) {
         navigator.share({ files: [file] }).catch(function () {});
         note.textContent = "Choose Instagram in the list, then add the card to your Story or a post.";
@@ -213,6 +227,7 @@
       }
     });
     btn("Copy a short message", function () {
+      count("share_copy");
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function () { note.textContent = "Message copied."; },
           function () { note.textContent = text; });
@@ -220,7 +235,7 @@
     });
     box.appendChild(note);
     var p2 = document.createElement("p"); p2.className = "hint";
-    p2.textContent = "Sharing opens your own apps. The temple sends nothing and keeps nothing. From a computer, download the card and attach it in WhatsApp, Facebook or Instagram. Facebook shares the temple link; the picture travels best by Share or download.";
+    p2.textContent = "Sharing opens your own apps. The temple counts only that a card was shared, never what or with whom. From a computer, download the card and attach it in WhatsApp, Facebook or Instagram. Facebook shares the temple link; the picture travels best by Share or download.";
     box.appendChild(p2);
     box.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
@@ -300,21 +315,27 @@
   function wireTempleShare() {
     var go = $("share-temple-go"), cp = $("share-temple-copy"), note = $("share-temple-note");
     if (!cp) return;
+    ["share-temple-wa", "share-temple-fb"].forEach(function (id) {
+      var a = $(id); if (a) a.addEventListener("click", function () { count("temple_shared"); });
+    });
     var url = "https://analyticeeswarar.org";
     var text = "Visit the Analyticeeswarar temple, a sixteen-faced Shiva Lingam that lives as a hash value:";
     if (go && navigator.share) {
       go.hidden = false;
       go.addEventListener("click", function () {
+        count("temple_shared");
         navigator.share({ title: "Analyticeeswarar", text: text, url: url }).catch(function () {});
       });
     }
     var ig = $("share-temple-ig");
     if (ig) ig.addEventListener("click", function () {
+      count("temple_shared");
       var msg = text + " " + url;
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).catch(function () {});
       note.textContent = "Link copied. Paste it in your Instagram Story (link sticker), post caption or bio.";
     });
     cp.addEventListener("click", function () {
+      count("temple_shared");
       var msg = text + " " + url;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(msg).then(function () { note.textContent = "Link copied."; },
@@ -346,6 +367,17 @@
           h += "<tr><td>" + r[0] + "</td><td>" + n(s.today[r[1]]) + "</td><td>" + n(s.month[r[1]]) + "</td><td>" + n(s.all_time[r[1]]) + "</td></tr>";
         });
         h += "</table><p class=\"hint\">Pages opened, not separate visitors: one person reading five pages counts five. Sorted by the name each visitor\'s software gives. Approximate. India time. \"All\" counts from " + (s.all_time.since || "the start") + ". Updated about every minute.</p>";
+        if (s.offerings) {
+          var ev = [["Poojas completed", "pooja_done"], ["Hashes offered", "hash_offered"], ["Darshan cards made", "card_made"],
+                    ["Cards downloaded", "card_downloaded"], ["Shared with the phone's share button", "share_native"],
+                    ["Shared on WhatsApp", "share_whatsapp"], ["Shared on Facebook", "share_facebook"],
+                    ["Shared on Instagram", "share_instagram"], ["Message copied", "share_copy"], ["Temple link shared", "temple_shared"]];
+          h += "<h3>Offerings and cards</h3><table><tr><th>What</th><th>Today</th><th>Month</th><th>All</th></tr>";
+          ev.forEach(function (r) {
+            h += "<tr><td>" + r[0] + "</td><td>" + n(s.offerings.today[r[1]]) + "</td><td>" + n(s.offerings.month[r[1]]) + "</td><td>" + n(s.offerings.all_time[r[1]]) + "</td></tr>";
+          });
+          h += "</table><p class=\"hint\">Counted from 9 December 2026. Only the event is counted, never who made the card or what it says.</p>";
+        }
         box.innerHTML = h; box.hidden = false;
       }
     }).catch(function () {});
@@ -409,7 +441,8 @@
     current: function () { return current ? { time: current.time, hash: current.hash } : null; },
     freeze: function () { frozen = current ? { time: current.time, hash: current.hash } : null; return frozen; },
     release: function () { frozen = null; },
-    blessing: function (hash) { return BLESSINGS[parseInt(hash.slice(0, 2), 16) % BLESSINGS.length]; }
+    blessing: function (hash) { return BLESSINGS[parseInt(hash.slice(0, 2), 16) % BLESSINGS.length]; },
+    count: count
   };
 
   document.addEventListener("DOMContentLoaded", start);

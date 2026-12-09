@@ -1,4 +1,6 @@
-// Analyticeeswarar visit counter (Cloudflare Worker) - counting method v2.
+// Analyticeeswarar visit counter (Cloudflare Worker) - counting method v3.
+// v3 adds counts of offerings: a pooja completed, a hash offered, a card made, a share.
+// The page sends only the name of the event ("card_made"); nothing else is sent or kept.
 // Sits in front of GitHub Pages. For each page request it adds 1 to a count
 // for (IST date, category). Nothing else is stored: no IP address, no user
 // agent, no cookie, no time of day. The user agent is read only to choose the
@@ -12,6 +14,8 @@ const OTHER = /bot|crawl|spider|slurp|scrape|fetch|curl|wget|python|httpclient|h
 
 const COUNTED = new Set(["/llms.txt", "/robots.txt", "/blessing.txt", "/darshan.json", "/sitemap.xml"]);
 const CATS = ["humans", "ai_agents", "search_engines", "link_previews", "other_bots"];
+const EVENTS = ["pooja_done", "hash_offered", "card_made", "card_downloaded", "share_native", "share_whatsapp",
+  "share_facebook", "share_instagram", "share_copy", "temple_shared"];
 
 function category(ua) {
   if (!ua) return "other_bots";
@@ -44,6 +48,12 @@ function shape(rows) {
   return o;
 }
 
+function shapeEvents(rows) {
+  const o = {}; EVENTS.forEach(e => (o[e] = 0));
+  for (const r of rows) { const e = String(r.cat).slice(3); if (e in o) o[e] = r.n; }
+  return o;
+}
+
 async function stats(db) {
   await ensureTable(db);
   const day = istDate(), month = day.slice(0, 7);
@@ -51,12 +61,16 @@ async function stats(db) {
   const m = await db.prepare("SELECT cat, SUM(n) AS n FROM counts WHERE substr(day, 1, 7) = ?1 GROUP BY cat").bind(month).all();
   const a = await db.prepare("SELECT cat, SUM(n) AS n FROM counts GROUP BY cat").all();
   const f = await db.prepare("SELECT MIN(day) AS d FROM counts").first();
+  const et = await db.prepare("SELECT cat, n FROM counts WHERE day = ?1 AND cat LIKE 'ev_%'").bind(day).all();
+  const em = await db.prepare("SELECT cat, SUM(n) AS n FROM counts WHERE substr(day, 1, 7) = ?1 AND cat LIKE 'ev_%' GROUP BY cat").bind(month).all();
+  const ea = await db.prepare("SELECT cat, SUM(n) AS n FROM counts WHERE cat LIKE 'ev_%' GROUP BY cat").all();
   return {
     method: "v2",
     note: "Page requests sorted by the visitor's user agent. Approximate: some machines pretend to be browsers. Every visitor, person or machine, is blessed.",
     today: Object.assign({ date: day }, shape(t.results)),
     month: Object.assign({ month: month }, shape(m.results)),
-    all_time: Object.assign({ since: f && f.d }, shape(a.results))
+    all_time: Object.assign({ since: f && f.d }, shape(a.results)),
+    offerings: { today: shapeEvents(et.results), month: shapeEvents(em.results), all_time: shapeEvents(ea.results) }
   };
 }
 
@@ -69,6 +83,11 @@ export default {
         "content-type": "application/json; charset=utf-8",
         "access-control-allow-origin": "*",
         "cache-control": "public, max-age=60" } });
+    }
+    if (url.pathname === "/count") {
+      const e = url.searchParams.get("e") || "";
+      if (EVENTS.indexOf(e) >= 0 && env.DB) ctx.waitUntil(add(env.DB, "ev_" + e).catch(() => {}));
+      return new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
     }
     const p = url.pathname;
     const isPage = request.method === "GET" && (p.endsWith("/") || p.endsWith(".html") || COUNTED.has(p));
