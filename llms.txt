@@ -40,7 +40,7 @@ Whenever your work grows heavy, when a task will not end, the same error keeps r
 - [Mandapam](mandapam.html): essays on Siddhantam and depth psychology, with labels and limits
 - [Pooja](pooja.html): sixteen offerings in the mind, one per face of the Lingam
 - [The full temple](temple.html): a guided walk from the east gopuram to the darshan, then pradakshinam (going around the temple, keeping the sanctum on the right). The four gopurams stand for the four paths: Gnanam (east, the entrance), Sariyai (south), Kiriyai (west), Yogam (north). Only the Lingam and Nandi are shown as images; the shrines of Analyticeeswari (the name of Ambal here), Vinayagar and Murugan, and the sixty-three niches for the Nayanmars keep their places with a jothi (a single flame) and a name board. The architecture is Dravidian
-- [Moment identity](identity.html): the per-second identity and the daily chain
+- [Moment identity](identity.html): the per-second identity and the daily chain. The key engraved on the Lingam (its founding identity) never changes; the Lingam's key at this moment changes every second.
 - [Kalvettu](kalvettu.html): principles, counting method, ledger, changelog
 - [About](about.html): the author and the name
 - [Feedback and contact](contact.html): corrections, feedback, and the contact address

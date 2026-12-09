@@ -148,20 +148,21 @@
 
   // ---- The bell: a soft temple bell made in the browser. Off unless the visitor turns it on. ----
   var bellOn = false, actx = null;
-  function ring(strong) {
+  function ring(strong, soft) {
     if (!bellOn) return;
     try {
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
       if (actx.state === "suspended") actx.resume();
-      var t = actx.currentTime, base = 523, vol = strong ? 0.22 : 0.14;
+      // the temple bell for the steps; a small, softer bell for each Namasivaya
+      var t = actx.currentTime, base = soft ? 784 : 523, vol = soft ? 0.09 : strong ? 0.22 : 0.14, len = soft ? 0.5 : 1;
       var parts = [[0.5, 1, 4.5], [1, 0.8, 3.8], [1.19, 0.45, 3], [1.71, 0.35, 2.4], [2, 0.3, 2], [2.74, 0.2, 1.5], [3.76, 0.12, 1.1]];
       var out = actx.createGain(); out.gain.value = vol; out.connect(actx.destination);
       parts.forEach(function (p) {
         var o = actx.createOscillator(), g = actx.createGain();
         o.type = "sine"; o.frequency.value = base * p[0];
         g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(p[1], t + 0.01);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + p[2]);
-        o.connect(g); g.connect(out); o.start(t); o.stop(t + p[2] + 0.05);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + p[2] * len);
+        o.connect(g); g.connect(out); o.start(t); o.stop(t + p[2] * len + 0.05);
       });
     } catch (e) {}
   }
@@ -225,7 +226,6 @@
     $("step-trad").hidden = !tr;
     $("step-trad").textContent = tr ? "Traditional offering: " + tr : "";
     visuals(false);
-    if (i === 0 || i === LAMP_STEP) ring(i === 0);
     if (window.innerWidth <= 640 && $("stage").scrollIntoView) {
       var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       $("stage").scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
@@ -271,6 +271,7 @@
     }
     i += 1;
     show();
+    ring(i === 0);        // the bell rings once at each of the sixteen steps
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -302,6 +303,6 @@
       if (window.AEIdentity && window.AEIdentity.count) window.AEIdentity.count("hash_offered");
       $("accepted").scrollIntoView && $("accepted").scrollIntoView({ block: "nearest" });
     });
-    $("chant-add").addEventListener("click", function () { chants += 1; $("chant-n").textContent = chants; });
+    $("chant-add").addEventListener("click", function () { chants += 1; $("chant-n").textContent = chants; ring(false, true); });
   });
 })();
