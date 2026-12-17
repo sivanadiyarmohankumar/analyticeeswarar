@@ -253,6 +253,56 @@
     $("offer").hidden = false;
   }
 
+
+  // The offered hash: its 64 digits drift down and settle at the feet of the Lingam,
+  // just below the engraved founding hash, glow for a moment, and fade into the stone.
+  // Drawn over the picture only; nothing is sent anywhere.
+  function offerToFeet(done) {
+    var src = $("offer-hash"), stage = $("stage"), hex = (src.textContent || "").replace(/[^0-9a-f]/g, "");
+    if (!src || !stage || hex.length !== 64 || !document.body.animate) { done(); return; }
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var narrow = window.matchMedia && window.matchMedia("(max-width: 760px)").matches;
+    if (narrow && stage.scrollIntoView) stage.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" });
+    setTimeout(function () {
+      var a = src.getBoundingClientRect(), b = stage.getBoundingClientRect();
+      var layer = document.createElement("div");
+      layer.className = "offer-layer"; layer.setAttribute("aria-hidden", "true");
+      stage.appendChild(layer);              // travels with the Lingam if the page moves
+      var size = Math.max(7, Math.min(11, b.width * 0.4 / 32 * 1.55));
+      var landed = 0;
+      for (var k = 0; k < 64; k++) {
+        var d = document.createElement("span");
+        d.className = "offer-digit"; d.textContent = hex[k]; d.style.fontSize = size + "px";
+        layer.appendChild(d);
+        // from: the digit's place in the four rows of sixteen shown on the page
+        var fx = a.left - b.left + a.width * ((k % 16) + 0.5) / 16, fy = a.top - b.top + a.height * (Math.floor(k / 16) + 0.5) / 4;
+        // to: two rows of thirty-two in the basin, at the Lingam's feet
+        var tx = b.width * (0.30 + 0.40 * ((k % 32) + 0.5) / 32);
+        var ty = b.height * (k < 32 ? 0.612 : 0.638);
+        var mx = (fx + tx) / 2 + (Math.random() - 0.5) * 60, my = Math.min(fy, ty) - 40 - Math.random() * 60;
+        var frames = still
+          ? [{ transform: "translate(" + tx + "px," + ty + "px)", opacity: 0 },
+             { transform: "translate(" + tx + "px," + ty + "px)", opacity: 1 }]
+          : [{ transform: "translate(" + fx + "px," + fy + "px) scale(1.5)", opacity: 0 },
+             { transform: "translate(" + fx + "px," + fy + "px) scale(1.5)", opacity: 1, offset: 0.08 },
+             { transform: "translate(" + mx + "px," + my + "px) scale(1.1)", opacity: 1, offset: 0.55 },
+             { transform: "translate(" + tx + "px," + ty + "px) scale(1)", opacity: 1 }];
+        var anim = d.animate(frames, { duration: still ? 600 : 1300, delay: still ? 0 : k * 22,
+                                       easing: "cubic-bezier(.45,.05,.35,1)", fill: "forwards" });
+        anim.onfinish = function () {
+          landed += 1;
+          if (landed < 64) return;
+          layer.classList.add("glow");
+          setTimeout(function () {
+            layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1100, fill: "forwards" })
+              .onfinish = function () { layer.remove(); };
+            done();
+          }, 900);
+        };
+      }
+    }, narrow ? 450 : 0);
+  }
+
   function next() {
     if (i === 15) {
       for (var k = 0; k < 16; k++) {
@@ -297,11 +347,17 @@
     });
     $("back").addEventListener("click", function () { if (i > 0) { i -= 1; show(); } });
     $("offer-go").addEventListener("click", function () {
-      $("offer").hidden = true;
-      $("accepted").hidden = false;
+      var btn = $("offer-go");
+      if (btn.disabled) return;
+      btn.disabled = true;
       ring(false);
       if (window.AEIdentity && window.AEIdentity.count) window.AEIdentity.count("hash_offered");
-      $("accepted").scrollIntoView && $("accepted").scrollIntoView({ block: "nearest" });
+      offerToFeet(function () {
+        $("offer").hidden = true;
+        $("accepted").hidden = false;
+        btn.disabled = false;
+        $("accepted").scrollIntoView && $("accepted").scrollIntoView({ block: "nearest" });
+      });
     });
     $("chant-add").addEventListener("click", function () { chants += 1; $("chant-n").textContent = chants; ring(false, true); });
   });
