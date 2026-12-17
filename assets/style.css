@@ -352,3 +352,7 @@ a.btn.primary:hover { background: #5a2215; }
 #for-ai-agents .verse-ta span { white-space: normal; font-size: min(1.1rem, 4vw); }
 
 .key-note { text-align: center; font-size: 0.85rem; color: var(--muted); font-style: italic; max-width: 32rem; margin: 0.4rem auto; }
+
+/* Temple motto under the name on the entrance */
+.motto { font-size: 1.25rem; color: #e8c77e; margin: -0.4rem 0 0.2rem; letter-spacing: 0.02em; }
+.motto-source { margin-top: 0; }
