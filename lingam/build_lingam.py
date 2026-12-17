@@ -63,6 +63,10 @@ LAMP_COLOUR = (1.0, 0.55, 0.25)        # oil lamp
 SANCTUM = True             # stone floor, dark wall with a lamp above, brass lamp in front
 SURFACE_DETAIL = True      # fine grain in the stone (render only; the .glb stays plain)
 
+# Lighting: "lamp" = lit only by the oil lamps, in a dark sanctum (from December 2026);
+#           "studio" = the original soft studio lights (November 2026).
+LIGHTING = os.environ.get("AE_LIGHTING", "lamp")
+
 RENDER_ENGINE = "CYCLES"   # "CYCLES" (best) or "BLENDER_EEVEE_NEXT"/"BLENDER_EEVEE" (fast)
 SAMPLES = int(os.environ.get("AE_SAMPLES", 128))
 RESOLUTION = (int(os.environ.get("AE_RES", 1600)),) * 2
@@ -584,6 +588,11 @@ def emission(name, colour, strength):
     return m
 
 
+# In lamp lighting the flames are the light: the two standing lamps light the stone from
+# both sides (raking across the sixteen faces); the small wall lamp lights the wall behind.
+FLAME_ENERGY = {"Standing lamp flame": 70, "Wall lamp flame": 9}
+
+
 def flame(name, loc, height):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=16, radius=height / 2, location=loc)
     f = bpy.context.active_object
@@ -593,9 +602,9 @@ def flame(name, loc, height):
     for poly in f.data.polygons:
         poly.use_smooth = True
     data = bpy.data.lights.new(name + " light", "POINT")
-    data.energy = 14
+    data.energy = FLAME_ENERGY.get(name, 14) if LIGHTING == "lamp" else 14
     data.color = LAMP_COLOUR
-    data.shadow_soft_size = 0.02
+    data.shadow_soft_size = 0.035 if LIGHTING == "lamp" else 0.02
     light = link(bpy.data.objects.new(name + " light", data))
     light.location = (loc[0], loc[1], loc[2] + height * 0.2)
     return f
@@ -604,11 +613,12 @@ def flame(name, loc, height):
 def sanctum(top):
     """Floor, back wall with a small lamp above the Lingam, brass lamp in front."""
     floor_mat = material("Floor stone", (0.020, 0.019, 0.018), 0.35)
-    wall_mat = material("Wall stone", (0.030, 0.026, 0.022), 0.85)
+    wall_mat = material("Wall stone", (0.030, 0.026, 0.022) if LIGHTING == "studio" else (0.010, 0.008, 0.007), 0.85)
     brass = material("Brass", (0.75, 0.52, 0.22), 0.3, metallic=1.0)
     if SURFACE_DETAIL:
         add_grain(floor_mat, (0.030, 0.028, 0.026), scale=60, rough=(0.18, 0.45), bump=0.05)
-        add_grain(wall_mat, (0.050, 0.043, 0.036), scale=9, rough=(0.75, 0.95), bump=0.06)
+        add_grain(wall_mat, (0.050, 0.043, 0.036) if LIGHTING == "studio" else (0.016, 0.013, 0.011),
+                  scale=9, rough=(0.75, 0.95), bump=0.06 if LIGHTING == "studio" else 0.03)
         for mat_, size, strength in ((wall_mat, (0.9, 0.42), 0.9), (floor_mat, (1.1, 1.1), 0.35)):
             nt = mat_.node_tree                              # courses of stone blocks / floor slabs
             pr = nt.nodes.get("Principled BSDF")
@@ -667,10 +677,37 @@ def lights_and_camera(top):
         obj.rotation_euler = (target - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
         return obj
 
-    light("Key lamp", "AREA", (0.5, -1.5, top + 1.1), 85, LAMP_COLOUR, 0.7)
-    light("Side glow right", "AREA", (1.3, -0.5, top * 0.8), 14, LAMP_COLOUR, 0.4)
-    light("Soft fill left", "AREA", (-1.9, -1.5, top), 16, (0.85, 0.88, 1.0), 2.2)
-    light("Rim behind", "AREA", (0.0, 1.2, top + 0.9), 14, (1.0, 0.7, 0.45), 0.8)
+    if LIGHTING == "studio":
+        light("Key lamp", "AREA", (0.5, -1.5, top + 1.1), 85, LAMP_COLOUR, 0.7)
+        light("Side glow right", "AREA", (1.3, -0.5, top * 0.8), 14, LAMP_COLOUR, 0.4)
+        light("Soft fill left", "AREA", (-1.9, -1.5, top), 16, (0.85, 0.88, 1.0), 2.2)
+        light("Rim behind", "AREA", (0.0, 1.2, top + 0.9), 14, (1.0, 0.7, 0.45), 0.8)
+    else:
+        bg.inputs[0].default_value = (0.004, 0.003, 0.0025, 1)
+        # A devotee's lamp held low in front, out of the picture: a small warm glow on the
+        # front faces, so the stone is read in lamplight rather than studio light.
+        # the warm spill of oil lamps standing in front of the shrine (out of frame):
+        # low, broad and dim, so it reads as lamplight, not a studio softbox
+        for side in (-1, 1):
+            light(f"Front lamp spill {side:+d} (unseen)", "AREA", (side * 1.3, -2.1, top * 0.30), 6, LAMP_COLOUR, 1.0)
+            # left and right: lamps beside the shrine, grazing the sides of the stone
+            sl = light(f"Side lamp {side:+d} (unseen)", "AREA", (side * 1.5, -0.7, top * 0.85), 12, LAMP_COLOUR, 0.5)
+            sl.visible_camera = False
+        # centre (main): the aarti lamp held in front at the devotee's height, broad and dim
+        main = light("Main aarti lamp (unseen)", "AREA", (0.0, -2.5, top * 0.85), 16, LAMP_COLOUR, 1.6)
+        main.visible_camera = False
+        # The main lamp lights only the avudai (peetam, spout, water) and the floor below it;
+        # it never falls on the Lingam itself, so the stone carries no reflection of it.
+        lit = bpy.data.collections.new("Main lamp lights only the avudai")
+        for o in bpy.data.objects:
+            if (o.type == "MESH" and o.name.startswith(("Peetam", "Spout", "Water", "Floor"))
+                    and not o.name.startswith(("Peetam cloth", "Peetam border", "Peetam zari"))):
+                lit.objects.link(o)
+        main.light_linking.receiver_collection = lit
+        # a hanging lamp above the shrine, out of frame: warm light falling on the crown
+        crown = light("Hanging lamp above (unseen)", "AREA", (0.2, -0.35, top + 1.4), 30, LAMP_COLOUR, 0.6,
+                      aim=(0, 0, top * 0.9))
+        crown.visible_camera = False
 
     cam_data = bpy.data.cameras.new("Camera")
     cam_data.lens = 70
@@ -708,6 +745,8 @@ def render_settings():
                 pass
     except TypeError:
         scene.view_settings.view_transform = "Filmic"
+    if LIGHTING == "lamp":
+        scene.view_settings.exposure = 0.6     # lamplight is dim; open the "eye" a little
 
 
 def sha256_file(path):

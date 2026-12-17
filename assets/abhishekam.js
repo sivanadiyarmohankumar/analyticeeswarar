@@ -13,8 +13,8 @@
 (function () {
   "use strict";
 
-  var PICTURES = { alankaram: "assets/lingam-800.jpg", bare: "assets/lingam-bare-800.jpg",
-                   vibhuti: "assets/lingam-vibhuti-800.jpg" };
+  var PICTURES = { alankaram: "assets/lingam-800.jpg?v=2", bare: "assets/lingam-bare-800.jpg?v=2",
+                   vibhuti: "assets/lingam-vibhuti-800.jpg?v=2" };
   // Where things are in the picture, as fractions of its size
   var G = { cx: 0.500, top: 0.157, domeBase: 0.272, hw: 0.123, base: 0.569, baseRy: 0.022,
             poolY: 0.568, poolRx: 0.300, poolRy: 0.052,

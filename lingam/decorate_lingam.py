@@ -34,9 +34,10 @@ import bpy
 from mathutils import Matrix
 
 # ---------------------------------------------------------------- settings
-ALANKARAM = 0x77                # the day's layers, added together (see LAYERS below)
-                                # 0x05 vibhuti + kumkum · 0x07 + sandal · 0x77 full alankaram
-                                # (vibhuti, sandal, kumkum, flowers, garland, cloth)
+ALANKARAM = 0x47                # the day's layers, added together (see LAYERS below)
+                                # 0x05 vibhuti + kumkum · 0x07 + sandal · 0x47 full alankaram
+                                # (vibhuti, sandal, kumkum, cloth on the avudai; no flowers or
+                                #  garland, so the engraved identity stays clean)
 DATE = None                     # None = today (India time), or "2026-11-08"
 NOTE = ""                       # optional, e.g. "Pradosham"
 # -------------------------------------------------------------------------
@@ -211,7 +212,25 @@ def garland(info):
     spheres("Garland knot", knot, 0.024, pink)
 
 
-# ---- F: flowers — roses arching over the top, jasmine V with petals on the peetam
+def cloth_top_profile():
+    """The cloth's top surface, from the rim inward: over the rim, then down into the basin,
+    so a dark ring of stone stays below the engraved hash, as on the bare stone."""
+    R, LR = B.PEETAM_RADIUS, B.LINGAM_RADIUS
+    return [(R * 0.92, 0.055), (R * 0.86, 0.040), (LR * 1.30, 0.022), (LR * 1.05, 0.016), (LR * 0.97, 0.016)]   # above the water film (0.010)
+
+
+def cloth_z(info, r):
+    """Height of the cloth's top at radius r (flowers rest on it)."""
+    prof = sorted(cloth_top_profile())
+    if r <= prof[0][0]:
+        return info["peetam_top"] + prof[0][1]
+    for (r0, z0), (r1, z1) in zip(prof, prof[1:]):
+        if r <= r1:
+            return info["peetam_top"] + z0 + (z1 - z0) * (r - r0) / (r1 - r0)
+    return info["peetam_top"] + prof[-1][1]
+
+
+# ---- F: flowers — jasmine V with petals on the peetam, tassel over the front edge
 def flowers(info):
     rose = B.material("Rose", (0.85, 0.22, 0.42), 0.55)
     rose2 = B.material("Rose light", (0.95, 0.48, 0.62), 0.55)
@@ -219,23 +238,6 @@ def flowers(info):
     gold = B.material("Marigold", (0.95, 0.62, 0.05), 0.55)
     red = B.material("Red flower", (0.55, 0.04, 0.05), 0.6)
     rnd = random.Random(16)
-
-    # rose arch along the outline of the dome, seen from the front
-    bt, dome = info["body_top"], B.DOME_HEIGHT
-    arch_a, arch_b = [], []
-    R = B.LINGAM_RADIUS + 0.012
-    for i in range(55):
-        phi = math.pi * i / 54
-        for row, dr in enumerate((0.0, 0.026)):
-            x = (R + dr) * math.cos(phi)
-            z = bt + (dome + 0.012 + dr) * math.sin(phi)
-            (arch_a if (i + row) % 2 else arch_b).append((x, -0.01 - 0.02 * row, z))
-    for side in (-1, 1):
-        for k in range(1, 4):
-            for row, dr in enumerate((0.0, 0.026)):
-                (arch_a if (k + row) % 2 else arch_b).append((side * (R + dr), -0.01 - 0.02 * row, bt - 0.028 * k))
-    spheres("Rose arch", arch_a, 0.026, rose, squash=0.85)
-    spheres("Rose arch light", arch_b, 0.026, rose2, squash=0.85)
 
     # jasmine V on the peetam top, petals inside, tassel over the front edge
     zt = info["peetam_top"] + 0.075
@@ -249,7 +251,8 @@ def flowers(info):
             for off in (-0.022, 0.022):
                 nx, ny = -(ey - apex[1]), (ex - apex[0])
                 L = math.hypot(nx, ny)
-                jas.append((x + off * nx / L, y + off * ny / L, zt))
+                px, py = x + off * nx / L, y + off * ny / L
+                jas.append((px, py, cloth_z(info, math.hypot(px, py)) + 0.017))
     spheres("Jasmine", jas, 0.019, jasmine)
     petals, yellows = [], []
     for _ in range(320):
@@ -258,9 +261,9 @@ def flowers(info):
             u, v = 1 - u, 1 - v
         x = apex[0] + u * (ends[0][0] - apex[0]) + v * (ends[1][0] - apex[0])
         y = apex[1] + u * (ends[0][1] - apex[1]) + v * (ends[1][1] - apex[1]) + 0.02
-        if math.hypot(x, y) < B.LINGAM_RADIUS + 0.09:
+        if math.hypot(x, y) < B.PEETAM_RADIUS * 0.80:      # petals on the rim, clear of the engraving
             continue
-        (yellows if rnd.random() < 0.25 else petals).append((x, y, zt - 0.005))
+        (yellows if rnd.random() < 0.25 else petals).append((x, y, cloth_z(info, math.hypot(x, y)) + 0.008))
     spheres("Rose petals", petals, 0.020, rose, squash=0.5)
     spheres("Yellow petals", yellows, 0.017, gold, squash=0.5)
     tassel = []
@@ -270,7 +273,7 @@ def flowers(info):
     spheres("Tassel gold", tassel[1::2], 0.030, gold)
 
 
-# ---- C: cloth — veshti around the Lingam, white cloth with green border over the peetam
+# ---- C: cloth — white cloth with green border over the peetam (avudai) only; the Lingam stays bare
 def cloth(info):
     white = B.material("Cloth", (0.86, 0.85, 0.80), 0.85)
     nt = white.node_tree                  # fine weave: a light bump, no colour change
@@ -287,16 +290,13 @@ def cloth(info):
     zari = B.material("Zari gold", (0.80, 0.60, 0.22), 0.35, metallic=1.0)
     pt, R = info["peetam_top"], B.PEETAM_RADIUS
     H = pt
-    shell("Peetam cloth", [(R * 1.075, 0.005), (R * 1.075, H * 0.60), (R * 1.07, H + 0.012),
-                           (R * 1.03, H + 0.045), (R * 0.92, H + 0.055), (B.LINGAM_RADIUS * 1.12, H + 0.05)],
+    z1, z2 = H * 0.26, H * 0.56           # tier boundaries of the peetam (as in build_lingam.py)
+    W = R * 1.21                          # clears the octagon corners (about 1.15 R), folds included
+    shell("Peetam cloth", [(W, z1 + 0.004), (W, z2 + 0.01), (R * 1.10, H * 0.80), (R * 1.07, H + 0.012),
+                           (R * 1.03, H + 0.045)] + [(r, H + dz) for r, dz in cloth_top_profile()],
           white, folds=23, amp=0.022, seed=1.0)
-    shell("Peetam border", [(R * 1.084, 0.004), (R * 1.084, 0.13)], green, folds=23, amp=0.022, seed=1.0)
-    shell("Peetam zari", [(R * 1.087, 0.13), (R * 1.087, 0.145)], zari, folds=23, amp=0.022, seed=1.0)
-    lr = B.LINGAM_RADIUS * 1.05
-    top = body_z(info, CLOTH_TO)
-    shell("Veshti", [(lr * 1.08, pt + 0.04), (lr * 1.02, pt + 0.12), (lr, top - 0.03), (lr * 0.99, top)],
-          white, folds=16, amp=0.03, seed=0.3)
-    shell("Veshti border", [(lr * 1.09, pt + 0.05), (lr * 1.07, pt + 0.09)], green, folds=16, amp=0.03, seed=0.3)
+    shell("Peetam border", [(W * 1.008, z1 + 0.003), (W * 1.008, z1 + 0.10)], green, folds=23, amp=0.022, seed=1.0)
+    shell("Peetam zari", [(W * 1.011, z1 + 0.10), (W * 1.011, z1 + 0.115)], zari, folds=23, amp=0.022, seed=1.0)
 
 
 # Each layer is one bit. The day's alankaram code is the sum of its layers.

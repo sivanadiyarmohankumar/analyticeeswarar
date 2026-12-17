@@ -117,7 +117,7 @@
 
   /* ---------- Darshan card ---------- */
   var BLESSINGS = [
-    "May the grace of Shiva be with you.",
+    "நற்பவி (Narpavi) — May only good happen.",
     "May your mind be still and your path be clear.",
     "May every moment bring you closer to Shiva.",
     "May what you seek within be found."
@@ -271,7 +271,12 @@
       g.fillStyle = "#b89a6a"; g.font = "italic 22px " + SERIF; g.fillText("Namasivaya", W / 2, y + s + 94);
 
       var b = BLESSINGS[parseInt(r.sha256.slice(0, 2), 16) % BLESSINGS.length];
-      g.fillStyle = "#efe6d6"; g.font = "32px " + SERIF; g.fillText(b, W / 2, y + s + 152);
+      g.fillStyle = "#efe6d6";
+      for (var fs = 32; fs > 22; fs--) {               // shrink only if a line is too wide for the card
+        g.font = fs + "px " + SERIF + ", " + TAMIL_FONT;
+        if (g.measureText(b).width <= W - 140) break;
+      }
+      g.fillText(b, W / 2, y + s + 152);
       g.fillStyle = "#8f7f6a"; g.font = "italic 21px " + SERIF;
       g.fillText("A wish from Sivanadiyar Mohan Kumar", W / 2, y + s + 200);
 
@@ -308,7 +313,7 @@
         saveBlob(blob, name);
       }, "image/png");
     };
-    img.src = "assets/lingam-800.jpg";
+    img.src = "assets/lingam-800.jpg?v=2";
   }
 
 
