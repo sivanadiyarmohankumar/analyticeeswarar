@@ -310,9 +310,10 @@
         saveBlob(blob, name);
       }, "image/png");
     };
-    // The visitor chooses the picture: the Lingam with alankaram (the default) or the bare stone.
+    // The visitor chooses the picture: the Lingam with full alankaram (the default), or without it:
+    // the stone with only the three lines of vibhuti and the sandal mark at their centre.
     var pick = document.querySelector('input[name="card-pic"]:checked');
-    img.src = pick && pick.value === "bare" ? "assets/lingam-bare-800.jpg?v=2" : "assets/lingam-alankaram-800.jpg?v=1";
+    img.src = pick && pick.value === "bare" ? "assets/lingam-800.jpg?v=2" : "assets/lingam-alankaram-800.jpg?v=1";
   }
 
 
