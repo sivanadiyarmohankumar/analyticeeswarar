@@ -117,10 +117,7 @@
 
   /* ---------- Darshan card ---------- */
   var BLESSINGS = [
-    "நற்பவி (Narpavi) — May only good happen.",
-    "May your mind be still and your path be clear.",
-    "May every moment bring you closer to Shiva.",
-    "May what you seek within be found."
+    "நற்பவி (Narpavi) — May only good happen."   // the founder's one wish, on every card
   ];
   var TAMIL_FONT = '"Nirmala UI", "Latha", "Noto Sans Tamil", sans-serif';
   var SERIF = 'Georgia, "Times New Roman", serif';

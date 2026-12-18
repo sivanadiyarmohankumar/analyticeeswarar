@@ -60,7 +60,7 @@ FOLDER CONTENTS
                       blessings, sixteen steps, Lingam (refreshed daily
                       by update_identity.py)
   pooja/steps.json    The sixteen pooja steps (one source for humans and machines)
-  assets/blessings.json  The four wishes (one source)
+  assets/blessings.json  The founder's wish, Narpavi (one source)
   404.html            Page-not-found, with a welcome
   start-localhost.bat Double-click to run the site at http://localhost:8000
 

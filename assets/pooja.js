@@ -242,7 +242,7 @@
     if (!m) {
       // The moment could not be computed here; the card still offers a hash when it can.
       $("accepted").hidden = false;
-      $("accepted-blessing").textContent = "May every moment bring you closer to Shiva.";
+      $("accepted-blessing").textContent = "நற்பவி (Narpavi) — May only good happen.";
       return;
     }
     var rows = [];
