@@ -353,9 +353,6 @@ a.btn.primary:hover { background: #5a2215; }
 
 .key-note { text-align: center; font-size: 0.85rem; color: var(--muted); font-style: italic; max-width: 32rem; margin: 0.4rem auto; }
 
-/* Temple motto under the name on the entrance */
-.motto { font-size: 1.25rem; color: #e8c77e; margin: -0.4rem 0 0.2rem; letter-spacing: 0.02em; }
-.motto-source { margin-top: 0; }
 
 /* The offered hash travelling to the Lingam's feet */
 .offer-layer { position: absolute; inset: 0; pointer-events: none; z-index: 50; overflow: visible; }
