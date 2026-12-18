@@ -363,3 +363,12 @@ a.btn.primary:hover { background: #5a2215; }
   color: #f3d58c; text-shadow: 0 0 4px rgba(255, 190, 90, 0.8); opacity: 0; will-change: transform, opacity; }
 .offer-layer.glow .offer-digit { color: #fff1c4; text-shadow: 0 0 6px rgba(255, 200, 110, 1), 0 0 14px rgba(255, 150, 60, 0.8);
   transition: color 0.6s, text-shadow 0.6s; }
+
+/* Choice of picture for the Darshan card */
+.card-pic { border: 0; padding: 0; margin: 1rem auto 0.4rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.card-pic legend { width: 100%; text-align: center; color: var(--maroon); margin-bottom: 0.5rem; }
+.card-pic label { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; cursor: pointer; font-size: 0.9rem; }
+.card-pic input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.card-pic img { border: 2px solid var(--line); border-radius: 4px; display: block; }
+.card-pic input:checked + img { border-color: var(--saffron); box-shadow: 0 0 0 2px rgba(200, 120, 40, 0.35); }
+.card-pic input:focus-visible + img { outline: 2px solid var(--saffron); outline-offset: 2px; }

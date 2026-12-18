@@ -310,7 +310,9 @@
         saveBlob(blob, name);
       }, "image/png");
     };
-    img.src = "assets/lingam-800.jpg?v=2";
+    // The visitor chooses the picture: the Lingam with alankaram (the default) or the bare stone.
+    var pick = document.querySelector('input[name="card-pic"]:checked');
+    img.src = pick && pick.value === "bare" ? "assets/lingam-bare-800.jpg?v=2" : "assets/lingam-alankaram-800.jpg?v=1";
   }
 
 
