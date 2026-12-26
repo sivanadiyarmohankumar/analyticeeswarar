@@ -14,9 +14,9 @@
     ]
   },
   "today": {
-    "date_ist": "2026-12-26",
-    "day": 50,
-    "identity": "dac2e375f9bb5cce0faa7a3a10d84662b9a6ea9b2960858642973e2c22c1af77"
+    "date_ist": "2026-12-27",
+    "day": 51,
+    "identity": "07c6a7db57cf53a89572c5d6f5a9f8d828f096653be7b330766d27a5ea28b4a1"
   },
   "your_darshan_key": {
     "how": "SHA-256 of: today's identity + '|' + your current UTC time to the second, written like 2026-11-07T10:01:47Z",
@@ -340,5 +340,5 @@
   },
   "counting": "Machines are welcome, and the pages they open are counted apart from those opened by people. Nothing that identifies a visitor is kept.",
   "guide": "llms.txt",
-  "updated_ist": "2026-12-26"
+  "updated_ist": "2026-12-27"
 }
